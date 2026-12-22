@@ -1,5 +1,5 @@
 import { Button } from "@cloudflare/kumo";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { updateSkill, type Skill } from "../../../api/skills";
@@ -27,13 +27,6 @@ export function InstalledSkillDetail({
   const metaEntries = Object.entries(meta).filter(
     ([k]) => !["name", "description"].includes(k) && meta[k],
   );
-
-  useEffect(() => {
-    setTab("content");
-    setExpandedFile(null);
-    setEditing(false);
-    setDraft(skill.content);
-  }, [skill.name]);
 
   const handleSave = async () => {
     setSaving(true);

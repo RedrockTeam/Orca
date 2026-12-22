@@ -185,7 +185,11 @@ export function KnowledgePanel() {
       )}
 
       {selectedSkill && !showLog && (
-        <InstalledSkillDetail skill={selectedSkill} onUpdated={reload} />
+        <InstalledSkillDetail
+          key={selectedSkill.name}
+          skill={selectedSkill}
+          onUpdated={reload}
+        />
       )}
 
       {/* Marketplace 页面 */}

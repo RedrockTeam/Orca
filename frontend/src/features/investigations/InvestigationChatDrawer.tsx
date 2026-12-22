@@ -35,7 +35,7 @@ interface Props {
  */
 export function InvestigationChatDrawer({ investigation, onClose }: Props) {
   const navigate = useNavigate();
-  const { id: investigationId } = investigation;
+
   const initialRef: ReferencedInvestigation = {
     id: investigation.id,
     title: investigation.title,
@@ -60,17 +60,7 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
   const bottomRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  // investigation 切换时重置所有状态
-  useEffect(() => {
-    abortRef.current?.abort();
-    setMessages([]);
-    setLoading(false);
-    setConversationId(null);
-    setReferencedInvs([initialRef]);
-    setConvInvestigations([]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [investigationId]);
-
+  useEffect(() => () => abortRef.current?.abort(), []);
   const refreshConvInvs = (cid: string) => {
     listConversationInvestigations(cid)
       .then(setConvInvestigations)

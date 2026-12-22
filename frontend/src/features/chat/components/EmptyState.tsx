@@ -1,3 +1,11 @@
+import { LayerCard } from "@cloudflare/kumo";
+import {
+  ArrowUpRightIcon,
+  HeartbeatIcon,
+  CubeIcon,
+  BugIcon,
+  HardDrivesIcon,
+} from "@phosphor-icons/react";
 const SUGGESTIONS = [
   {
     tag: "巡检",
@@ -27,48 +35,34 @@ const SUGGESTIONS = [
 ];
 
 export function EmptyState({ onPick }: { onPick: (prompt: string) => void }) {
+  const icons = [HeartbeatIcon, CubeIcon, BugIcon, HardDrivesIcon];
   return (
-    <div className="py-10 orca-fade-in">
-      <div className="mb-8">
-        <div className="text-[13px] text-[var(--color-text-dim)] mb-3">
-          就绪
-        </div>
-        <h1 className="font-semibold text-[44px] leading-[1.05] text-[var(--color-text)] mb-3">
-          查点什么？
-        </h1>
-        <p className="text-[14px] text-[var(--color-text-muted)] max-w-md leading-relaxed">
-          Orca 会调用只读工具实时排查你的 Kubernetes
-          集群，挑一张卡片开始，或者自己输入问题。
-        </p>
-      </div>
-
-      <div className="space-y-px border-t border-[var(--color-border)]">
-        {SUGGESTIONS.map((s) => (
-          <button
-            key={s.title}
-            type="button"
-            onClick={() => onPick(s.prompt)}
-            className="group w-full text-left py-3 px-1 flex items-center gap-4
-              border-b border-[var(--color-border)]
-              hover:bg-[var(--color-surface)]
-              transition-colors"
-          >
-            <span className="shrink-0 w-14 text-[13px] font-medium text-[var(--color-accent)]">
-              {s.tag}
-            </span>
-            <span className="flex-1 min-w-0">
-              <span className="block text-[15px] font-medium text-[var(--color-text)] mb-0.5">
-                {s.title}
-              </span>
-              <span className="block text-[12.5px] text-[var(--color-text-dim)]">
-                {s.sub}
-              </span>
-            </span>
-            <span className="shrink-0 text-[var(--color-text-dim)] opacity-0 group-hover:opacity-100 transition-opacity text-[14px]">
-              →
-            </span>
-          </button>
-        ))}
+    <div className="py-8 max-w-3xl mx-auto">
+      <img width="44" height="44" alt="" src="/favicon.svg" />
+      <h1 className="text-2xl font-semibold mt-4">想排查什么问题？</h1>
+      <p className="mt-2 mb-6 text-kumo-subtle">
+        输入 Kubernetes 问题，或选择一项任务开始对话。
+      </p>
+      <div className="grid gap-3 lg:grid-cols-2">
+        {SUGGESTIONS.map((s, i) => {
+          const Icon = icons[i];
+          return (
+            <LayerCard key={s.title} className="overflow-hidden">
+              <button
+                className="w-full h-full px-4 py-4 text-left hover:bg-kumo-tint"
+                onClick={() => onPick(s.prompt)}
+              >
+                <span className="flex items-center gap-2 text-kumo-link">
+                  <Icon size={18} />
+                  {s.tag}
+                  <ArrowUpRightIcon className="ml-auto" />
+                </span>
+                <span className="block mt-3 font-medium">{s.title}</span>
+                <span className="block mt-1 text-kumo-subtle">{s.sub}</span>
+              </button>
+            </LayerCard>
+          );
+        })}
       </div>
     </div>
   );

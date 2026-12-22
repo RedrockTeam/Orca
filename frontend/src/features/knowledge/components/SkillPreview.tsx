@@ -1,5 +1,5 @@
 import { Button } from "@cloudflare/kumo";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { type DiscoveredSkill } from "../../../api/skills";
@@ -29,11 +29,6 @@ export function SkillPreview({
   const fmEntries = Object.entries(preview.frontmatter || {}).filter(
     ([k]) => !["name", "description"].includes(k),
   );
-
-  useEffect(() => {
-    setPreviewTab("content");
-    setExpandedFile(null);
-  }, [preview.name]);
 
   return (
     <div className="px-6 py-6 overflow-y-auto h-full">

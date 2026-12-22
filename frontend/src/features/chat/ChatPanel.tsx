@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useNavigate } from "react-router";
-import { type ReferencedInvestigation } from "../../api/chat";
+
 import { type Investigation } from "../../api/investigations";
 import { InvestigationPicker } from "../investigations/InvestigationPicker";
 import { InvestigationReferenceDraftChip } from "../investigations/InvestigationReferenceCard";
@@ -25,21 +25,12 @@ interface Props {
   conversationId: string | null;
   onConversationCreated: (id: string) => void;
   onConversationUpdated: () => void;
-  /** 由 HomePanel 提交的首条消息。非空时挂载后自动发送一次。 */
-  initialMessage?: string | null;
-  /** 与 initialMessage 配对的初始引用列表。 */
-  initialReferencedInvestigations?: ReferencedInvestigation[];
-  /** 自动发送后通知父组件清空 pendingInitialMessage。 */
-  onInitialMessageConsumed?: () => void;
 }
 
 export function ChatPanel({
   conversationId,
   onConversationCreated,
   onConversationUpdated,
-  initialMessage,
-  initialReferencedInvestigations,
-  onInitialMessageConsumed,
 }: Props) {
   const navigate = useNavigate();
   const {
@@ -76,9 +67,6 @@ export function ChatPanel({
     handleSelectionMouseUp,
     quoteIntoInput,
   } = useMessageQuote(textareaRef);
-  // 确保 initialMessage 只触发一次 send，防止 React Strict Mode 或父组件 re-render 导致重入
-  const initialSentRef = useRef(false);
-
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
@@ -102,10 +90,7 @@ export function ChatPanel({
 
   const turns = useMemo(() => groupIntoTurns(messages), [messages]);
 
-  const send = async (
-    text: string,
-    refOverride?: ReferencedInvestigation[],
-  ) => {
+  const send = async (text: string) => {
     if (!text || loading) return;
     const quoted = quoteDraft
       ? quoteDraft
@@ -114,27 +99,13 @@ export function ChatPanel({
           .join("\n") + "\n\n"
       : "";
     const finalText = quoted + text;
-    const refs = refOverride ?? referencedInvs;
+    const refs = referencedInvs;
     const refIds = refs.map((r) => r.id);
     setInput("");
     setQuoteDraft(null);
     setReferencedInvs([]);
     await sendMessage(finalText, refIds);
   };
-
-  // Home 输入框传入的首条消息：挂载后自动发送一次
-  useEffect(() => {
-    if (!initialMessage) return;
-    if (initialSentRef.current) return;
-    if (conversationId) return;
-    initialSentRef.current = true;
-    const refs = initialReferencedInvestigations ?? [];
-    // 让 UI 能在发送瞬间显示 chip（虽然 send 会立即清空，但 loading 期间 UserMessage 会接手渲染）
-    if (refs.length > 0) setReferencedInvs(refs);
-    onInitialMessageConsumed?.();
-    void send(initialMessage, refs);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialMessage]);
 
   // ---- @ 触发 picker ----
   // 扫描 cursor 前最近的未结束 @token（@ 到空白/行首之间无空白），命中则开启 picker
@@ -206,15 +177,13 @@ export function ChatPanel({
   };
 
   const handleKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       void send(input.trim());
     }
   };
 
-  // 有待自动发送的首条消息时不渲染 EmptyState，避免挂载瞬间闪出引导卡片
-  const hasPendingInitial = !!initialMessage && !initialSentRef.current;
-  const showEmpty = messages.length === 0 && !loading && !hasPendingInitial;
+  const showEmpty = messages.length === 0 && !loading;
   const msgCount = messages.filter((m) => m.role !== "system").length;
 
   return (

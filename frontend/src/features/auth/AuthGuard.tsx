@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { Button } from "@cloudflare/kumo";
+import { useCallback, useEffect, useState } from "react";
 import { getAuthStatus, type AuthStatus } from "../../api/auth";
 import { LoginPage } from "./LoginPage";
 import { SetupPage } from "./SetupPage";
@@ -12,20 +13,20 @@ export function AuthGuard({ children, onUser }: Props) {
   const [status, setStatus] = useState<AuthStatus | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const check = () => {
-    setLoading(true);
+  const load = useCallback(() => {
     getAuthStatus()
       .then((s) => {
         setStatus(s);
         if (s.user) onUser(s.user);
       })
-      .catch(() => setStatus({ initialized: false }))
+      .catch(() => setStatus(null))
       .finally(() => setLoading(false));
+  }, [onUser]);
+  const check = () => {
+    setLoading(true);
+    load();
   };
-
-  useEffect(() => {
-    check();
-  }, []);
+  useEffect(load, [load]);
 
   if (loading) {
     return (
@@ -35,6 +36,13 @@ export function AuthGuard({ children, onUser }: Props) {
     );
   }
 
+  if (!status)
+    return (
+      <div className="m-auto grid gap-4 text-center">
+        <p role="alert">无法连接 Orca 服务</p>
+        <Button onClick={check}>重试</Button>
+      </div>
+    );
   // 未初始化 → 设置管理员
   if (status && !status.initialized) {
     return <SetupPage onDone={check} />;

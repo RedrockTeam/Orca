@@ -24,11 +24,20 @@ export function useInvestigationDetail(id: string) {
     }
   };
   useEffect(() => {
-    setInv(null);
-    setEntries([]);
-    setErr(null);
-    void reload();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let cancelled = false;
+    Promise.all([getInvestigation(id), listInvestigationEntries(id)])
+      .then(([i, e]) => {
+        if (!cancelled) {
+          setInv(i);
+          setEntries(e);
+        }
+      })
+      .catch((ex) => {
+        if (!cancelled) setErr(ex instanceof Error ? ex.message : "加载失败");
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
   useEffect(() => {
     if (!inv) return;

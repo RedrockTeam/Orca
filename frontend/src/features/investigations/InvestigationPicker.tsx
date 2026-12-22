@@ -18,7 +18,10 @@ interface Props {
 }
 
 // 拉取 + 缓存活跃 investigation 列表，本地按 title.includes 过滤。
-export function InvestigationPicker({
+export function InvestigationPicker(props: Props) {
+  return props.open ? <PickerContent {...props} /> : null;
+}
+function PickerContent({
   open,
   anchor,
   searchQuery,
@@ -28,9 +31,9 @@ export function InvestigationPicker({
   onClose,
 }: Props) {
   const [items, setItems] = useState<Investigation[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [err, setErr] = useState<string | null>(null);
-  const [highlight, setHighlight] = useState(0);
+  const [index, setHighlight] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -38,8 +41,7 @@ export function InvestigationPicker({
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
-    setLoading(true);
-    setErr(null);
+
     listInvestigations({ view: "active" })
       .then((list) => {
         if (cancelled) return;
@@ -59,7 +61,6 @@ export function InvestigationPicker({
   // 打开时聚焦搜索框；anchor 模式下不抢焦点（从 textarea 过来的 @ 不打断输入）
   useEffect(() => {
     if (open && !anchor) inputRef.current?.focus();
-    if (!open) setHighlight(0);
   }, [open, anchor]);
 
   // 点击外部关闭
@@ -82,22 +83,19 @@ export function InvestigationPicker({
       .slice(0, 50);
   }, [items, searchQuery, excludeIds]);
 
-  // filtered 变化时把 highlight 钳到有效范围
-  useEffect(() => {
-    if (highlight >= filtered.length)
-      setHighlight(Math.max(0, filtered.length - 1));
-  }, [filtered.length, highlight]);
-
+  const highlight = Math.max(0, Math.min(index, filtered.length - 1));
   const handleKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setHighlight((h) =>
-        filtered.length === 0 ? 0 : (h + 1) % filtered.length,
+      setHighlight(
+        filtered.length === 0 ? 0 : (highlight + 1) % filtered.length,
       );
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setHighlight((h) =>
-        filtered.length === 0 ? 0 : (h - 1 + filtered.length) % filtered.length,
+      setHighlight(
+        filtered.length === 0
+          ? 0
+          : (highlight - 1 + filtered.length) % filtered.length,
       );
     } else if (e.key === "Enter") {
       e.preventDefault();

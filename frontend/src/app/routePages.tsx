@@ -15,6 +15,7 @@ export function ChatRoute() {
   const { bumpRefresh } = useOutletContext<AppContext>();
   return (
     <ChatPanel
+      key={conversationId ?? "new"}
       conversationId={conversationId ?? null}
       onConversationCreated={(id) => {
         void navigate(`/c/${id}`, { replace: true });
@@ -43,7 +44,11 @@ export function InvestigationRoute() {
   const view =
     v === "resolved" || v === "archived" || v === "all" ? v : "active";
   return investigationId ? (
-    <InvestigationDetailPanel id={investigationId} onChanged={bumpRefresh} />
+    <InvestigationDetailPanel
+      key={investigationId}
+      id={investigationId}
+      onChanged={bumpRefresh}
+    />
   ) : (
     <InvestigationListPanel
       key={view}

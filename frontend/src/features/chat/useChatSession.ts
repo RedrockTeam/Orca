@@ -37,15 +37,9 @@ export function useChatSession({
     [],
   );
   const abortRef = useRef<AbortController | null>(null);
+  useEffect(() => () => abortRef.current?.abort(), []);
   useEffect(() => {
-    abortRef.current?.abort();
-    setLoading(false);
-    setReferencedInvs([]);
-    if (!conversationId) {
-      setMessages([]);
-      setConvInvestigations([]);
-      return;
-    }
+    if (!conversationId) return;
     let cancelled = false;
     getConversationMessages(conversationId)
       .then((msgs) => {

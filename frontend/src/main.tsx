@@ -1,3 +1,4 @@
+import { ShikiProvider } from "@cloudflare/kumo/code";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
@@ -12,6 +13,30 @@ const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <ShikiProvider
+      engine="javascript"
+      languages={[
+        "javascript",
+        "typescript",
+        "jsx",
+        "tsx",
+        "json",
+        "jsonc",
+        "html",
+        "css",
+        "python",
+        "yaml",
+        "markdown",
+        "graphql",
+        "sql",
+        "bash",
+        "shell",
+        "diff",
+        "hcl",
+        "toml",
+      ]}
+    >
+      <RouterProvider router={router} />
+    </ShikiProvider>
   </StrictMode>,
 );

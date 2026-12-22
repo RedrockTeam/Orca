@@ -280,6 +280,7 @@ export function InstallSkillsPage({
       <div className="w-1/2 overflow-y-auto hidden md:block">
         {preview ? (
           <SkillPreview
+            key={preview.name}
             preview={preview}
             scannedRepo={scannedRepo}
             selected={selected}
