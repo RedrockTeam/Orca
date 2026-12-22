@@ -37,7 +37,7 @@ pnpm exec kumo doc LayerDialog
 ```
 
 - `src/index.css` scans Kumo's distribution and imports its Tailwind styles before Tailwind itself.
-- `src/app/layout/Navigation.tsx` owns the sidebar and theme toggle. `src/lib/theme.ts` saves the preference under `orca.theme` and sets both `data-mode` and `data-theme` on the document root.
+- `src/app/layout/Navigation.tsx` owns the sidebar, the Ctrl/⌘ K page search (Kumo CommandPalette) and theme toggle. `src/lib/theme.ts` saves the preference under `orca.theme` and sets both `data-mode` and `data-theme` on the document root.
 - Use `Meter` for bounded resource values. `src/features/dashboard/components/RankingChart.tsx` registers the ECharts modules used by Kumo `Chart`. The dashboard loads that component lazily for namespace and Pod rankings.
 - Use `LayerDialog` for dialogs. Place one `LayerDialog.Title` and one `LayerDialog.Body` directly inside `LayerDialog.Content`. Reuse `src/components/ui/ConfirmDialog.tsx` for destructive actions.
 - `src/main.tsx` mounts `ShikiProvider`. The shared Markdown renderer uses `CodeHighlighted` for code blocks, Kumo `Table` for tables and lazy-loaded Mermaid for diagram fences.
@@ -63,7 +63,7 @@ pnpm run e2e
 
 For standalone Compose, use `ORCA_COMPOSE=docker-compose pnpm run e2e`. Set `ORCA_TEST_IMAGE` to test another local build.
 
-Playwright starts a unique Compose project on a random loopback port with a temporary PostgreSQL database. It creates a test administrator, checks failed and successful login, tests trigger layout at 1280 and 390 pixels, enables and disables Grafana, creates an investigation, checks filter persistence, visits the remaining modules and signs out. Screenshots go to `test-results/`. The test tears down only its own stack.
+Playwright starts a unique Compose project on a random loopback port with a temporary PostgreSQL database. It creates a test administrator, checks failed and successful login, tests trigger layout at 1280 and 390 pixels, checks page search and settings navigation, enables Grafana and posts a synthetic firing alert to the local Webhook. It verifies the event in both the setup dialog and the source-filtered mobile list, disables Grafana, creates an investigation and checks filter persistence. It also checks the chat task layout and simulates a failed notification save before signing out. Screenshots go to `test-results/`. The test tears down only its own stack.
 
 This flow does not connect to a Kubernetes cluster, send external alerts or exercise live LLM streaming and approval workflows.
 
