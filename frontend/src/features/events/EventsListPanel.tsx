@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from "react-router";
 import { ActivityTable } from "../../components/ui/ActivityTable";
-import { Badge, Tabs } from "@cloudflare/kumo";
+import { Badge, Button, Tabs } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { listEvents, type OrcaEvent } from "../../api/events";
 
@@ -20,6 +20,7 @@ const VIEWS: { key: EventView; label: string }[] = [
 
 export function EventsListPanel({ refreshToken }: Props) {
   const [params, setParams] = useSearchParams();
+  const source = params.get("source") || undefined;
   const raw = params.get("view");
   const view = raw === "critical" || raw === "unprocessed" ? raw : "all";
   const [items, setItems] = useState<OrcaEvent[] | null>(null);
@@ -33,7 +34,7 @@ export function EventsListPanel({ refreshToken }: Props) {
         : view === "critical"
           ? { severity: "critical", limit: 100 }
           : { limit: 100 };
-    listEvents(opts)
+    listEvents({ ...opts, source })
       .then((data) => {
         if (cancelled) return;
         setItems(data);
@@ -46,7 +47,7 @@ export function EventsListPanel({ refreshToken }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [view, refreshToken]);
+  }, [view, source, refreshToken]);
 
   return (
     <div className="flex-1 overflow-auto bg-kumo-canvas">
@@ -59,9 +60,20 @@ export function EventsListPanel({ refreshToken }: Props) {
             variant="underline"
             tabs={VIEWS.map((v) => ({ value: v.key, label: v.label }))}
             selectedValue={view}
-            onValueChange={(value) => setParams({ view: value })}
+            onValueChange={(value) =>
+              setParams({ ...Object.fromEntries(params), view: value })
+            }
           />
         </div>
+        {source && (
+          <Button
+            variant="secondary"
+            onClick={() => setParams({ view })}
+            aria-label="清除来源筛选"
+          >
+            来源 · {source} ×
+          </Button>
+        )}
         <ActivityTable
           error={err}
           rows={

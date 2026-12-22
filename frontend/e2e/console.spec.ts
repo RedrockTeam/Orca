@@ -67,58 +67,66 @@ test("初始化、登录和管理触发器", async ({ page }, testInfo) => {
     await expect(button("登录")).toHaveCSS("justify-content", "center");
     await page.screenshot({ path: testInfo.outputPath("login.png") });
     await button("登录").click();
+    const shot = async (name: string) =>
+      page.screenshot({
+        path: testInfo.outputPath(name + ".png"),
+        animations: "disabled",
+      });
+    await expect(page.getByText("最近事件")).toBeVisible();
+    await shot("home");
     await page.getByRole("link", { name: "触发器", exact: true }).click();
-    const rows = page.locator("main button[aria-expanded]");
+    const rows = page.locator("main article");
     await expect(rows).toHaveCount(4);
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 820 });
-      await page.screenshot({
-        path: testInfo.outputPath("triggers-" + width + ".png"),
-        animations: "disabled",
-      });
-      const positions = await rows.evaluateAll((nodes) =>
-        nodes.map((n) => {
-          const r = n.getBoundingClientRect();
-          return [
-            r.left,
-            r.right,
-            n.querySelector("svg:last-child")!.getBoundingClientRect().right,
-            n.scrollWidth - n.clientWidth,
-            getComputedStyle(n).textAlign,
-          ];
-        }),
-      );
-      for (const pos of positions) {
-        expect(pos).toEqual(positions[0]);
-        expect(pos[3]).toBe(0);
-        expect(pos[4]).toBe("left");
-        expect(Number(pos[1]) - Number(pos[2])).toBeGreaterThanOrEqual(12);
+      await shot("triggers-" + width);
+      for (const row of await rows.all()) {
+        await expect(row.getByRole("button", { name: "启用" })).toBeVisible();
+        expect(
+          await row.evaluate((el) => el.scrollWidth - el.clientWidth),
+        ).toBe(0);
       }
     }
     const grafana = rows.filter({ hasText: "Grafana" });
-    await grafana.click();
-    await button("启用").click();
+    const tokenResponse = page.waitForResponse((r) =>
+      r.url().endsWith("/plugins/grafana/token"),
+    );
+    await grafana.getByRole("button", { name: "启用" }).click();
     await expect(button("显示令牌")).toBeVisible();
     await expect(button("复制地址")).toBeVisible();
-    expect(
-      await page
-        .locator("main")
-        .evaluate((el) => el.scrollWidth - el.clientWidth),
-    ).toBe(0);
-    await expect(grafana).toContainText("已启用");
-    await page.screenshot({
-      path: testInfo.outputPath("enabled.png"),
-      animations: "disabled",
+    await shot("enabled");
+    await button("检查接收记录").click();
+    await expect(page.getByText("尚未收到事件")).toBeVisible();
+    const { secret_token } = await (await tokenResponse).json();
+    const receipt = await page.request.post(base + "/api/webhooks/grafana", {
+      headers: { "X-Orca-Token": secret_token },
+      data: {
+        status: "firing",
+        alerts: [
+          { labels: { alertname: "OrcaReceiptTest", severity: "critical" } },
+        ],
+      },
     });
+    expect(receipt.ok()).toBe(true);
+    await button("检查接收记录").click();
+    await expect(
+      page.getByRole("link", { name: /OrcaReceiptTest/ }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await grafana.getByRole("link").click();
+    await expect(page).toHaveURL(/events.*source=grafana/);
+    await expect(page.locator("main")).toContainText("OrcaReceiptTest");
+    await page.goBack();
     await page.reload();
     await expect(grafana).toContainText("已启用");
-    await grafana.click();
+    await grafana.getByRole("button", { name: "配置" }).click();
     await button("重新生成令牌").click();
     await button("取消").click();
     await button("停用").click();
-    await expect(grafana).toContainText("已停用");
+    await button("确认停用").click();
+    await expect(grafana).toContainText("未启用");
     await page.reload();
-    await expect(grafana).toContainText("已停用");
+    await expect(grafana).toContainText("未启用");
     await button("打开导航").click();
     await page.getByRole("link", { name: "调查", exact: true }).click();
     await button("新建调查").click();
@@ -150,6 +158,7 @@ test("初始化、登录和管理触发器", async ({ page }, testInfo) => {
     ]) {
       await page.goto(base + route);
       await expect(page.locator("main")).toContainText(text);
+      await shot(route.split("?")[0].slice(1));
     }
     await button("退出登录").click();
     await expect(button("登录")).toBeVisible();
