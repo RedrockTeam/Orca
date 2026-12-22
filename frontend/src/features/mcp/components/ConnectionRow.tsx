@@ -1,3 +1,6 @@
+import { IntegrationTrigger } from "../../../components/ui/IntegrationTrigger";
+import { PlugsIcon } from "@phosphor-icons/react";
+import { Badge } from "@cloudflare/kumo";
 import { Checkbox, Collapsible, Input, LayerCard } from "@cloudflare/kumo";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { useState } from "react";
@@ -24,15 +27,6 @@ export function ConnectionRow({
   const [callbackUrl, setCallbackUrl] = useState("");
   const [showPaste, setShowPaste] = useState(false);
   const [pasteErr, setPasteErr] = useState<string | null>(null);
-
-  const statusColor =
-    conn.status === "connected"
-      ? "var(--color-ok)"
-      : conn.status === "needs_auth"
-        ? "var(--color-warn)"
-        : conn.status === "disabled"
-          ? "var(--color-text-dim)"
-          : "var(--color-danger)";
 
   const statusText =
     conn.status === "connected"
@@ -70,24 +64,24 @@ export function ConnectionRow({
         }}
       />
       <Collapsible.Root open={expanded} onOpenChange={setExpanded}>
-        <Collapsible.DefaultTrigger>
-          {" "}
-          <div className="flex items-center gap-2 mb-1">
-            <span
-              className="w-2 h-2 rounded-full shrink-0"
-              style={{ backgroundColor: statusColor }}
-            />
-            <span className="text-base text-[var(--color-text)] flex-1 truncate font-medium">
-              {conn.name}
-            </span>
-            <span className="text-base font-mono text-[var(--color-text-dim)] uppercase">
-              {conn.transport}
-            </span>
-          </div>
-          <div className="text-base font-mono text-[var(--color-text-dim)]">
-            {statusText}
-          </div>
-        </Collapsible.DefaultTrigger>
+        <IntegrationTrigger
+          icon={PlugsIcon}
+          title={conn.name}
+          description={conn.transport.toUpperCase()}
+          status={
+            <Badge
+              variant={
+                conn.status === "connected"
+                  ? "success"
+                  : conn.status === "disabled"
+                    ? "secondary"
+                    : "warning"
+              }
+            >
+              {statusText}
+            </Badge>
+          }
+        />
         <Collapsible.Panel>
           <div className="border-t border-[var(--color-border)] px-4 py-3 bg-[var(--color-surface)]/50 text-base space-y-3">
             {conn.tools.length > 0 && (

@@ -168,14 +168,14 @@ function Workspace({ active, username, children }: NavigationProps) {
       <div className="flex flex-1 min-h-0">
         <Sidebar>
           <Menu active={active} />
-          <Sidebar.Footer>
+          <Sidebar.Footer className="justify-between gap-1">
             {status && (open || isMobile) && (
               <Link
                 to="/settings"
                 onClick={() => {
                   if (isMobile) toggleSidebar();
                 }}
-                className="flex flex-wrap gap-2 px-2 py-2"
+                className="flex items-center gap-2"
               >
                 <Badge
                   variant={status.kubernetes.connected ? "success" : "warning"}
@@ -189,11 +189,12 @@ function Workspace({ active, username, children }: NavigationProps) {
             )}
             <Button
               variant="ghost"
+              shape="square"
+              title={open || isMobile ? "收起导航" : "展开导航"}
               aria-label="折叠或展开导航"
               onClick={toggleSidebar}
             >
               <SidebarIcon size={18} />
-              {(open || isMobile) && "收起导航"}
             </Button>
           </Sidebar.Footer>
         </Sidebar>

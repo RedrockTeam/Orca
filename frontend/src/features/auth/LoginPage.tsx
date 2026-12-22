@@ -78,7 +78,13 @@ export function LoginPage({
           </div>
         </div>
       )}
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form
+        onSubmit={handleSubmit}
+        onChange={() => {
+          if (err) setErr(null);
+        }}
+        className="space-y-4"
+      >
         {err && (
           <div role="alert" className="text-base text-[var(--color-danger)]">
             {err}
