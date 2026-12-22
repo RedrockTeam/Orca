@@ -1,4 +1,5 @@
-import { Button, Input, SensitiveInput } from "@cloudflare/kumo";
+import { PasswordField } from "./PasswordField";
+import { Button, Input } from "@cloudflare/kumo";
 import { useEffect, useState, type FormEvent } from "react";
 import { login } from "../../api/auth";
 import { setToken } from "../../api/client";
@@ -54,14 +55,16 @@ export function LoginPage({
   };
 
   return (
-    <AuthShell title="登录 Orca" description="访问 Kubernetes 运维控制台">
-      {" "}
+    <AuthShell
+      title="登录控制台"
+      description="使用 Orca 账户访问 Kubernetes 运维控制台。"
+    >
       {oauthEnabled && (
         <div className="mb-6">
           <Button
             type="button"
             onClick={handleSSO}
-            className="w-full"
+            className="w-full justify-center"
             variant="secondary"
           >
             通过 {oauthProviderName} 登录
@@ -93,22 +96,17 @@ export function LoginPage({
             autoFocus={!oauthEnabled}
           />
         </div>
-        <div>
-          <SensitiveInput
-            label="密码"
-            name="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-
-            className="w-full"
-            required
-          />
-        </div>
+        <PasswordField
+          label="密码"
+          name="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={setPassword}
+        />
         <Button
           type="submit"
           disabled={busy || !username || !password}
-          className="w-full"
+          className="w-full justify-center"
           variant="primary"
           loading={busy}
         >

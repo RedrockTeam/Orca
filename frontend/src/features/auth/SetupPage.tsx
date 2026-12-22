@@ -1,4 +1,5 @@
-import { Button, Input, SensitiveInput } from "@cloudflare/kumo";
+import { PasswordField } from "./PasswordField";
+import { Button, Input } from "@cloudflare/kumo";
 import { useState, type FormEvent } from "react";
 import { setupAdmin } from "../../api/auth";
 import { setToken } from "../../api/client";
@@ -39,7 +40,6 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
       title="初始化 Orca"
       description="设置站点地址并创建首个管理员账户。"
     >
-      {" "}
       <form onSubmit={handleSubmit} className="space-y-4">
         {err && (
           <div role="alert" className="text-base text-[var(--color-danger)]">
@@ -73,35 +73,26 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
             required
           />
         </div>
-        <div>
-          <SensitiveInput
-            label="密码"
-            name="password"
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+        <PasswordField
+          label="密码"
+          name="password"
+          autoComplete="new-password"
+          value={password}
+          onChange={setPassword}
 
-            className="w-full"
-            placeholder="至少 6 位"
-            required
-          />
-        </div>
-        <div>
-          <SensitiveInput
-            label="确认密码"
-            name="confirm"
-            autoComplete="new-password"
-            value={confirm}
-            onChange={(e) => setConfirm(e.target.value)}
-
-            className="w-full"
-            required
-          />
-        </div>
+          placeholder="至少 6 位"
+        />
+        <PasswordField
+          label="确认密码"
+          name="confirm"
+          autoComplete="new-password"
+          value={confirm}
+          onChange={setConfirm}
+        />
         <Button
           type="submit"
           disabled={busy || !username || !password}
-          className="w-full"
+          className="w-full justify-center"
           variant="primary"
           loading={busy}
         >
