@@ -1,4 +1,4 @@
-import { Button } from "@cloudflare/kumo";
+import { Button, Loader } from "@cloudflare/kumo";
 import { useCallback, useEffect, useState } from "react";
 import { getAuthStatus, type AuthStatus } from "../../api/auth";
 import { LoginPage } from "./LoginPage";
@@ -31,7 +31,9 @@ export function AuthGuard({ children, onUser }: Props) {
   if (loading) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-[var(--color-bg)]">
-        <div className="text-base text-[var(--color-text-dim)]">加载中…</div>
+        <div className="text-base text-[var(--color-text-dim)]">
+          <Loader size="sm" aria-label="加载中" />
+        </div>
       </div>
     );
   }

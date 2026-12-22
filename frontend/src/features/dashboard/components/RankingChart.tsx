@@ -26,8 +26,8 @@ export default function RankingChart({
   if (!rows.length) return <p className="text-kumo-subtle">暂无数据</p>;
   const color = dark ? "#ddd" : "#454545";
   return (
-    <>
-      <div aria-hidden="true" className="min-w-[320px]">
+    <div className="relative">
+      <div aria-hidden="true" className="min-w-[390px]">
         <Chart
           echarts={echarts}
           isDarkMode={dark}
@@ -35,7 +35,7 @@ export default function RankingChart({
           options={{
             animation: false,
             backgroundColor: "transparent",
-            grid: { left: "36%", right: 100, top: 8, bottom: 8 },
+            grid: { left: 154, right: 100, top: 8, bottom: 8 },
             tooltip: { trigger: "axis", renderMode: "richText", confine: true },
             xAxis: { type: "value", show: false },
             yAxis: {
@@ -47,7 +47,7 @@ export default function RankingChart({
               axisLabel: {
                 interval: 0,
                 fontSize: 14,
-                width: 104,
+                width: 142,
                 overflow: "truncate",
                 color,
               },
@@ -80,6 +80,6 @@ export default function RankingChart({
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }

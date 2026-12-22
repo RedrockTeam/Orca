@@ -1,5 +1,5 @@
-import { Button, Input, Select, Textarea } from "@cloudflare/kumo";
-
+import { Button, Input, Loader, Select, Textarea } from "@cloudflare/kumo";
+import { markdownComponents } from "../../components/markdown/markdownComponents";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router";
@@ -90,7 +90,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
     return (
       <div className="flex flex-col flex-1 min-h-0 h-full items-center justify-center">
         <div className="text-base text-[var(--color-text-dim)] italic">
-          加载中…
+          <Loader size="sm" aria-label="加载中" />
         </div>
       </div>
     );
@@ -480,7 +480,10 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
               ) : (
                 <div className="orca-prose">
                   {inv.description ? (
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    <ReactMarkdown
+                      components={markdownComponents}
+                      remarkPlugins={[remarkGfm]}
+                    >
                       {inv.description}
                     </ReactMarkdown>
                   ) : (

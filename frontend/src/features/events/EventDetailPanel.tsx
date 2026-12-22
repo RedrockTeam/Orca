@@ -1,5 +1,5 @@
-import { Button } from "@cloudflare/kumo";
-
+import { Button, Loader } from "@cloudflare/kumo";
+import { markdownComponents } from "../../components/markdown/markdownComponents";
 import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router";
@@ -87,7 +87,7 @@ export function EventDetailPanel({ id }: Props) {
       <div className="flex flex-col flex-1 min-h-0 h-full">
         <TopBar id={id} />
         <div className="flex-1 flex items-center justify-center text-base text-[var(--color-text-dim)]">
-          加载中…
+          <Loader size="sm" aria-label="加载中" />
         </div>
       </div>
     );
@@ -134,7 +134,10 @@ export function EventDetailPanel({ id }: Props) {
                   处理摘要
                 </div>
                 <div className="orca-prose text-base">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  <ReactMarkdown
+                    components={markdownComponents}
+                    remarkPlugins={[remarkGfm]}
+                  >
                     {event.agent_summary}
                   </ReactMarkdown>
                 </div>
@@ -183,7 +186,7 @@ export function EventDetailPanel({ id }: Props) {
 
             {event.conversation_id && messages === null && (
               <div className="text-base text-[var(--color-text-dim)]">
-                加载中…
+                <Loader size="sm" aria-label="加载中" />
               </div>
             )}
 
@@ -204,7 +207,10 @@ export function EventDetailPanel({ id }: Props) {
                     {/* 文字内容 */}
                     {m.content && (
                       <div className="orca-prose text-base mb-2">
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        <ReactMarkdown
+                          components={markdownComponents}
+                          remarkPlugins={[remarkGfm]}
+                        >
                           {m.content}
                         </ReactMarkdown>
                       </div>

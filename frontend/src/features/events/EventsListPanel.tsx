@@ -1,8 +1,7 @@
+import { Link, useSearchParams } from "react-router";
 import { ActivityTable } from "../../components/ui/ActivityTable";
-import { Link } from "react-router";
 import { Badge, Tabs } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
 import { listEvents, type OrcaEvent } from "../../api/events";
 
 import { SeverityBadge } from "../investigations/investigationUI";

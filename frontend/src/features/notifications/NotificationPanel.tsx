@@ -1,5 +1,10 @@
-import { Switch, LayerCard, Button, Input } from "@cloudflare/kumo";
-
+import {
+  Button,
+  Input,
+  LayerCard,
+  SensitiveInput,
+  Switch,
+} from "@cloudflare/kumo";
 import { useEffect, useState, type FormEvent } from "react";
 import { authFetch } from "../../api/client";
 
@@ -165,10 +170,10 @@ export function NotificationPanel() {
                     <span className="text-base text-[var(--color-text-dim)] mb-1 block">
                       App Secret
                     </span>
-                    <Input
+                    <SensitiveInput
                       value={appSecret}
                       onChange={(e) => setAppSecret(e.target.value)}
-                      type="password"
+
                       placeholder="留空保持不变"
                       className="w-full"
                     />

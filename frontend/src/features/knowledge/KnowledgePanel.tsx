@@ -1,5 +1,4 @@
-import { Button } from "@cloudflare/kumo";
-
+import { Button, Empty, Loader } from "@cloudflare/kumo";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import { startScan, streamScanProgress } from "../../api/knowledge";
@@ -156,36 +155,31 @@ export function KnowledgePanel() {
         </div>
       </header>
 
-      {/* 扫描进度条 */}
       {scanning && (
-        <div className="h-1 bg-[var(--color-surface-2)]">
-          <div
-            className="h-full bg-[var(--color-accent)] animate-pulse"
-            style={{ width: "60%" }}
-          />
+        <div role="status" className="flex items-center gap-2 px-5 py-3">
+          <Loader size="sm" />
+          正在扫描集群…
         </div>
       )}
-
       {/* 扫描日志 */}
       {showLog && scanLog.length > 0 && (
         <ScanLogPanel entries={scanLog} scanning={scanning} />
       )}
 
       {/* 内容区 */}
-      {empty && !showLog && (
-        <div className="flex-1 flex items-center justify-center">
-          <div className="text-center max-w-md">
-            <h2 className="font-semibold text-[22px] text-[var(--color-text)] mb-3">
-              技能库为空
-            </h2>
-            <p className="text-base text-[var(--color-text-muted)] leading-relaxed">
-              点击"扫描集群"，Agent 会探索 Kubernetes
-              集群并为每个服务生成结构化的技能文档。
-            </p>
-          </div>
+      {empty && !showLog && !showMarket && (
+        <div className="m-auto">
+          <Empty
+            title="技能库为空"
+            description="扫描 Kubernetes 集群，为每个服务生成技能文档。"
+            contents={
+              <Button variant="primary" onClick={handleScan}>
+                扫描集群
+              </Button>
+            }
+          />
         </div>
       )}
-
       {selectedSkill && !showLog && (
         <InstalledSkillDetail
           key={selectedSkill.name}

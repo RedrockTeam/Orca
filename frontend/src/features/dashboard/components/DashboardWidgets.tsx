@@ -11,10 +11,10 @@ export function Ranking(props: React.ComponentProps<typeof RankingChart>) {
 }
 function utilization(pct: number) {
   return pct > 85
-    ? "bg-kumo-danger"
+    ? "bg-none bg-kumo-danger"
     : pct > 65
-      ? "bg-kumo-brand"
-      : "bg-blue-500";
+      ? "bg-none bg-kumo-brand"
+      : "bg-none bg-blue-500";
 }
 
 // ---- 子组件 ----
@@ -81,14 +81,15 @@ export function Resource({
         <div>{label}</div>
       ) : (
         <Meter
+          className="[&_label]:text-base [&_span]:text-base"
           label={label}
           value={Math.min(pct, 100)}
           showValue={false}
           indicatorClassName={
             label === "节点就绪率"
               ? used === total
-                ? "bg-kumo-success"
-                : "bg-kumo-warning"
+                ? "bg-none bg-kumo-success"
+                : "bg-none bg-kumo-warning"
               : utilization(pct)
           }
         />
@@ -122,6 +123,7 @@ export function MetricRow({
     );
   return (
     <Meter
+      className="[&_label]:text-base [&_span]:text-base"
       label={label}
       value={Math.min(pct, 100)}
       customValue={value + " · " + pct + "%"}
@@ -140,11 +142,12 @@ export function WorkloadRow({
   return (
     <div>
       <Meter
+        className="[&_label]:text-base [&_span]:text-base"
         label={label}
         value={counts.ready}
         max={counts.total}
         customValue={counts.ready + " / " + counts.total + " 就绪"}
-        indicatorClassName="bg-kumo-success"
+        indicatorClassName="bg-none bg-kumo-success"
       />
       <div className="flex gap-2">
         {counts.degraded > 0 && (

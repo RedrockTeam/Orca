@@ -1,7 +1,6 @@
+import { Badge, Button, Tabs } from "@cloudflare/kumo";
 import { ActivityTable } from "../../components/ui/ActivityTable";
 
-import { Badge, Tabs } from "@cloudflare/kumo";
-import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import {

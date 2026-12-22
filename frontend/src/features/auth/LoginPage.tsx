@@ -1,9 +1,8 @@
+import { Button, Input, SensitiveInput } from "@cloudflare/kumo";
 import { useEffect, useState, type FormEvent } from "react";
 import { login } from "../../api/auth";
 import { setToken } from "../../api/client";
 import { AuthShell } from "./AuthShell";
-import { Button, Input } from "@cloudflare/kumo";
-
 export function LoginPage({
   onDone,
   oauthEnabled,
@@ -95,13 +94,13 @@ export function LoginPage({
           />
         </div>
         <div>
-          <Input
+          <SensitiveInput
             label="密码"
             name="password"
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            type="password"
+
             className="w-full"
             required
           />

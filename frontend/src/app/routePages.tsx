@@ -1,7 +1,11 @@
-import { useSearchParams } from "react-router";
+import {
+  useNavigate,
+  useOutletContext,
+  useParams,
+  useSearchParams,
+} from "react-router";
 import { EventsListPanel } from "../features/events/EventsListPanel";
 import { InvestigationListPanel } from "../features/investigations/InvestigationListPanel";
-import { useNavigate, useOutletContext, useParams } from "react-router";
 import { ChatPanel } from "../features/chat/ChatPanel";
 import { EventDetailPanel } from "../features/events/EventDetailPanel";
 import { InvestigationDetailPanel } from "../features/investigations/InvestigationDetailPanel";

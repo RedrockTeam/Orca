@@ -1,3 +1,4 @@
+import { markdownComponents } from "../../../components/markdown/markdownComponents";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { type InvestigationEntry } from "../../../api/investigations";
@@ -83,7 +84,10 @@ export function TimelineEntry({ entry }: { entry: InvestigationEntry }) {
         {entry.type === "solution" ? (
           <SolutionContent content={entry.content} />
         ) : (
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+          <ReactMarkdown
+            components={markdownComponents}
+            remarkPlugins={[remarkGfm]}
+          >
             {entry.content}
           </ReactMarkdown>
         )}

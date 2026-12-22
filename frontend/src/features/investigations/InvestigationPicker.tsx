@@ -1,4 +1,4 @@
-import { Input, Button } from "@cloudflare/kumo";
+import { Button, Input, Loader } from "@cloudflare/kumo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   listInvestigations,
@@ -144,7 +144,7 @@ function PickerContent({
       <div className="flex-1 overflow-y-auto">
         {loading && (
           <div className="px-3 py-3 text-base text-[var(--color-text-dim)]">
-            加载中…
+            <Loader size="sm" aria-label="加载中" />
           </div>
         )}
         {err && (

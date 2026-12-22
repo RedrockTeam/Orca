@@ -1,4 +1,4 @@
-import { LayerCard, Table } from "@cloudflare/kumo";
+import { LayerCard, Loader, Table } from "@cloudflare/kumo";
 import { Link } from "react-router";
 import type { ReactNode } from "react";
 import { formatRelativeTime } from "../../lib/timeFormat";
@@ -32,7 +32,7 @@ export function ActivityTable({
         </p>
       ) : !rows ? (
         <p className="p-6" role="status">
-          加载中…
+          <Loader size="sm" aria-label="加载中" />
         </p>
       ) : !rows.length ? (
         <div className="px-6 py-14 text-center text-kumo-subtle">{empty}</div>

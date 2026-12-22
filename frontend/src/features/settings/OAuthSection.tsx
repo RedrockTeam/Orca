@@ -1,5 +1,10 @@
-import { Switch, LayerCard, Button, Input } from "@cloudflare/kumo";
-
+import {
+  Button,
+  Input,
+  LayerCard,
+  SensitiveInput,
+  Switch,
+} from "@cloudflare/kumo";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   getOAuthConfig,
@@ -151,10 +156,10 @@ export function OAuthSection() {
                 />
               </Field>
               <Field label="Client Secret">
-                <Input
+                <SensitiveInput
                   value={clientSecret}
                   onChange={(e) => setClientSecret(e.target.value)}
-                  type="password"
+
                   placeholder="留空保持不变"
                   className="w-full"
                 />

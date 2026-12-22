@@ -19,7 +19,7 @@ export function SkillPreview({
   preview: DiscoveredSkill;
   scannedRepo: string;
   selected: Set<string>;
-  onToggle: (name: string, e: React.MouseEvent) => void;
+  onToggle: (name: string) => void;
 }) {
   const [previewTab, setPreviewTab] = useState<"content" | "refs" | "scripts">(
     "content",
@@ -41,7 +41,7 @@ export function SkillPreview({
         {!preview.installed && !selected.has(preview.name) && (
           <Button
             type="button"
-            onClick={(e) => onToggle(preview.name, e)}
+            onClick={() => onToggle(preview.name)}
             variant="primary"
           >
             选择安装

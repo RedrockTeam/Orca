@@ -1,4 +1,4 @@
-import { Button } from "@cloudflare/kumo";
+import { Button, Empty } from "@cloudflare/kumo";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 
 import { useEffect, useState } from "react";
@@ -89,16 +89,15 @@ export function PatrolPanel() {
   if (!patrol) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-4">
-        <p className="text-base text-[var(--color-text-dim)]">
-          选择左侧巡检任务查看详情
-        </p>
-        <Button
-          type="button"
-          onClick={() => navigate("/patrol?new=1")}
-          variant="primary"
-        >
-          + 新建巡检
-        </Button>
+        <Empty
+          title="定时巡检"
+          description="选择已有任务查看运行记录，或创建新的巡检计划。"
+          contents={
+            <Button onClick={() => navigate("/patrol?new=1")} variant="primary">
+              新建巡检
+            </Button>
+          }
+        />{" "}
       </div>
     );
   }

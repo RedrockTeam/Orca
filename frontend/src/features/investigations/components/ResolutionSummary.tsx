@@ -1,3 +1,4 @@
+import { markdownComponents } from "../../../components/markdown/markdownComponents";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { type Investigation } from "../../../api/investigations";
@@ -17,7 +18,10 @@ export function ResolutionSummary({ inv }: Props) {
             根因
           </div>
           <div className="orca-prose">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            <ReactMarkdown
+              components={markdownComponents}
+              remarkPlugins={[remarkGfm]}
+            >
               {inv.root_cause}
             </ReactMarkdown>
           </div>
@@ -29,7 +33,10 @@ export function ResolutionSummary({ inv }: Props) {
             解决方案
           </div>
           <div className="orca-prose">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            <ReactMarkdown
+              components={markdownComponents}
+              remarkPlugins={[remarkGfm]}
+            >
               {inv.solution}
             </ReactMarkdown>
           </div>

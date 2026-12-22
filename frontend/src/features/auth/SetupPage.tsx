@@ -1,9 +1,8 @@
+import { Button, Input, SensitiveInput } from "@cloudflare/kumo";
 import { useState, type FormEvent } from "react";
 import { setupAdmin } from "../../api/auth";
 import { setToken } from "../../api/client";
 import { AuthShell } from "./AuthShell";
-import { Button, Input } from "@cloudflare/kumo";
-
 export function SetupPage({ onDone }: { onDone: () => void }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -75,26 +74,26 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
           />
         </div>
         <div>
-          <Input
+          <SensitiveInput
             label="密码"
             name="password"
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            type="password"
+
             className="w-full"
             placeholder="至少 6 位"
             required
           />
         </div>
         <div>
-          <Input
+          <SensitiveInput
             label="确认密码"
             name="confirm"
             autoComplete="new-password"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            type="password"
+
             className="w-full"
             required
           />

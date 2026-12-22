@@ -1,3 +1,4 @@
+import { Banner } from "@cloudflare/kumo";
 import mermaid from "mermaid";
 import { useEffect, useRef, useState } from "react";
 
@@ -53,11 +54,7 @@ export function MermaidBlock({ code }: { code: string }) {
   }, [code]);
 
   if (error) {
-    return (
-      <pre className="text-base text-[var(--color-danger)] bg-[var(--color-surface-2)] p-3 rounded-lg overflow-x-auto">
-        {error}
-      </pre>
-    );
+    return <Banner variant="alert" title="图表渲染失败" description={error} />;
   }
 
   return (

@@ -1,5 +1,4 @@
-import { Input, Button } from "@cloudflare/kumo";
-
+import { Badge, Button, Checkbox, Input, Loader } from "@cloudflare/kumo";
 import { useState } from "react";
 import {
   installSkillsFromRepo,
@@ -47,8 +46,7 @@ export function InstallSkillsPage({
     setScanning(false);
   };
 
-  const toggleSelect = (name: string, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const toggleSelect = (name: string) => {
     setSelected((prev) => {
       const next = new Set(prev);
       if (next.has(name)) next.delete(name);
@@ -209,50 +207,31 @@ export function InstallSkillsPage({
                 {filtered.map((sk) => (
                   <div
                     key={sk.name}
-                    onClick={() => setPreview(sk)}
+
                     className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg cursor-pointer
                       ${preview?.name === sk.name ? "bg-[var(--color-surface-2)]" : "hover:bg-[var(--color-surface-2)]/50"}`}
                   >
-                    {/* 复选框 */}
-                    <div
-                      onClick={(e) => !sk.installed && toggleSelect(sk.name, e)}
-                      className={`w-4 h-4 rounded border-2 shrink-0 flex items-center justify-center cursor-pointer
-                        ${
-                          sk.installed
-                            ? "border-[var(--color-ok)] bg-[var(--color-ok)]"
-                            : selected.has(sk.name)
-                              ? "border-[var(--color-accent)] bg-[var(--color-accent)]"
-                              : "border-[var(--color-border-strong)] hover:border-[var(--color-accent)]"
-                        }`}
+                    <Checkbox
+                      aria-label={"选择 " + sk.name}
+                      disabled={sk.installed}
+                      checked={sk.installed || selected.has(sk.name)}
+                      onCheckedChange={() => toggleSelect(sk.name)}
+                    />
+                    <Button
+                      variant="ghost"
+                      onClick={() => setPreview(sk)}
+                      className="flex-1 min-w-0 h-auto flex-col items-stretch text-left"
                     >
-                      {(sk.installed || selected.has(sk.name)) && (
-                        <svg
-                          viewBox="0 0 12 12"
-                          className="w-2.5 h-2.5 text-white"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        >
-                          <polyline points="2 6 5 9 10 3" />
-                        </svg>
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-base font-semibold text-[var(--color-text)] truncate">
-                          {sk.name}
-                        </span>
+                      <span className="flex gap-2 items-center">
+                        <span className="truncate">{sk.name}</span>
                         {sk.installed && (
-                          <span className="text-base px-1.5 py-0.5 rounded-full bg-[var(--color-ok)]/10 text-[var(--color-ok)] shrink-0">
-                            已安装
-                          </span>
+                          <Badge variant="success">已安装</Badge>
                         )}
-                      </div>
-                      <p className="text-base text-[var(--color-text-dim)] truncate mt-0.5">
-                        {(sk.description || "").slice(0, 80)}
-                        {(sk.description || "").length > 80 ? "…" : ""}
-                      </p>
-                    </div>
+                      </span>
+                      <span className="truncate text-kumo-subtle">
+                        {sk.description}
+                      </span>
+                    </Button>
                   </div>
                 ))}
               </div>
@@ -261,7 +240,7 @@ export function InstallSkillsPage({
 
           {scanning && (
             <div className="text-center py-12">
-              <div className="inline-block w-5 h-5 border-2 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mb-3" />
+              <Loader />
               <p className="text-base text-[var(--color-text-dim)]">
                 正在扫描仓库…
               </p>

@@ -1,5 +1,11 @@
-import { Button, LayerCard, Badge } from "@cloudflare/kumo";
-
+import {
+  Badge,
+  Button,
+  Collapsible,
+  InlineCopyText,
+  LayerCard,
+  Loader,
+} from "@cloudflare/kumo";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { useEffect, useState } from "react";
 import {
@@ -46,7 +52,7 @@ export function TriggersPanel() {
 
         {plugins === null && !err && (
           <div className="text-base text-[var(--color-text-dim)] italic">
-            加载中…
+            <Loader size="sm" aria-label="加载中" />
           </div>
         )}
 
@@ -126,75 +132,77 @@ function PluginRow({
         onCancel={() => setRegenerate(false)}
         onConfirm={handleRegenerate}
       />
-      <Button
-        variant="ghost"
-        type="button"
-        aria-expanded={expanded}
-        onClick={handleExpand}
-        className="h-auto p-0 whitespace-normal text-left justify-start w-full text-left px-4 py-3 hover:bg-[var(--color-surface)] rounded-md"
-      >
-        <div className="flex items-center gap-3">
-          <span
-            className={`w-2 h-2 rounded-full ${plugin.enabled ? "bg-[var(--color-ok)]" : "bg-[var(--color-text-dim)]"}`}
-          />
-          <div className="flex-1">
-            <div className="text-base text-[var(--color-text)] font-medium">
-              {plugin.name}
+      <Collapsible.Root open={expanded} onOpenChange={handleExpand}>
+        <Collapsible.DefaultTrigger>
+          {" "}
+          <div className="flex items-center gap-3">
+            <span
+              className={`w-2 h-2 rounded-full ${plugin.enabled ? "bg-[var(--color-ok)]" : "bg-[var(--color-text-dim)]"}`}
+            />
+            <div className="flex-1">
+              <div className="text-base text-[var(--color-text)] font-medium">
+                {plugin.name}
+              </div>
+              <div className="text-base text-[var(--color-text-dim)]">
+                {plugin.description}
+              </div>
             </div>
-            <div className="text-base text-[var(--color-text-dim)]">
-              {plugin.description}
-            </div>
+            <Badge variant={plugin.enabled ? "success" : "secondary"}>
+              {plugin.enabled ? "已启用" : "已停用"}
+            </Badge>
           </div>
-          <Badge variant={plugin.enabled ? "success" : "secondary"}>
-            {plugin.enabled ? "已启用" : "已停用"}
-          </Badge>
-        </div>
-      </Button>
-
-      {expanded && (
-        <div className="border-t border-[var(--color-border)] px-4 py-3 bg-[var(--color-surface)]/50 space-y-3 text-base">
-          {plugin.webhook_url && (
-            <div>
-              <span className="font-mono text-[var(--color-text-dim)]">
-                Webhook URL
-              </span>
-              <div
-                className="mt-1 px-2 py-1.5 rounded bg-[var(--color-bg)] border border-[var(--color-border)]
-                font-mono text-base text-[var(--color-text)] break-all select-all"
-              >
-                {plugin.webhook_url}
+        </Collapsible.DefaultTrigger>
+        <Collapsible.Panel>
+          <div className="border-t border-[var(--color-border)] px-4 py-3 bg-[var(--color-surface)]/50 space-y-3 text-base">
+            {plugin.webhook_url && (
+              <div>
+                <span className="font-mono text-[var(--color-text-dim)]">
+                  Webhook URL
+                </span>
+                <div className="break-all">
+                  <InlineCopyText
+                    labels={{ copyAction: "复制", copied: "已复制" }}
+                  >
+                    {plugin.webhook_url}
+                  </InlineCopyText>
+                </div>
               </div>
-            </div>
-          )}
-          {token && (
-            <div>
-              <span className="font-mono text-[var(--color-text-dim)]">
-                Secret Token
-              </span>
-              <div
-                className="mt-1 px-2 py-1.5 rounded bg-[var(--color-bg)] border border-[var(--color-border)]
-                font-mono text-base text-[var(--color-text)] break-all select-all"
-              >
-                {token}
+            )}
+            {token && (
+              <div>
+                <span className="font-mono text-[var(--color-text-dim)]">
+                  Secret Token
+                </span>
+                <div className="break-all">
+                  <InlineCopyText
+                    labels={{ copyAction: "复制", copied: "已复制" }}
+                  >
+                    {token}
+                  </InlineCopyText>
+                </div>
               </div>
-            </div>
-          )}
-          <div className="flex items-center gap-2 pt-1">
-            <Button variant="secondary" onClick={handleToggle} disabled={busy}>
-              {plugin.enabled ? "停用" : "启用"}
-            </Button>
-            {plugin.enabled && (
+            )}
+            <div className="flex items-center gap-2 pt-1">
               <Button
                 variant="secondary"
-                onClick={() => setRegenerate(true)}
+                onClick={handleToggle}
                 disabled={busy}
               >
-                重新生成 Token
+                {plugin.enabled ? "停用" : "启用"}
               </Button>
-            )}
+              {plugin.enabled && (
+                <Button
+                  variant="secondary"
+                  onClick={() => setRegenerate(true)}
+                  disabled={busy}
+                >
+                  重新生成 Token
+                </Button>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        </Collapsible.Panel>
+      </Collapsible.Root>
     </LayerCard>
   );
 }

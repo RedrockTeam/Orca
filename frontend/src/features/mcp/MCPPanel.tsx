@@ -1,4 +1,4 @@
-import { LayerCard, Button } from "@cloudflare/kumo";
+import { Button, LayerCard, Loader } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { listMCPConnections, type MCPConnectionInfo } from "../../api/mcp";
 import { AddConnectionForm } from "./components/AddConnectionForm";
@@ -67,7 +67,7 @@ export function MCPPanel() {
 
         {conns === null && !err && (
           <div className="text-base text-[var(--color-text-dim)] italic">
-            加载中…
+            <Loader size="sm" aria-label="加载中" />
           </div>
         )}
         {conns && conns.length === 0 && !showAdd && (

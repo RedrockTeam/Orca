@@ -1,3 +1,5 @@
+import { TrashIcon } from "@phosphor-icons/react";
+import { Link } from "react-router";
 import { Button } from "@cloudflare/kumo";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { useEffect, useState } from "react";
@@ -18,7 +20,7 @@ export function ChatList({
   onSelectConversation,
 }: SidebarListProps) {
   const [convs, setConvs] = useState<Conversation[]>([]);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
   const [pendingDelete, setPendingDelete] = useState<Conversation | null>(null);
 
   useEffect(() => {
@@ -64,9 +66,6 @@ export function ChatList({
           return (
             <div
               key={c.id}
-              onMouseEnter={() => setHoveredId(c.id)}
-              onMouseLeave={() => setHoveredId(null)}
-              onClick={() => onSelectConversation(c.id)}
               className={`group relative flex items-center gap-2 pl-3 pr-2 min-w-0 py-[7px] rounded-md cursor-pointer
                 text-base
                 ${
@@ -76,42 +75,25 @@ export function ChatList({
                 }`}
             >
               {active && <ActiveBar />}
-              <span className="flex-1 truncate">
-                {c.title || (
-                  <span className="italic text-[var(--color-text-dim)]">
-                    未命名
-                  </span>
-                )}
+              <Link
+                className="min-w-0 flex-1 truncate"
+                to={"/c/" + c.id}
+                title={c.title || "未命名"}
+              >
+                {c.title || "未命名"}
+              </Link>
+              <span className="text-kumo-subtle tabular-nums group-hover:hidden group-focus-within:hidden [@media(hover:none)]:hidden">
+                {formatShort(c.updated_at)}
               </span>
-              {hoveredId === c.id ? (
-                <Button
-                  variant="ghost"
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setPendingDelete(c);
-                  }}
-                  className="h-auto p-0 whitespace-normal text-left justify-start shrink-0 w-5 h-5 grid place-items-center rounded
-                    text-[var(--color-text-dim)] hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-3)] "
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="w-3.5 h-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path
-                      d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </Button>
-              ) : (
-                <span className="shrink-0 text-base text-[var(--color-text-dim)] font-mono tabular-nums">
-                  {formatShort(c.updated_at)}
-                </span>
-              )}
+              <Button
+                variant="ghost"
+                shape="square"
+                className="absolute right-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:static [@media(hover:none)]:opacity-100"
+                aria-label={"删除对话 " + (c.title || "未命名")}
+                onClick={() => setPendingDelete(c)}
+              >
+                <TrashIcon size={16} />
+              </Button>
             </div>
           );
         })}

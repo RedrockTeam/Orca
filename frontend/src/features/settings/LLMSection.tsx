@@ -1,5 +1,10 @@
-import { Select, LayerCard, Button, Input } from "@cloudflare/kumo";
-
+import {
+  Button,
+  Input,
+  LayerCard,
+  Select,
+  SensitiveInput,
+} from "@cloudflare/kumo";
 import { useState, type FormEvent } from "react";
 import { testLLMConnection, updateLLMSettings } from "../../api/settings";
 import { type StatusResponse } from "../../api/status";
@@ -157,10 +162,10 @@ export function LLMSection({
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="API Key *">
-                <Input
+                <SensitiveInput
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
-                  type="password"
+
                   placeholder="sk-..."
                   className="w-full"
                   required

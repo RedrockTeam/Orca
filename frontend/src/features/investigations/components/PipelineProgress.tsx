@@ -1,3 +1,4 @@
+import { Badge } from "@cloudflare/kumo";
 const PIPELINE_STEPS: { status: string; label: string }[] = [
   { status: "exploring", label: "诊断" },
   { status: "explored", label: "诊断完成" },
@@ -11,7 +12,7 @@ const PIPELINE_STEPS: { status: string; label: string }[] = [
 export function PipelineProgress({ status }: { status: string }) {
   const currentIdx = PIPELINE_STEPS.findIndex((s) => s.status === status);
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-1 overflow-x-auto">
       {PIPELINE_STEPS.map((step, i) => {
         const isActive = i === currentIdx;
         const isDone = i < currentIdx;
@@ -22,21 +23,12 @@ export function PipelineProgress({ status }: { status: string }) {
                 className={`w-4 h-[2px] ${isDone ? "bg-[var(--color-ok)]" : "bg-[var(--color-border)]"}`}
               />
             )}
-            <div
-              className={`flex items-center gap-1 px-2 py-1 rounded-full text-base font-medium ${
-                isActive
-                  ? "bg-[var(--color-accent-soft)] text-[var(--color-accent)] ring-1 ring-[var(--color-accent)]/30"
-                  : isDone
-                    ? "bg-[var(--color-ok)]/10 text-[var(--color-ok)]"
-                    : "bg-[var(--color-surface-2)] text-[var(--color-text-dim)]"
-              }`}
+            <Badge
+              variant={isActive ? "info" : isDone ? "success" : "secondary"}
             >
-              {isDone && <span>✓</span>}
-              {isActive && (
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-              )}
-              <span>{step.label}</span>
-            </div>
+              {isDone ? "✓ " : ""}
+              {step.label}
+            </Badge>
           </div>
         );
       })}

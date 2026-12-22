@@ -1,3 +1,4 @@
+import { markdownComponents } from "../../../components/markdown/markdownComponents";
 import { CodeHighlighted } from "@cloudflare/kumo/code";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -6,12 +7,22 @@ import remarkGfm from "remark-gfm";
 export function SolutionContent({ content }: { content: string }) {
   const parsed = parseSolution(content);
   if (!parsed)
-    return <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>;
+    return (
+      <ReactMarkdown
+        components={markdownComponents}
+        remarkPlugins={[remarkGfm]}
+      >
+        {content}
+      </ReactMarkdown>
+    );
 
   return (
     <>
       {parsed.description && (
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+        <ReactMarkdown
+          components={markdownComponents}
+          remarkPlugins={[remarkGfm]}
+        >
           {parsed.description}
         </ReactMarkdown>
       )}

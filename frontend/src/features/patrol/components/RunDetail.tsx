@@ -1,4 +1,5 @@
-import { Button } from "@cloudflare/kumo";
+import { Button, Loader } from "@cloudflare/kumo";
+import { markdownComponents } from "../../../components/markdown/markdownComponents";
 import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router";
@@ -79,7 +80,9 @@ export function RunDetail({ conversationId }: { conversationId: string }) {
       </div>
 
       {messages === null && (
-        <div className="text-base text-[var(--color-text-dim)]">加载中…</div>
+        <div className="text-base text-[var(--color-text-dim)]">
+          <Loader size="sm" aria-label="加载中" />
+        </div>
       )}
 
       {assistantMessages.length > 0 && (
@@ -88,7 +91,10 @@ export function RunDetail({ conversationId }: { conversationId: string }) {
             <div key={m.id}>
               {m.content && (
                 <div className="orca-prose text-base mb-1.5">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  <ReactMarkdown
+                    components={markdownComponents}
+                    remarkPlugins={[remarkGfm]}
+                  >
                     {m.content}
                   </ReactMarkdown>
                 </div>
