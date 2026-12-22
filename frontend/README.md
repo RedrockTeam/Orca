@@ -52,9 +52,20 @@ pnpm run build
 
 The build runs TypeScript checks before Vite writes `dist/`. Run `pnpm run format` to apply Prettier fixes.
 
-For a browser smoke test, check desktop and mobile navigation, theme switching and the new chat composer. Reload a filtered URL such as `/events?view=critical` and confirm that the selected tab persists. Open the investigation dialog and test its severity selector and Escape handling. Check the dashboard with both missing and populated cluster data.
+### Browser tests with Docker
 
-Mock responses can verify rendering. Use a test backend and cluster to verify authentication, live metrics, SSE streaming and approval workflows end to end.
+Run from `frontend/` with Chrome and Docker Compose available. Rebuild the image after source changes. The test exercises the frontend embedded in that image.
+
+```sh
+docker build -t orca:e2e ..
+pnpm run e2e
+```
+
+For standalone Compose, use `ORCA_COMPOSE=docker-compose pnpm run e2e`. Set `ORCA_TEST_IMAGE` to test another local build.
+
+Playwright starts a unique Compose project on a random loopback port with a temporary PostgreSQL database. It creates a test administrator, checks failed and successful login, tests trigger layout at 1280 and 390 pixels, enables and disables Grafana, creates an investigation, checks filter persistence, visits the remaining modules and signs out. Screenshots go to `test-results/`. The test tears down only its own stack.
+
+This flow does not connect to a Kubernetes cluster, send external alerts or exercise live LLM streaming and approval workflows.
 
 ## Source structure
 

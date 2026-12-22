@@ -18,7 +18,7 @@ pnpm run format:check # 检查格式
 
 后端端口在 `vite.config.ts` 硬编码为 `http://localhost:9000`（代理 `/api` 和 `/healthz`）。后端如果换端口，这里要同步改。
 
-**没有配置任何测试框架**。类型检查用 `pnpm exec tsc -b`（build 会跑一次）。
+端到端测试使用 Playwright 和独立 Docker Compose 测试栈。在本目录执行 `docker build -t orca:e2e ..` 后运行 `pnpm run e2e`，测试范围见 [README](README.md)。类型检查用 `pnpm exec tsc -b`（build 会跑一次）。
 
 React 19 + React Router 8（Data Mode）+ Vite 8 + Tailwind CSS v4 + TypeScript + Cloudflare Kumo。
 使用 pnpm 12.23.0 管理依赖，Prettier 统一格式，ESLint 检查代码。
