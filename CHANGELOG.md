@@ -7,6 +7,25 @@
 - 事件和调查列表支持通过 URL 保留筛选条件，移动端可通过 `/c?new=1` 直接新建对话。
 - 获取认证状态失败时显示重试入口，避免误入管理员初始化页面。
 
+## [0.10.0](https://github.com/RedrockTeam/Orca/compare/v0.9.0...v0.10.0) (2026-12-22)
+
+
+### Features
+
+* **frontend:** adopt Kumo themes and rebuild authentication screens ([a15b6e4](https://github.com/RedrockTeam/Orca/commit/a15b6e46ce2d2acf08efcbe4bd2bfe94a0e23f87))
+* **frontend:** expose filterable event and investigation tables on index routes ([695ab60](https://github.com/RedrockTeam/Orca/commit/695ab60c63683a04c60d33fa16c335aadebfff90))
+* **frontend:** finish Kumo disclosures, sensitive fields, clipboard and feedback states ([2181aaa](https://github.com/RedrockTeam/Orca/commit/2181aaa2468ee755554472defc49d1eb5e86a663))
+* **frontend:** rebuild cluster overview around resource health and activity ([399c25f](https://github.com/RedrockTeam/Orca/commit/399c25fefce4e8da130201a7d699834887e857bf))
+* **frontend:** replace navigation with collapsible workspace and mobile menu ([1ff3389](https://github.com/RedrockTeam/Orca/commit/1ff33891ab3255fd3ff7d435b417785854d90441))
+* **frontend:** unify management panels and destructive actions with Kumo layers ([d019ab9](https://github.com/RedrockTeam/Orca/commit/d019ab98c1c00012e07b4c31ea903c3dceb212b6))
+* **frontend:** use Kumo Chart and Meter for cluster resource visualization ([b23d9bb](https://github.com/RedrockTeam/Orca/commit/b23d9bba4fdc6b1650f6011e18d90597a54c5187))
+
+
+### Bug Fixes
+
+* **frontend:** align integration cards and refresh masked credentials after activation ([71d2aea](https://github.com/RedrockTeam/Orca/commit/71d2aeab95f8eee77778a0b2973c64ca51d6c7c5))
+* **frontend:** center authentication actions and remove password copy overlays ([d8ebc51](https://github.com/RedrockTeam/Orca/commit/d8ebc51b841d7d56b6971129619e1609b7d21da0))
+
 ## [0.9.0](https://github.com/lulaide/Orca/compare/v0.8.0...v0.9.0) (2026-05-06)
 
 
