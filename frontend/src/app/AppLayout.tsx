@@ -44,7 +44,10 @@ function AppLayout() {
   const handleSelectKnowledgeSlug = (slug: string) => {
     void navigate(`/knowledge/${encodeURIComponent(slug)}`);
   };
-  const hasSecondaryPanel = MODULES_WITH_PANEL.includes(module);
+  const hasSecondaryPanel =
+    MODULES_WITH_PANEL.includes(module) &&
+    (module !== "events" || !!eventId) &&
+    (module !== "investigations" || !!investigationId);
   const activeConversationId = conversationId ?? null;
   const activeEventId = eventId ?? null;
   const activeInvestigationId = investigationId ?? null;

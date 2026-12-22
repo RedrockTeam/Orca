@@ -1,3 +1,6 @@
+import { useSearchParams } from "react-router";
+import { EventsListPanel } from "../features/events/EventsListPanel";
+import { InvestigationListPanel } from "../features/investigations/InvestigationListPanel";
 import { useNavigate, useOutletContext, useParams } from "react-router";
 import { ChatPanel } from "../features/chat/ChatPanel";
 import { EventDetailPanel } from "../features/events/EventDetailPanel";
@@ -24,20 +27,30 @@ export function ChatRoute() {
 
 export function EventRoute() {
   const { eventId } = useParams();
+  const { refreshToken } = useOutletContext<AppContext>();
   return eventId ? (
-    <EventDetailPanel id={eventId} />
+    <EventDetailPanel key={eventId} id={eventId} />
   ) : (
-    <SelectionHint>选择左侧事件查看详情</SelectionHint>
+    <EventsListPanel refreshToken={refreshToken} />
   );
 }
 
 export function InvestigationRoute() {
   const { investigationId } = useParams();
-  const { bumpRefresh } = useOutletContext<AppContext>();
+  const { bumpRefresh, refreshToken } = useOutletContext<AppContext>();
+  const [params] = useSearchParams();
+  const v = params.get("view");
+  const view =
+    v === "resolved" || v === "archived" || v === "all" ? v : "active";
   return investigationId ? (
     <InvestigationDetailPanel id={investigationId} onChanged={bumpRefresh} />
   ) : (
-    <SelectionHint>选择左侧调查查看详情</SelectionHint>
+    <InvestigationListPanel
+      key={view}
+      view={view}
+      refreshToken={refreshToken}
+      onChanged={bumpRefresh}
+    />
   );
 }
 
@@ -49,12 +62,4 @@ export function SettingsRoute() {
 export function PatrolRoute() {
   const { patrolId } = useParams();
   return <PatrolPanel key={patrolId ?? "list"} />;
-}
-
-function SelectionHint({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex-1 flex items-center justify-center text-[13px] text-[var(--color-text-dim)]">
-      {children}
-    </div>
-  );
 }

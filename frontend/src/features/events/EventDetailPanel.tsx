@@ -26,9 +26,7 @@ export function EventDetailPanel({ id }: Props) {
 
   useEffect(() => {
     let cancelled = false;
-    setDetail(null);
-    setMessages(null);
-    setErr(null);
+
     getEvent(id)
       .then((d) => {
         if (cancelled) return;
