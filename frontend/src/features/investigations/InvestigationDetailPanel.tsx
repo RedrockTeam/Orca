@@ -72,12 +72,12 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
   if (err) {
     return (
       <div className="flex flex-col flex-1 min-h-0 h-full items-center justify-center">
-        <div className="text-[13px] font-mono text-[var(--color-danger)]">
+        <div className="text-base font-mono text-[var(--color-danger)]">
           {err}
         </div>
         <button
           onClick={() => navigate("/i")}
-          className="mt-4 text-[12px] text-[var(--color-text-dim)] underline"
+          className="mt-4 text-base text-[var(--color-text-dim)] underline"
         >
           回到列表
         </button>
@@ -87,7 +87,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
   if (!inv) {
     return (
       <div className="flex flex-col flex-1 min-h-0 h-full items-center justify-center">
-        <div className="text-[12.5px] text-[var(--color-text-dim)] italic">
+        <div className="text-base text-[var(--color-text-dim)] italic">
           加载中…
         </div>
       </div>
@@ -269,10 +269,10 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
           <div className="max-w-3xl mx-auto px-6 py-6">
             {archived && (
               <div className="mb-5 px-4 py-2.5 rounded border border-[var(--color-border-strong)] bg-[var(--color-surface)] flex items-center gap-3">
-                <span className="text-[11px] font-medium text-[var(--color-text-dim)] bg-[var(--color-surface-2)] px-2 py-0.5 rounded-full">
+                <span className="text-base font-medium text-[var(--color-text-dim)] bg-[var(--color-surface-2)] px-2 py-0.5 rounded-full">
                   已归档
                 </span>
-                <span className="text-[12.5px] text-[var(--color-text-muted)] flex-1">
+                <span className="text-base text-[var(--color-text-muted)] flex-1">
                   此调查已于 {formatRelativeTime(inv.archived_at!)}{" "}
                   归档，内容只读。
                 </span>
@@ -323,7 +323,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                         className="shrink-0 mt-1 w-6 h-6 grid place-items-center rounded
                         text-[var(--color-text-dim)] opacity-0 group-hover:opacity-100
                         hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-2)]
-                        transition-all"
+                        "
                         title="编辑标题"
                       >
                         <svg
@@ -374,29 +374,29 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                       }
                     }}
                     disabled={busy}
-                    className="appearance-none text-[13px] font-medium pl-3 pr-8 py-1.5 rounded-lg border cursor-pointer
+                    className="appearance-none text-base font-medium pl-3 pr-8 py-1.5 rounded-lg border cursor-pointer
                     bg-[var(--color-surface)] text-[var(--color-text)] border-[var(--color-border-strong)]
                     hover:bg-[var(--color-surface-2)] hover:border-[var(--color-accent)]
                     focus:outline-none focus:border-[var(--color-accent)]
-                    disabled:opacity-50 transition-all"
+                    disabled:opacity-50 "
                   >
                     <option value="open">待处理</option>
                     <option value="investigating">排查中</option>
                     <option value="resolved">已解决</option>
                   </select>
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-[10px] text-[var(--color-text-dim)]">
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-base text-[var(--color-text-dim)]">
                     ▾
                   </span>
                 </div>
               )}
               <SeverityBadge severity={inv.severity} />
               {inv.source && (
-                <span className="text-[12px] text-[var(--color-text-dim)]">
+                <span className="text-base text-[var(--color-text-dim)]">
                   来源：{inv.source}
                 </span>
               )}
               {inv.resolved_at && (
-                <span className="text-[12px] text-[var(--color-text-dim)]">
+                <span className="text-base text-[var(--color-text-dim)]">
                   {formatRelativeTime(inv.resolved_at)}解决
                 </span>
               )}
@@ -405,7 +405,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                   {inv.related_services.map((s) => (
                     <span
                       key={s}
-                      className="text-[12px] font-mono px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-muted)]"
+                      className="text-base font-mono px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-muted)]"
                     >
                       {s}
                     </span>
@@ -463,8 +463,8 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                     onChange={(e) => setDescDraft(e.target.value)}
                     rows={5}
                     className="w-full px-3 py-2 rounded-lg border border-[var(--color-border-strong)]
-                    bg-[var(--color-bg)] text-[14px] text-[var(--color-text)] leading-relaxed
-                    focus:border-[var(--color-accent)] focus:outline-none transition-colors"
+                    bg-[var(--color-bg)] text-base text-[var(--color-text)] leading-relaxed
+                    focus:border-[var(--color-accent)] focus:outline-none "
                   />
                   <div className="mt-2 flex gap-2 justify-end">
                     <Button
@@ -489,7 +489,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                       {inv.description}
                     </ReactMarkdown>
                   ) : (
-                    <p className="text-[13px] text-[var(--color-text-dim)] italic">
+                    <p className="text-base text-[var(--color-text-dim)] italic">
                       暂无描述
                     </p>
                   )}
@@ -500,10 +500,10 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
             {/* 等待确认 banner */}
             {inv.status === "awaiting_approval" && (
               <section className="mb-6 rounded-lg border border-[var(--color-warn)]/40 bg-[var(--color-warn)]/5 px-5 py-4">
-                <div className="text-[15px] font-semibold text-[var(--color-warn)] mb-2">
+                <div className="text-base font-semibold text-[var(--color-warn)] mb-2">
                   方案待确认
                 </div>
-                <p className="text-[13px] text-[var(--color-text-muted)] mb-4">
+                <p className="text-base text-[var(--color-text-muted)] mb-4">
                   Evaluator
                   已通过方案评审，请确认是否执行修复操作。确认后系统将自动执行并验证结果。
                 </p>
@@ -511,7 +511,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                   <button
                     onClick={doApprove}
                     disabled={busy}
-                    className="px-4 h-8 rounded-lg bg-[var(--color-ok)] text-white text-[13px] font-medium
+                    className="px-4 h-8 rounded-lg bg-[var(--color-ok)] text-white text-base font-medium
                     hover:opacity-90 disabled:opacity-50 transition-opacity"
                   >
                     确认执行
@@ -519,8 +519,8 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                   <button
                     onClick={() => setShowReject(true)}
                     disabled={busy}
-                    className="px-4 h-8 rounded-lg border border-[var(--color-danger)]/40 text-[var(--color-danger)] text-[13px] font-medium
-                    hover:bg-[var(--color-danger)]/5 disabled:opacity-50 transition-colors"
+                    className="px-4 h-8 rounded-lg border border-[var(--color-danger)]/40 text-[var(--color-danger)] text-base font-medium
+                    hover:bg-[var(--color-danger)]/5 disabled:opacity-50 "
                   >
                     拒绝方案
                   </button>
@@ -533,8 +533,8 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                       placeholder="请说明拒绝原因和改进方向（可选）"
                       rows={3}
                       className="w-full px-3 py-2 rounded border border-[var(--color-border-strong)]
-                      bg-[var(--color-bg)] text-[13px] text-[var(--color-text)] leading-relaxed
-                      focus:border-[var(--color-text)] focus:outline-none transition-colors"
+                      bg-[var(--color-bg)] text-base text-[var(--color-text)] leading-relaxed
+                      focus:border-[var(--color-text)] focus:outline-none "
                     />
                     <div className="flex gap-2 justify-end">
                       <Button
@@ -549,7 +549,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                       <button
                         onClick={doReject}
                         disabled={busy}
-                        className="px-3 h-7 rounded bg-[var(--color-danger)] text-white text-[12px] font-medium disabled:opacity-50"
+                        className="px-3 h-7 rounded bg-[var(--color-danger)] text-white text-base font-medium disabled:opacity-50"
                       >
                         确认拒绝
                       </button>

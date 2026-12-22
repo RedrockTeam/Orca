@@ -1,4 +1,4 @@
-import { Input } from "@cloudflare/kumo";
+import { Input, Textarea, LayerCard } from "@cloudflare/kumo";
 // ---- 共用表单字段 ----
 
 export function PatrolForm({
@@ -21,12 +21,12 @@ export function PatrolForm({
   onSeverityChange: (v: string) => void;
 }) {
   const INPUT_CLS =
-    "w-full px-3 py-2 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] text-[13px] text-[var(--color-text)] focus:border-[var(--color-accent)] focus:outline-none";
+    "w-full px-3 py-2 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] text-base text-[var(--color-text)] focus:border-[var(--color-accent)] focus:outline-none";
 
   return (
-    <div className="space-y-4">
+    <LayerCard className="px-5 py-4 space-y-4">
       <label className="block">
-        <span className="text-[12px] font-medium text-[var(--color-text-dim)] mb-1 block">
+        <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
           名称
         </span>
         <Input
@@ -36,9 +36,9 @@ export function PatrolForm({
           className="w-full"
         />
       </label>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid sm:grid-cols-2 gap-4">
         <label className="block">
-          <span className="text-[12px] font-medium text-[var(--color-text-dim)] mb-1 block">
+          <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
             Cron 表达式
           </span>
           <Input
@@ -47,12 +47,12 @@ export function PatrolForm({
             placeholder="0 */6 * * *"
             className="w-full"
           />
-          <span className="text-[11px] text-[var(--color-text-dim)] mt-1 block">
+          <span className="text-base text-[var(--color-text-dim)] mt-1 block">
             每6小时: 0 */6 * * * · 每天9点: 0 9 * * * · 每小时: 0 * * * *
           </span>
         </label>
         <label className="block">
-          <span className="text-[12px] font-medium text-[var(--color-text-dim)] mb-1 block">
+          <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
             严重度
           </span>
           <select
@@ -67,17 +67,17 @@ export function PatrolForm({
         </label>
       </div>
       <label className="block">
-        <span className="text-[12px] font-medium text-[var(--color-text-dim)] mb-1 block">
+        <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
           巡检指令
         </span>
-        <textarea
+        <Textarea
           value={prompt}
           onChange={(e) => onPromptChange(e.target.value)}
           rows={8}
           placeholder="检查集群整体健康状态：&#10;1. 所有节点是否 Ready&#10;2. 是否有异常 Pod&#10;..."
-          className={INPUT_CLS + " resize-y leading-relaxed"}
+          className="w-full"
         />
       </label>
-    </div>
+    </LayerCard>
   );
 }

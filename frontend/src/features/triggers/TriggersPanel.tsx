@@ -1,3 +1,5 @@
+import { LayerCard, Button, Badge } from "@cloudflare/kumo";
+import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { useEffect, useState } from "react";
 import {
   disablePlugin,
@@ -23,32 +25,32 @@ export function TriggersPanel() {
   }, []);
 
   return (
-    <div className="flex-1 overflow-y-auto pb-14 md:pb-0">
-      <div className="max-w-3xl mx-auto px-8 py-8">
+    <div className="flex-1 overflow-y-auto bg-kumo-canvas">
+      <div className="max-w-4xl mx-auto px-4 md:px-8 py-7">
         <div className="mb-6">
-          <h1 className="text-[22px] font-semibold text-[var(--color-text)]">
+          <h1 className="text-2xl font-semibold text-[var(--color-text)]">
             触发器
           </h1>
-          <p className="text-[13px] text-[var(--color-text-muted)] mt-1">
+          <p className="text-base text-[var(--color-text-muted)] mt-1">
             管理告警源 Webhook 插件。启用后会生成 Webhook URL 和 Secret Token，
             配置到告警源（如 UptimeKuma）的通知设置中。
           </p>
         </div>
 
         {err && (
-          <div className="text-[13px] text-[var(--color-danger)] font-mono mb-4">
+          <div className="text-base text-[var(--color-danger)] font-mono mb-4">
             {err}
           </div>
         )}
 
         {plugins === null && !err && (
-          <div className="text-[12.5px] text-[var(--color-text-dim)] italic">
+          <div className="text-base text-[var(--color-text-dim)] italic">
             加载中…
           </div>
         )}
 
         {plugins && plugins.length === 0 && (
-          <div className="text-[13px] text-[var(--color-text-dim)]">
+          <div className="text-base text-[var(--color-text-dim)]">
             没有可用的触发器插件。
           </div>
         )}
@@ -72,6 +74,7 @@ function PluginRow({
   plugin: PluginInfo;
   onChanged: () => void;
 }) {
+  const [regenerate, setRegenerate] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [token, setToken] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -98,6 +101,7 @@ function PluginRow({
   };
 
   const handleRegenerate = async () => {
+    setRegenerate(false);
     setBusy(true);
     try {
       const info = await regeneratePluginToken(plugin.name);
@@ -110,32 +114,43 @@ function PluginRow({
   };
 
   return (
-    <div className="rounded-md border border-[var(--color-border)]">
+    <LayerCard>
+      <ConfirmDialog
+        open={regenerate}
+        title="重新生成令牌？"
+        subject={plugin.name}
+        description="旧令牌将失效，请同步更新告警源配置。"
+        confirmLabel="重新生成"
+        danger
+        onCancel={() => setRegenerate(false)}
+        onConfirm={handleRegenerate}
+      />
       <button
         type="button"
+        aria-expanded={expanded}
         onClick={handleExpand}
-        className="w-full text-left px-4 py-3 hover:bg-[var(--color-surface)] transition-colors rounded-md"
+        className="w-full text-left px-4 py-3 hover:bg-[var(--color-surface)] rounded-md"
       >
         <div className="flex items-center gap-3">
           <span
             className={`w-2 h-2 rounded-full ${plugin.enabled ? "bg-[var(--color-ok)]" : "bg-[var(--color-text-dim)]"}`}
           />
           <div className="flex-1">
-            <div className="text-[14px] text-[var(--color-text)] font-medium">
+            <div className="text-base text-[var(--color-text)] font-medium">
               {plugin.name}
             </div>
-            <div className="text-[12px] text-[var(--color-text-dim)]">
+            <div className="text-base text-[var(--color-text-dim)]">
               {plugin.description}
             </div>
           </div>
-          <span className="text-[11px] font-mono text-[var(--color-text-dim)]">
-            {plugin.enabled ? "启用" : "停用"}
-          </span>
+          <Badge variant={plugin.enabled ? "success" : "secondary"}>
+            {plugin.enabled ? "已启用" : "已停用"}
+          </Badge>
         </div>
       </button>
 
       {expanded && (
-        <div className="border-t border-[var(--color-border)] px-4 py-3 bg-[var(--color-surface)]/50 space-y-3 text-[12px]">
+        <div className="border-t border-[var(--color-border)] px-4 py-3 bg-[var(--color-surface)]/50 space-y-3 text-base">
           {plugin.webhook_url && (
             <div>
               <span className="font-mono text-[var(--color-text-dim)]">
@@ -143,7 +158,7 @@ function PluginRow({
               </span>
               <div
                 className="mt-1 px-2 py-1.5 rounded bg-[var(--color-bg)] border border-[var(--color-border)]
-                font-mono text-[11.5px] text-[var(--color-text)] break-all select-all"
+                font-mono text-base text-[var(--color-text)] break-all select-all"
               >
                 {plugin.webhook_url}
               </div>
@@ -156,47 +171,28 @@ function PluginRow({
               </span>
               <div
                 className="mt-1 px-2 py-1.5 rounded bg-[var(--color-bg)] border border-[var(--color-border)]
-                font-mono text-[11.5px] text-[var(--color-text)] break-all select-all"
+                font-mono text-base text-[var(--color-text)] break-all select-all"
               >
                 {token}
               </div>
             </div>
           )}
           <div className="flex items-center gap-2 pt-1">
-            <ActionBtn onClick={handleToggle} disabled={busy}>
+            <Button variant="secondary" onClick={handleToggle} disabled={busy}>
               {plugin.enabled ? "停用" : "启用"}
-            </ActionBtn>
+            </Button>
             {plugin.enabled && (
-              <ActionBtn onClick={handleRegenerate} disabled={busy}>
+              <Button
+                variant="secondary"
+                onClick={() => setRegenerate(true)}
+                disabled={busy}
+              >
                 重新生成 Token
-              </ActionBtn>
+              </Button>
             )}
           </div>
         </div>
       )}
-    </div>
-  );
-}
-
-function ActionBtn({
-  onClick,
-  disabled,
-  children,
-}: {
-  onClick: () => void;
-  disabled?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="text-[13px] px-3 py-1.5 rounded-lg border
-        border-[var(--color-border-strong)] text-[var(--color-text-muted)]
-        hover:bg-[var(--color-surface-2)] disabled:opacity-50 transition-colors"
-    >
-      {children}
-    </button>
+    </LayerCard>
   );
 }

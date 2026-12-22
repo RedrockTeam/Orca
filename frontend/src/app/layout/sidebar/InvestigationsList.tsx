@@ -36,7 +36,7 @@ export function InvestigationsList({
             key={v}
             type="button"
             onClick={() => navigate(`/i?view=${v}`)}
-            className={`text-[13px] font-medium px-2.5 py-1 rounded-lg transition-colors
+            className={`text-base font-medium px-2.5 py-1 rounded-lg
               ${
                 investigationView === v
                   ? "text-[var(--color-text)] bg-[var(--color-surface-2)]"
@@ -57,7 +57,7 @@ export function InvestigationsList({
               type="button"
               onClick={() => navigate(`/i/${inv.id}`)}
               className={`w-full text-left relative flex items-center gap-2 pl-3 pr-2 min-w-0 py-[7px] rounded-md
-                text-[12.5px] transition-colors
+                text-base
                 ${
                   active
                     ? "bg-[var(--color-surface-2)] text-[var(--color-text)]"

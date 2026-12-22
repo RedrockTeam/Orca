@@ -1,3 +1,6 @@
+import { Button } from "@cloudflare/kumo";
+import { TrashIcon } from "@phosphor-icons/react";
+import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { useEffect, useState } from "react";
 import { listSkills, uninstallSkill, type Skill } from "../../../api/skills";
 import { EmptyHint, PanelHeader } from "./ListPrimitives";
@@ -16,49 +19,43 @@ function SkillItem({
   onSelect: () => void;
   onRefresh?: () => void;
 }) {
-  const icon =
-    skill.type === "installed" ? "🔌" : skill.type === "custom" ? "📝" : "";
-  const handleUninstall = async (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!confirm(`卸载技能 "${skill.name}"？`)) return;
-    await uninstallSkill(skill.name);
-    onRefresh?.();
-  };
+  const [removing, setRemoving] = useState(false);
   return (
     <div
-      onClick={onSelect}
-      className={`group w-full flex flex-col gap-0.5 px-3 py-2 rounded text-left transition-colors mb-0.5 cursor-pointer
-        ${
-          active
-            ? "bg-[var(--color-surface-2)] text-[var(--color-text)]"
-            : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-2)]"
-        }`}
+      className={`flex items-center rounded-lg px-2 hover:bg-kumo-tint ${active ? "bg-kumo-info-tint" : ""}`}
     >
-      <div className="flex items-center gap-1">
-        <span className="text-[13px] font-semibold truncate flex-1">
-          {icon}
-          {icon ? " " : ""}
-          {skill.name}
+      <button className="text-left min-w-0 flex-1 px-1 py-2" onClick={onSelect}>
+        <span className="block font-medium truncate">{skill.name}</span>
+        <span className="block text-kumo-subtle truncate">
+          {skill.description}
         </span>
-        {skill.type === "installed" && (
-          <button
-            type="button"
-            onClick={handleUninstall}
-            className="px-1.5 py-0.5 rounded text-[11px] text-[var(--color-text-dim)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger)]/10
-              opacity-0 group-hover:opacity-100 transition-all shrink-0"
-            title="卸载"
-          >
-            卸载
-          </button>
-        )}
-      </div>
-      <span className="text-[12px] text-[var(--color-text-dim)] truncate">
-        {skill.description?.slice(0, 60)}
-      </span>
+      </button>
+      {skill.type === "installed" && (
+        <Button
+          shape="square"
+          variant="ghost"
+          aria-label={"卸载 " + skill.name}
+          onClick={() => setRemoving(true)}
+        >
+          <TrashIcon size={16} />
+        </Button>
+      )}
+      <ConfirmDialog
+        open={removing}
+        title="卸载技能？"
+        subject={skill.name}
+        danger
+        confirmLabel="卸载"
+        onCancel={() => setRemoving(false)}
+        onConfirm={async () => {
+          setRemoving(false);
+          await uninstallSkill(skill.name);
+          onRefresh?.();
+        }}
+      />
     </div>
   );
 }
-
 export function SkillList({
   refreshToken,
   activeKnowledgeSlug,
@@ -82,7 +79,7 @@ export function SkillList({
 
         {serviceSkills.length > 0 && (
           <>
-            <div className="text-[11px] font-medium text-[var(--color-text-dim)] px-3 pt-2 pb-1">
+            <div className="text-base font-medium text-[var(--color-text-dim)] px-3 pt-2 pb-1">
               服务技能 ({serviceSkills.length})
             </div>
             {serviceSkills.map((s) => (
@@ -103,7 +100,7 @@ export function SkillList({
 
         {installedSkills.length > 0 && (
           <>
-            <div className="text-[11px] font-medium text-[var(--color-text-dim)] px-3 pt-3 pb-1">
+            <div className="text-base font-medium text-[var(--color-text-dim)] px-3 pt-3 pb-1">
               已安装 ({installedSkills.length})
             </div>
             {installedSkills.map((s) => (
@@ -124,7 +121,7 @@ export function SkillList({
 
         {customSkills.length > 0 && (
           <>
-            <div className="text-[11px] font-medium text-[var(--color-text-dim)] px-3 pt-3 pb-1">
+            <div className="text-base font-medium text-[var(--color-text-dim)] px-3 pt-3 pb-1">
               自定义 ({customSkills.length})
             </div>
             {customSkills.map((s) => (
@@ -147,7 +144,7 @@ export function SkillList({
       <button
         type="button"
         onClick={() => onSelectKnowledgeSlug("__marketplace__")}
-        className={`mx-2 mb-2 flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-colors
+        className={`mx-2 mb-2 flex items-center gap-2 px-3 py-2.5 rounded-lg border
           ${
             activeKnowledgeSlug === "__marketplace__"
               ? "border-[var(--color-accent)] bg-[var(--color-accent-soft)] text-[var(--color-accent)]"
@@ -156,8 +153,8 @@ export function SkillList({
       >
         <span className="text-[16px]">＋</span>
         <div className="text-left">
-          <div className="text-[13px] font-semibold">安装技能</div>
-          <div className="text-[11px] opacity-70">从 GitHub 仓库安装</div>
+          <div className="text-base font-semibold">安装技能</div>
+          <div className="text-base opacity-70">从 GitHub 仓库安装</div>
         </div>
       </button>
     </>

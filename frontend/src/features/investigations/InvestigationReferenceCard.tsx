@@ -16,14 +16,14 @@ export function InvestigationReferenceCard({
       className="w-full text-left rounded-md border border-[var(--color-border-strong)]
         bg-[var(--color-surface)] px-3 py-2 flex items-center gap-2
         hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]
-        transition-colors"
+        "
     >
       <SeverityDot severity={inv.severity} />
-      <span className="flex-1 truncate text-[13px] text-[var(--color-text)]">
+      <span className="flex-1 truncate text-base text-[var(--color-text)]">
         {inv.title || "未命名调查"}
       </span>
       <StatusBadge status={inv.status} />
-      <span className="font-mono text-[10.5px] text-[var(--color-text-dim)] shrink-0">
+      <span className="font-mono text-base text-[var(--color-text-dim)] shrink-0">
         {inv.id.slice(0, 6)}
       </span>
     </button>
@@ -42,13 +42,13 @@ export function InvestigationReferenceDraftChip({
     <span
       className="inline-flex items-center gap-1.5 pl-2 pr-1 py-0.5 rounded-md
         border border-[var(--color-border-strong)] bg-[var(--color-surface)]
-        text-[12px] max-w-[320px]"
+        text-base max-w-[320px]"
     >
       <SeverityDot severity={inv.severity} />
       <span className="truncate text-[var(--color-text)]">
         {inv.title || "未命名调查"}
       </span>
-      <span className="font-mono text-[10.5px] text-[var(--color-text-dim)] shrink-0">
+      <span className="font-mono text-base text-[var(--color-text-dim)] shrink-0">
         {inv.id.slice(0, 6)}
       </span>
       <button

@@ -50,18 +50,18 @@ export function InstalledSkillDetail({
             {skill.name}
           </h1>
           {skill.type === "installed" && (
-            <span className="text-[11px] px-2 py-1 rounded-full bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20">
+            <span className="text-base px-2 py-1 rounded-full bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20">
               已安装
             </span>
           )}
         </div>
-        <p className="text-[13px] text-[var(--color-text-muted)] mb-3">
+        <p className="text-base text-[var(--color-text-muted)] mb-3">
           {skill.description}
         </p>
 
         {/* 元数据 */}
         {metaEntries.length > 0 && (
-          <div className="flex flex-wrap gap-x-4 gap-y-1.5 mb-4 text-[12px]">
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 mb-4 text-base">
             {metaEntries.map(([key, val]) => (
               <div key={key} className="flex items-center gap-1.5">
                 <span className="text-[var(--color-text-dim)]">{key}:</span>
@@ -72,7 +72,7 @@ export function InstalledSkillDetail({
         )}
 
         {skill.source && (
-          <div className="text-[11px] text-[var(--color-text-dim)] mb-4">
+          <div className="text-base text-[var(--color-text-dim)] mb-4">
             {skill.source}
           </div>
         )}
@@ -144,7 +144,7 @@ export function InstalledSkillDetail({
                   onChange={(e) => setDraft(e.target.value)}
                   rows={20}
                   className="w-full px-3 py-2 rounded border border-[var(--color-border-strong)]
-                    bg-[var(--color-bg)] text-[13px] text-[var(--color-text)]
+                    bg-[var(--color-bg)] text-base text-[var(--color-text)]
                     focus:outline-none focus:border-[var(--color-text)]
                     font-mono leading-relaxed resize-y"
                 />
@@ -186,17 +186,17 @@ export function InstalledSkillDetail({
                   onClick={() =>
                     setExpandedFile(expandedFile === name ? null : name)
                   }
-                  className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] "
                 >
-                  <span className="text-[13px] font-medium text-[var(--color-text)]">
+                  <span className="text-base font-medium text-[var(--color-text)]">
                     {name}
                   </span>
-                  <span className="text-[11px] text-[var(--color-text-dim)]">
+                  <span className="text-base text-[var(--color-text-dim)]">
                     {expandedFile === name ? "▾" : "▸"}
                   </span>
                 </button>
                 {expandedFile === name && (
-                  <div className="border-t border-[var(--color-border)] px-4 py-3 orca-prose text-[13px]">
+                  <div className="border-t border-[var(--color-border)] px-4 py-3 orca-prose text-base">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
                       components={mdComponents}
@@ -223,18 +223,18 @@ export function InstalledSkillDetail({
                   onClick={() =>
                     setExpandedFile(expandedFile === name ? null : name)
                   }
-                  className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] "
                 >
-                  <span className="text-[13px] font-medium font-mono text-[var(--color-text)]">
+                  <span className="text-base font-medium font-mono text-[var(--color-text)]">
                     {name}
                   </span>
-                  <span className="text-[11px] text-[var(--color-text-dim)]">
+                  <span className="text-base text-[var(--color-text-dim)]">
                     {expandedFile === name ? "▾" : "▸"}
                   </span>
                 </button>
                 {expandedFile === name && (
                   <div className="border-t border-[var(--color-border)]">
-                    <pre className="px-4 py-3 overflow-x-auto text-[12px] leading-relaxed bg-[var(--color-surface-2)]">
+                    <pre className="px-4 py-3 overflow-x-auto text-base leading-relaxed bg-[var(--color-surface-2)]">
                       <code>{(skill.scripts || {})[name] || ""}</code>
                     </pre>
                   </div>

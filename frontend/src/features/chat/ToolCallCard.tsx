@@ -185,7 +185,7 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-[var(--color-surface-2)] text-left transition-colors"
+        className="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-[var(--color-surface-2)] text-left "
       >
         <svg
           viewBox="0 0 24 24"
@@ -194,10 +194,10 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
         >
           <path d="M8 5l8 7-8 7V5z" />
         </svg>
-        <span className="font-mono text-xs text-[var(--color-text-dim)]">
+        <span className="font-mono text-base text-[var(--color-text-dim)]">
           $
         </span>
-        <code className="font-mono text-[12.5px] text-[var(--color-accent)]">
+        <code className="font-mono text-base text-[var(--color-accent)]">
           {name}
         </code>
         <span className="flex-1" />
@@ -212,8 +212,8 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
               type="button"
               onClick={handleApprove}
               disabled={busy}
-              className="px-2 py-0.5 rounded text-[11px] font-medium bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20
-                hover:bg-[var(--color-ok)]/20 disabled:opacity-50 transition-colors"
+              className="px-2 py-0.5 rounded text-base font-medium bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20
+                hover:bg-[var(--color-ok)]/20 disabled:opacity-50 "
             >
               ✓ 确认
             </button>
@@ -221,15 +221,15 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
               type="button"
               onClick={handleReject}
               disabled={busy}
-              className="px-2 py-0.5 rounded text-[11px] font-medium bg-[var(--color-surface-2)] text-[var(--color-text-dim)] border border-[var(--color-border)]
-                hover:text-[var(--color-danger)] hover:border-[var(--color-danger)]/30 disabled:opacity-50 transition-colors"
+              className="px-2 py-0.5 rounded text-base font-medium bg-[var(--color-surface-2)] text-[var(--color-text-dim)] border border-[var(--color-border)]
+                hover:text-[var(--color-danger)] hover:border-[var(--color-danger)]/30 disabled:opacity-50 "
             >
               ✗ 拒绝
             </button>
           </span>
         )}
 
-        <span className={`flex items-center gap-1 text-[12px] ${stateColor}`}>
+        <span className={`flex items-center gap-1 text-base ${stateColor}`}>
           {stateIcon}
           {stateLabel}
         </span>
@@ -237,7 +237,7 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
 
       {/* 审批描述 */}
       {isApprovalPending && approval?.description && (
-        <div className="px-3 py-1.5 border-t border-[var(--color-border)] text-[12px] text-[var(--color-warn)] bg-[var(--color-warn)]/5">
+        <div className="px-3 py-1.5 border-t border-[var(--color-border)] text-base text-[var(--color-warn)] bg-[var(--color-warn)]/5">
           等待确认：{approval.description}
         </div>
       )}
@@ -245,20 +245,20 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
       {open && (
         <div className="px-3 pb-2.5 pt-1 border-t border-[var(--color-border)] space-y-2 orca-fade-in">
           <div>
-            <div className="text-[12px] font-medium text-[var(--color-text-dim)] mb-1">
+            <div className="text-base font-medium text-[var(--color-text-dim)] mb-1">
               输入
             </div>
-            <pre className="bg-[var(--color-bg)] border border-[var(--color-border)] p-2 rounded overflow-x-auto text-[11.5px] font-mono text-[var(--color-text-muted)] leading-[1.55]">
+            <pre className="bg-[var(--color-bg)] border border-[var(--color-border)] p-2 rounded overflow-x-auto text-base font-mono text-[var(--color-text-muted)] leading-[1.55]">
               {prettyJSON(toolCall.function.arguments)}
             </pre>
           </div>
           {!running && !approval && (
             <div>
-              <div className="text-[12px] font-medium text-[var(--color-text-dim)] mb-1">
+              <div className="text-base font-medium text-[var(--color-text-dim)] mb-1">
                 输出
               </div>
               <pre
-                className={`bg-[var(--color-bg)] border border-[var(--color-border)] p-2 rounded overflow-x-auto whitespace-pre-wrap text-[11.5px] font-mono leading-[1.55] ${
+                className={`bg-[var(--color-bg)] border border-[var(--color-border)] p-2 rounded overflow-x-auto whitespace-pre-wrap text-base font-mono leading-[1.55] ${
                   isError
                     ? "text-[var(--color-danger)]"
                     : "text-[var(--color-text-muted)]"

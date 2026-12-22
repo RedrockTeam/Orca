@@ -69,7 +69,7 @@ export function LoginPage({
           </Button>
           <div className="flex items-center gap-3 my-5">
             <div className="flex-1 border-t border-[var(--color-border)]" />
-            <span className="text-[12px] text-[var(--color-text-dim)]">
+            <span className="text-base text-[var(--color-text-dim)]">
               或用密码登录
             </span>
             <div className="flex-1 border-t border-[var(--color-border)]" />
@@ -78,7 +78,7 @@ export function LoginPage({
       )}
       <form onSubmit={handleSubmit} className="space-y-4">
         {err && (
-          <div role="alert" className="text-[13px] text-[var(--color-danger)]">
+          <div role="alert" className="text-base text-[var(--color-danger)]">
             {err}
           </div>
         )}

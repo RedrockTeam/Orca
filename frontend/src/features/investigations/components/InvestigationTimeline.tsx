@@ -42,7 +42,7 @@ export function InvestigationTimeline({
         )}
       </div>
       {entries.length === 0 ? (
-        <div className="text-[12.5px] text-[var(--color-text-dim)] italic">
+        <div className="text-base text-[var(--color-text-dim)] italic">
           还没有条目。
         </div>
       ) : (
@@ -62,14 +62,14 @@ export function InvestigationTimeline({
                 setEntryType(e.target.value as InvestigationEntryType)
               }
               className="px-2 h-7 rounded border border-[var(--color-border-strong)]
-                      bg-[var(--color-bg)] text-[11.5px] font-mono text-[var(--color-text)]
+                      bg-[var(--color-bg)] text-base font-mono text-[var(--color-text)]
                       focus:border-[var(--color-text)] focus:outline-none"
             >
               <option value="note">备注</option>
               <option value="discovery">发现</option>
               <option value="action">操作</option>
             </select>
-            <span className="text-[12px] text-[var(--color-text-dim)]">
+            <span className="text-base text-[var(--color-text-dim)]">
               手动添加
             </span>
           </div>
@@ -79,8 +79,8 @@ export function InvestigationTimeline({
             placeholder="内容（markdown）"
             rows={4}
             className="w-full px-3 py-2 rounded border border-[var(--color-border)]
-                    bg-[var(--color-bg)] text-[13px] text-[var(--color-text)] leading-relaxed
-                    focus:border-[var(--color-text)] focus:outline-none transition-colors"
+                    bg-[var(--color-bg)] text-base text-[var(--color-text)] leading-relaxed
+                    focus:border-[var(--color-text)] focus:outline-none "
           />
           <div className="mt-2 flex gap-2 justify-end">
             <Button

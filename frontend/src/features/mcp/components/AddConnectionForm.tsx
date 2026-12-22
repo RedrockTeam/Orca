@@ -56,12 +56,12 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
       className="mb-6 rounded-md border border-[var(--color-accent)]/40 bg-[var(--color-surface)]/50 p-4 space-y-3"
     >
       {err && (
-        <div className="text-[12px] text-[var(--color-danger)] font-mono">
+        <div className="text-base text-[var(--color-danger)] font-mono">
           {err}
         </div>
       )}
       <label className="block">
-        <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
+        <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
           名称 <span className="text-[var(--color-danger)]">*</span>
         </span>
         <Input
@@ -74,7 +74,7 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
       </label>
       {!isStdio && (
         <label className="block">
-          <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
+          <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
             URL <span className="text-[var(--color-danger)]">*</span>
           </span>
           <Input
@@ -89,7 +89,7 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
       {isStdio && (
         <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
+            <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
               命令 <span className="text-[var(--color-danger)]">*</span>
             </span>
             <Input
@@ -101,7 +101,7 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
             />
           </label>
           <label className="block">
-            <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
+            <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
               参数
             </span>
             <Input
@@ -116,14 +116,14 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
       <button
         type="button"
         onClick={() => setShowAdv(!showAdv)}
-        className="text-[12px] text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+        className="text-base text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
       >
         {showAdv ? "▾" : "▸"} 高级设置
       </button>
       {showAdv && (
         <div className="space-y-3 pl-3 border-l-2 border-[var(--color-border)]">
           <label className="block">
-            <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
+            <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
               传输方式
             </span>
             <select
@@ -137,7 +137,7 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
           </label>
           {!isStdio && (
             <label className="block">
-              <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
+              <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
                 认证
               </span>
               <select
@@ -152,7 +152,7 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
           )}
           {authType !== "oauth" && (
             <label className="block">
-              <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
+              <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
                 自定义请求头（每行一个，格式 Key: Value）
               </span>
               <textarea

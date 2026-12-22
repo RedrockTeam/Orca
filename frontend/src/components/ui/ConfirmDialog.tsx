@@ -17,7 +17,6 @@ interface Props {
 
 export function ConfirmDialog({
   open,
-
   title,
   description,
   subject,
@@ -36,16 +35,16 @@ export function ConfirmDialog({
     >
       <LayerDialog.Content closeLabel="关闭">
         <LayerDialog.Title>{title}</LayerDialog.Title>
-        {description && (
-          <LayerDialog.Description>{description}</LayerDialog.Description>
-        )}
-        {subject && (
-          <LayerDialog.Body>
+        <LayerDialog.Body>
+          {description && (
+            <p className="mb-3 text-kumo-subtle">{description}</p>
+          )}
+          {subject && (
             <div className="break-all rounded-lg bg-kumo-tint px-3 py-2">
               {subject}
             </div>
-          </LayerDialog.Body>
-        )}
+          )}
+        </LayerDialog.Body>
         <LayerDialog.Actions dismissLabel={cancelLabel}>
           <LayerDialog.Action
             variant={danger ? "destructive" : "primary"}

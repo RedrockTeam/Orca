@@ -71,7 +71,7 @@ export function LLMSection({
       <LayerCard className="px-5 py-4">
         <div className="flex items-center gap-3 mb-3">
           <StatusDot ok={!!llm?.configured} />
-          <span className="text-[13px] text-[var(--color-text)]">
+          <span className="text-base text-[var(--color-text)]">
             {llm?.configured ? `${llm.provider} / ${llm.model}` : "未配置"}
           </span>
           {!editing && (
@@ -106,13 +106,13 @@ export function LLMSection({
           )}
         </div>
         {llm?.last_error && (
-          <div className="text-[12px] text-[var(--color-danger)] font-mono mb-3">
+          <div className="text-base text-[var(--color-danger)] font-mono mb-3">
             {llm.last_error}
           </div>
         )}
         {testResult && (
           <div
-            className={`text-[12px] font-mono mb-3 ${testResult.ok ? "text-[var(--color-ok)]" : "text-[var(--color-danger)]"}`}
+            className={`text-base font-mono mb-3 ${testResult.ok ? "text-[var(--color-ok)]" : "text-[var(--color-danger)]"}`}
           >
             {testResult.ok
               ? `连接正常 — ${testResult.reply?.slice(0, 80)}`
@@ -125,7 +125,7 @@ export function LLMSection({
             className="space-y-3 border-t border-[var(--color-border)] pt-3"
           >
             {err && (
-              <div className="text-[12px] text-[var(--color-danger)] font-mono">
+              <div className="text-base text-[var(--color-danger)] font-mono">
                 {err}
               </div>
             )}

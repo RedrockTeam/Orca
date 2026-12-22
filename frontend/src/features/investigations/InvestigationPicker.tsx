@@ -135,23 +135,23 @@ function PickerContent({
             value={searchQuery}
             onChange={(e) => onSearchQueryChange(e.target.value)}
             placeholder="搜索调查…"
-            className="w-full bg-transparent text-[13px] outline-none text-[var(--color-text)] placeholder:text-[var(--color-text-dim)]"
+            className="w-full bg-transparent text-base outline-none text-[var(--color-text)] placeholder:text-[var(--color-text-dim)]"
           />
         </div>
       )}
       <div className="flex-1 overflow-y-auto">
         {loading && (
-          <div className="px-3 py-3 text-[12px] text-[var(--color-text-dim)]">
+          <div className="px-3 py-3 text-base text-[var(--color-text-dim)]">
             加载中…
           </div>
         )}
         {err && (
-          <div className="px-3 py-3 text-[12px] text-[var(--color-danger)]">
+          <div className="px-3 py-3 text-base text-[var(--color-danger)]">
             加载失败：{err}
           </div>
         )}
         {!loading && !err && filtered.length === 0 && (
-          <div className="px-3 py-3 text-[12px] text-[var(--color-text-dim)]">
+          <div className="px-3 py-3 text-base text-[var(--color-text-dim)]">
             {items.length === 0 ? "暂无活跃调查" : "没有匹配结果"}
           </div>
         )}
@@ -165,11 +165,11 @@ function PickerContent({
               ${idx === highlight ? "bg-[var(--color-accent-soft)]" : "hover:bg-[var(--color-surface-2)]"}`}
           >
             <SeverityDot severity={inv.severity} />
-            <span className="flex-1 truncate text-[13px] text-[var(--color-text)]">
+            <span className="flex-1 truncate text-base text-[var(--color-text)]">
               {inv.title || "未命名调查"}
             </span>
             <StatusBadge status={inv.status} />
-            <span className="font-mono text-[10.5px] text-[var(--color-text-dim)] shrink-0">
+            <span className="font-mono text-base text-[var(--color-text-dim)] shrink-0">
               {inv.id.slice(0, 6)}
             </span>
           </button>

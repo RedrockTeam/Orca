@@ -173,10 +173,10 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
   return (
     <div className="flex flex-col h-full min-h-0 bg-[var(--color-bg)]">
       {/* Strip */}
-      <div className="flex items-center justify-between px-3 h-9 border-b border-[var(--color-border)] font-mono text-[11px]">
+      <div className="flex items-center justify-between px-3 h-9 border-b border-[var(--color-border)] font-mono text-base">
         <div className="flex items-center gap-1.5 text-[var(--color-text-muted)]">
           <span className="text-[var(--color-accent)]">✦</span>
-          <span className="text-[13px]">对话</span>
+          <span className="text-base">对话</span>
           {conversationId && (
             <>
               <span className="text-[var(--color-text-dim)]">·</span>
@@ -191,7 +191,7 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
           onClick={onClose}
           className="w-6 h-6 grid place-items-center rounded
             text-[var(--color-text-dim)] hover:text-[var(--color-text)]
-            hover:bg-[var(--color-surface-2)] transition-colors"
+            hover:bg-[var(--color-surface-2)] "
           aria-label="关闭"
         >
           <svg
@@ -210,14 +210,14 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
       {/* 顶部 chip bar：本对话已关联的 investigations（发送后才有） */}
       {conversationId && convInvestigations.length > 0 && (
         <div className="border-b border-[var(--color-border)] px-3 py-2 flex items-center gap-1.5 flex-wrap">
-          <span className="text-[10.5px] font-medium text-[var(--color-text-dim)] mr-1">
+          <span className="text-base font-medium text-[var(--color-text-dim)] mr-1">
             引用
           </span>
           {convInvestigations.map((inv) => (
             <span
               key={inv.id}
               className="group inline-flex items-center gap-1.5 pl-2 pr-1 py-0.5 rounded-md
-                border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[11.5px] max-w-[240px]"
+                border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-base max-w-[240px]"
             >
               <SeverityDot severity={inv.severity} />
               <button
@@ -248,7 +248,7 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
       <div className="flex-1 overflow-y-auto orca-grid">
         <div className="px-3 py-4">
           {showEmpty && (
-            <div className="orca-fade-in text-[12.5px] text-[var(--color-text-dim)] leading-relaxed">
+            <div className="orca-fade-in text-base text-[var(--color-text-dim)] leading-relaxed">
               <p className="mb-1 text-[var(--color-text-muted)]">
                 基于当前调查问点什么？
               </p>
@@ -269,7 +269,7 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
             ),
           )}
           {loading && turns[turns.length - 1]?.kind === "user" && (
-            <div className="flex items-center gap-2 text-[11.5px] font-mono text-[var(--color-text-dim)] pl-4">
+            <div className="flex items-center gap-2 text-base font-mono text-[var(--color-text-dim)] pl-4">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] orca-pulse-dot" />
               thinking…
             </div>
@@ -286,7 +286,7 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
         <div
           className="rounded-md border border-[var(--color-border-strong)]
             bg-[var(--color-surface)]
-            focus-within:border-[var(--color-text)] transition-colors"
+            focus-within:border-[var(--color-text)] "
         >
           {referencedInvs.length > 0 && (
             <div className="flex flex-wrap gap-1.5 px-2.5 py-1.5 border-b border-[var(--color-border)]">
@@ -304,7 +304,7 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
             </div>
           )}
           <div className="flex items-end gap-2 px-2.5 py-1.5">
-            <span className="font-mono text-[var(--color-text-dim)] select-none pt-[6px] text-[12px]">
+            <span className="font-mono text-[var(--color-text-dim)] select-none pt-[6px] text-base">
               &gt;
             </span>
             <textarea
@@ -314,7 +314,7 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
               onKeyDown={handleKey}
               placeholder="基于这条调查继续问…"
               rows={1}
-              className="flex-1 resize-none bg-transparent text-[13.5px] text-[var(--color-text)]
+              className="flex-1 resize-none bg-transparent text-base text-[var(--color-text)]
                 placeholder-[var(--color-text-dim)] focus:outline-none py-1 leading-relaxed
                 max-h-[160px]"
             />

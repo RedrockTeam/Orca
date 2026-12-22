@@ -41,7 +41,7 @@ export function TimelineEntry({ entry }: { entry: InvestigationEntry }) {
     return (
       <div className="relative">
         <span className="absolute -left-[27px] top-[9px] w-2.5 h-2.5 rounded-full border-2 border-[var(--color-bg)] bg-[var(--color-border)]" />
-        <div className="flex items-center gap-2 text-[12px] text-[var(--color-text-dim)]">
+        <div className="flex items-center gap-2 text-base text-[var(--color-text-dim)]">
           <span>↗ 状态变更：{entry.content}</span>
           <span>{formatRelativeTime(entry.created_at)}</span>
         </div>
@@ -57,7 +57,7 @@ export function TimelineEntry({ entry }: { entry: InvestigationEntry }) {
       />
       <div className="flex items-center gap-2 mb-1.5">
         <span
-          className="inline-flex px-2 py-0.5 rounded text-[12px] font-semibold"
+          className="inline-flex px-2 py-0.5 rounded text-base font-semibold"
           style={{
             color,
             backgroundColor: `color-mix(in srgb, ${color} 12%, transparent)`,
@@ -66,15 +66,15 @@ export function TimelineEntry({ entry }: { entry: InvestigationEntry }) {
           {typeIcon[entry.type] ? typeIcon[entry.type] + " " : ""}
           {typeLabel[entry.type] || entry.type}
         </span>
-        <span className="text-[12px] text-[var(--color-text-dim)]">
+        <span className="text-base text-[var(--color-text-dim)]">
           {entry.author === "ai" ? "AI" : entry.author}
         </span>
-        <span className="text-[12px] text-[var(--color-text-dim)]">
+        <span className="text-base text-[var(--color-text-dim)]">
           {formatRelativeTime(entry.created_at)}
         </span>
       </div>
       <div
-        className={`orca-prose text-[13.5px] ${
+        className={`orca-prose text-base ${
           ["report", "solution", "review"].includes(entry.type)
             ? "rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3"
             : ""

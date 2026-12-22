@@ -30,7 +30,7 @@ export function EventsList({ refreshToken, activeEventId }: SidebarListProps) {
               type="button"
               onClick={() => navigate(`/events/${ev.id}`)}
               className={`w-full text-left relative flex items-center gap-2 pl-3 pr-2 min-w-0 py-[7px] rounded-md
-                text-[12.5px] transition-colors
+                text-base
                 ${
                   active
                     ? "bg-[var(--color-surface-2)] text-[var(--color-text)]"
@@ -40,7 +40,7 @@ export function EventsList({ refreshToken, activeEventId }: SidebarListProps) {
               {active && <ActiveBar />}
               <SeverityDot severity={ev.severity} />
               <span className="flex-1 truncate">{ev.title}</span>
-              <span className="shrink-0 text-[11px] text-[var(--color-text-dim)]">
+              <span className="shrink-0 text-base text-[var(--color-text-dim)]">
                 {formatShort(ev.created_at)}
               </span>
               {!processed && (

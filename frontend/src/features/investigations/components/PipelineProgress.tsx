@@ -23,7 +23,7 @@ export function PipelineProgress({ status }: { status: string }) {
               />
             )}
             <div
-              className={`flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-medium transition-all ${
+              className={`flex items-center gap-1 px-2 py-1 rounded-full text-base font-medium ${
                 isActive
                   ? "bg-[var(--color-accent-soft)] text-[var(--color-accent)] ring-1 ring-[var(--color-accent)]/30"
                   : isDone

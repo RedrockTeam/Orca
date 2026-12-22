@@ -74,7 +74,7 @@ export function EventDetailPanel({ id }: Props) {
     return (
       <div className="flex flex-col flex-1 min-h-0 h-full">
         <TopBar id={id} />
-        <div className="flex-1 flex items-center justify-center text-[13px] text-[var(--color-danger)] font-mono">
+        <div className="flex-1 flex items-center justify-center text-base text-[var(--color-danger)] font-mono">
           {err}
         </div>
       </div>
@@ -85,7 +85,7 @@ export function EventDetailPanel({ id }: Props) {
     return (
       <div className="flex flex-col flex-1 min-h-0 h-full">
         <TopBar id={id} />
-        <div className="flex-1 flex items-center justify-center text-[12.5px] text-[var(--color-text-dim)]">
+        <div className="flex-1 flex items-center justify-center text-base text-[var(--color-text-dim)]">
           加载中…
         </div>
       </div>
@@ -103,16 +103,16 @@ export function EventDetailPanel({ id }: Props) {
         <div className="max-w-3xl mx-auto px-6 py-8">
           {/* 事件元信息 */}
           <div className="mb-6">
-            <div className="flex items-center gap-2 mb-2 text-[12px] text-[var(--color-text-dim)]">
+            <div className="flex items-center gap-2 mb-2 text-base text-[var(--color-text-dim)]">
               <span>来源：{event.source}</span>
               <span>·</span>
               <span>{formatRelativeTime(event.created_at)}</span>
               {!processed ? (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--color-warn)]/10 text-[var(--color-warn)] border border-[var(--color-warn)]/20">
+                <span className="ml-2 px-2 py-0.5 rounded-full text-base font-medium bg-[var(--color-warn)]/10 text-[var(--color-warn)] border border-[var(--color-warn)]/20">
                   处理中
                 </span>
               ) : (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20">
+                <span className="ml-2 px-2 py-0.5 rounded-full text-base font-medium bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20">
                   已处理
                 </span>
               )}
@@ -129,10 +129,10 @@ export function EventDetailPanel({ id }: Props) {
             {/* 处理摘要 */}
             {event.agent_summary && (
               <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/60 px-4 py-3 mb-4">
-                <div className="text-[13px] font-medium text-[var(--color-text-muted)] mb-1.5">
+                <div className="text-base font-medium text-[var(--color-text-muted)] mb-1.5">
                   处理摘要
                 </div>
-                <div className="orca-prose text-[13.5px]">
+                <div className="orca-prose text-base">
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>
                     {event.agent_summary}
                   </ReactMarkdown>
@@ -144,7 +144,7 @@ export function EventDetailPanel({ id }: Props) {
           {/* 关联调查 */}
           {investigations.length > 0 && (
             <div className="mb-8">
-              <div className="text-[15px] font-semibold text-[var(--color-text)] mb-2">
+              <div className="text-base font-semibold text-[var(--color-text)] mb-2">
                 关联调查
               </div>
               <div className="flex flex-col gap-1.5">
@@ -154,10 +154,10 @@ export function EventDetailPanel({ id }: Props) {
                     type="button"
                     onClick={() => navigate(`/i/${inv.id}`)}
                     className="group flex items-center gap-2 px-3 py-2 rounded-md border border-[var(--color-border)]
-                      hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface)] text-left transition-colors"
+                      hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface)] text-left "
                   >
                     <SeverityDot severity={inv.severity} />
-                    <span className="flex-1 truncate text-[13.5px] text-[var(--color-text)]">
+                    <span className="flex-1 truncate text-base text-[var(--color-text)]">
                       {inv.title || "未命名调查"}
                     </span>
                     <StatusBadge status={inv.status} />
@@ -169,18 +169,18 @@ export function EventDetailPanel({ id }: Props) {
 
           {/* Agent 处理过程 — 平铺式，不用对话气泡 */}
           <div className="mb-6">
-            <div className="text-[15px] font-semibold text-[var(--color-text)] mb-3">
+            <div className="text-base font-semibold text-[var(--color-text)] mb-3">
               处理过程
             </div>
 
             {!event.conversation_id && (
-              <div className="text-[12.5px] text-[var(--color-text-dim)]">
+              <div className="text-base text-[var(--color-text-dim)]">
                 暂无处理记录
               </div>
             )}
 
             {event.conversation_id && messages === null && (
-              <div className="text-[12.5px] text-[var(--color-text-dim)]">
+              <div className="text-base text-[var(--color-text-dim)]">
                 加载中…
               </div>
             )}
@@ -189,7 +189,7 @@ export function EventDetailPanel({ id }: Props) {
               !processed &&
               assistantMessages.length === 0 &&
               messages !== null && (
-                <div className="flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]">
+                <div className="flex items-center gap-2 text-base text-[var(--color-text-dim)]">
                   <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse" />
                   Agent 正在处理中…
                 </div>
@@ -201,7 +201,7 @@ export function EventDetailPanel({ id }: Props) {
                   <div key={m.id}>
                     {/* 文字内容 */}
                     {m.content && (
-                      <div className="orca-prose text-[13.5px] mb-2">
+                      <div className="orca-prose text-base mb-2">
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>
                           {m.content}
                         </ReactMarkdown>
@@ -278,10 +278,10 @@ function TopBar({ id }: { id: string }) {
           <path d="M15 18l-6-6 6-6" />
         </svg>
       </button>
-      <span className="text-[14px] font-medium text-[var(--color-text)]">
+      <span className="text-base font-medium text-[var(--color-text)]">
         事件详情
       </span>
-      <span className="text-[12px] text-[var(--color-text-dim)] ml-2 hidden md:inline">
+      <span className="text-base text-[var(--color-text-dim)] ml-2 hidden md:inline">
         {id.slice(0, 8)}
       </span>
     </header>

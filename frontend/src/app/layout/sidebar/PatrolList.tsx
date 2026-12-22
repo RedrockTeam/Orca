@@ -31,7 +31,7 @@ export function PatrolList({ refreshToken }: SidebarListProps) {
             key={p.id}
             type="button"
             onClick={() => navigate(`/patrol/${p.id}`)}
-            className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded text-left transition-colors mb-0.5
+            className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded text-left mb-0.5
               ${
                 activeId === p.id
                   ? "bg-[var(--color-surface-2)] text-[var(--color-text)]"
@@ -48,13 +48,13 @@ export function PatrolList({ refreshToken }: SidebarListProps) {
               }`}
             />
             <div className="flex-1 min-w-0">
-              <div className="text-[13px] font-semibold truncate">{p.name}</div>
-              <div className="text-[11px] text-[var(--color-text-dim)] font-mono">
+              <div className="text-base font-semibold truncate">{p.name}</div>
+              <div className="text-base text-[var(--color-text-dim)] font-mono">
                 {p.schedule}
               </div>
             </div>
             {!p.enabled && (
-              <span className="text-[10px] text-[var(--color-text-dim)] shrink-0">
+              <span className="text-base text-[var(--color-text-dim)] shrink-0">
                 禁用
               </span>
             )}

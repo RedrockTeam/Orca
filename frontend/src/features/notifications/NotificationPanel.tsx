@@ -1,4 +1,4 @@
-import { Button, Input } from "@cloudflare/kumo";
+import { LayerCard, Button, Input } from "@cloudflare/kumo";
 import { useEffect, useState, type FormEvent } from "react";
 import { authFetch } from "../../api/client";
 
@@ -83,9 +83,9 @@ export function NotificationPanel() {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto pb-14 md:pb-0">
-      <div className="max-w-3xl mx-auto px-8 py-8">
-        <h1 className="text-[22px] font-semibold text-[var(--color-text)] mb-6">
+    <div className="flex-1 overflow-y-auto bg-kumo-canvas">
+      <div className="max-w-4xl mx-auto px-4 md:px-8 py-7">
+        <h1 className="text-2xl font-semibold text-[var(--color-text)] mb-6">
           通知
         </h1>
 
@@ -94,19 +94,19 @@ export function NotificationPanel() {
           <h2 className="text-[16px] font-semibold text-[var(--color-text)] mb-3">
             飞书应用机器人
           </h2>
-          <p className="text-[13px] text-[var(--color-text-muted)] mb-4">
+          <p className="text-base text-[var(--color-text-muted)] mb-4">
             事件创建、调查创建、调查解决时自动推送卡片消息到飞书群。
           </p>
-          <div className="rounded-md border border-[var(--color-border)] p-4">
+          <LayerCard className="px-5 py-4">
             <div className="flex items-center gap-3 mb-3">
               <span
                 className={`w-2 h-2 rounded-full shrink-0 ${cfg?.enabled ? "bg-[var(--color-ok)]" : "bg-[var(--color-warn)]"}`}
               />
-              <span className="text-[13px] text-[var(--color-text)]">
+              <span className="text-base text-[var(--color-text)]">
                 {cfg?.enabled ? "已启用" : "未配置"}
               </span>
               {cfg?.enabled && cfg.app_id && (
-                <span className="text-[12px] text-[var(--color-text-dim)]">
+                <span className="text-base text-[var(--color-text-dim)]">
                   App: {cfg.app_id}
                 </span>
               )}
@@ -129,7 +129,7 @@ export function NotificationPanel() {
               )}
             </div>
             {testResult && (
-              <div className="text-[12px] text-[var(--color-ok)] mb-3">
+              <div className="text-base text-[var(--color-ok)] mb-3">
                 {testResult}
               </div>
             )}
@@ -140,11 +140,11 @@ export function NotificationPanel() {
                 className="space-y-3 border-t border-[var(--color-border)] pt-3"
               >
                 {err && (
-                  <div className="text-[12px] text-[var(--color-danger)]">
+                  <div className="text-base text-[var(--color-danger)]">
                     {err}
                   </div>
                 )}
-                <label className="flex items-center gap-2 text-[13px] text-[var(--color-text)]">
+                <label className="flex items-center gap-2 text-base text-[var(--color-text)]">
                   <input
                     type="checkbox"
                     checked={enabled}
@@ -154,7 +154,7 @@ export function NotificationPanel() {
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block">
-                    <span className="text-[12px] text-[var(--color-text-dim)] mb-1 block">
+                    <span className="text-base text-[var(--color-text-dim)] mb-1 block">
                       App ID
                     </span>
                     <Input
@@ -164,7 +164,7 @@ export function NotificationPanel() {
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[12px] text-[var(--color-text-dim)] mb-1 block">
+                    <span className="text-base text-[var(--color-text-dim)] mb-1 block">
                       App Secret
                     </span>
                     <Input
@@ -177,7 +177,7 @@ export function NotificationPanel() {
                   </label>
                 </div>
                 <label className="block">
-                  <span className="text-[12px] text-[var(--color-text-dim)] mb-1 block">
+                  <span className="text-base text-[var(--color-text-dim)] mb-1 block">
                     群 Chat ID
                   </span>
                   <Input
@@ -187,7 +187,7 @@ export function NotificationPanel() {
                     className="w-full"
                   />
                 </label>
-                <p className="text-[11px] text-[var(--color-text-dim)]">
+                <p className="text-base text-[var(--color-text-dim)]">
                   在飞书开放平台创建应用，添加「机器人」能力，获取 App ID 和
                   Secret。 将机器人添加到目标群后，通过 API 获取群的 Chat ID。
                 </p>
@@ -205,7 +205,7 @@ export function NotificationPanel() {
                 </div>
               </form>
             )}
-          </div>
+          </LayerCard>
         </section>
       </div>
     </div>

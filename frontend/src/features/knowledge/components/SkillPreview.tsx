@@ -46,25 +46,25 @@ export function SkillPreview({
           </Button>
         )}
         {selected.has(preview.name) && (
-          <span className="text-[11px] px-2 py-1 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-accent)]/20">
+          <span className="text-base px-2 py-1 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-accent)]/20">
             已选中
           </span>
         )}
         {preview.installed && (
-          <span className="text-[11px] px-2 py-1 rounded-full bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20">
+          <span className="text-base px-2 py-1 rounded-full bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20">
             已安装
           </span>
         )}
       </div>
 
       {preview.description && (
-        <p className="text-[13px] text-[var(--color-text-muted)] mb-3 leading-relaxed">
+        <p className="text-base text-[var(--color-text-muted)] mb-3 leading-relaxed">
           {preview.description}
         </p>
       )}
 
       {fmEntries.length > 0 && (
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 mb-4 text-[12px]">
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 mb-4 text-base">
           {fmEntries.map(([key, val]) => (
             <div key={key} className="flex items-center gap-1.5">
               <span className="text-[var(--color-text-dim)]">{key}:</span>
@@ -77,7 +77,7 @@ export function SkillPreview({
                     .map((tag: string) => (
                       <span
                         key={tag}
-                        className="px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-muted)] text-[10px]"
+                        className="px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-muted)] text-base"
                       >
                         {tag}
                       </span>
@@ -91,7 +91,7 @@ export function SkillPreview({
         </div>
       )}
 
-      <div className="text-[11px] text-[var(--color-text-dim)] mb-4">
+      <div className="text-base text-[var(--color-text-dim)] mb-4">
         {scannedRepo}/{preview.path}
       </div>
 
@@ -149,17 +149,17 @@ export function SkillPreview({
                 onClick={() =>
                   setExpandedFile(expandedFile === name ? null : name)
                 }
-                className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] transition-colors"
+                className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] "
               >
-                <span className="text-[13px] font-medium text-[var(--color-text)]">
+                <span className="text-base font-medium text-[var(--color-text)]">
                   {name}
                 </span>
-                <span className="text-[11px] text-[var(--color-text-dim)]">
+                <span className="text-base text-[var(--color-text-dim)]">
                   {expandedFile === name ? "▾" : "▸"}
                 </span>
               </button>
               {expandedFile === name && (
-                <div className="border-t border-[var(--color-border)] px-4 py-3 orca-prose text-[13px]">
+                <div className="border-t border-[var(--color-border)] px-4 py-3 orca-prose text-base">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     components={mdComponents}
@@ -185,18 +185,18 @@ export function SkillPreview({
                 onClick={() =>
                   setExpandedFile(expandedFile === name ? null : name)
                 }
-                className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] transition-colors"
+                className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] "
               >
-                <span className="text-[13px] font-medium font-mono text-[var(--color-text)]">
+                <span className="text-base font-medium font-mono text-[var(--color-text)]">
                   {name}
                 </span>
-                <span className="text-[11px] text-[var(--color-text-dim)]">
+                <span className="text-base text-[var(--color-text-dim)]">
                   {expandedFile === name ? "▾" : "▸"}
                 </span>
               </button>
               {expandedFile === name && (
                 <div className="border-t border-[var(--color-border)]">
-                  <pre className="px-4 py-3 overflow-x-auto text-[12px] leading-relaxed bg-[var(--color-surface-2)]">
+                  <pre className="px-4 py-3 overflow-x-auto text-base leading-relaxed bg-[var(--color-surface-2)]">
                     <code>{(preview.scripts || {})[name] || ""}</code>
                   </pre>
                 </div>

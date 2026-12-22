@@ -43,7 +43,7 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
       {" "}
       <form onSubmit={handleSubmit} className="space-y-4">
         {err && (
-          <div role="alert" className="text-[13px] text-[var(--color-danger)]">
+          <div role="alert" className="text-base text-[var(--color-danger)]">
             {err}
           </div>
         )}
@@ -58,7 +58,7 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
             placeholder="https://orca.example.com"
             required
           />
-          <p className="text-[11px] text-[var(--color-text-dim)] mt-1">
+          <p className="text-base text-[var(--color-text-dim)] mt-1">
             用于 OAuth 回调等场景，不要以 / 结尾
           </p>
         </div>

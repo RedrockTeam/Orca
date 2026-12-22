@@ -10,7 +10,7 @@ export function PanelHeader({
 }) {
   return (
     <div className="flex items-center justify-between px-3 py-2.5 border-b border-[var(--color-border)]">
-      <span className="text-[13px] font-semibold text-[var(--color-text)]">
+      <span className="text-base font-semibold text-[var(--color-text)]">
         {title}
       </span>
       {action && (
@@ -30,7 +30,7 @@ export function ActiveBar() {
 
 export function EmptyHint({ children }: { children: React.ReactNode }) {
   return (
-    <div className="px-3 py-4 text-[11px] text-[var(--color-text-dim)] italic">
+    <div className="px-3 py-4 text-base text-[var(--color-text-dim)] italic">
       {children}
     </div>
   );

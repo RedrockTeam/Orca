@@ -129,7 +129,7 @@ export function KnowledgePanel() {
     <div className="flex flex-col flex-1 min-h-0 h-full">
       {/* 顶部工具栏 */}
       <header className="flex items-center justify-between px-4 md:px-6 h-12 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
-        <span className="text-[14px] font-medium text-[var(--color-text)]">
+        <span className="text-base font-medium text-[var(--color-text)]">
           {selectedSkill ? selectedSkill.name : "技能库"}
         </span>
         <div className="flex items-center gap-2">
@@ -137,7 +137,7 @@ export function KnowledgePanel() {
             <button
               type="button"
               onClick={() => setShowLog(!showLog)}
-              className="px-2 py-1 text-[12px] text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
+              className="px-2 py-1 text-base text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
             >
               {showLog ? "隐藏日志" : "查看日志"}
             </button>
@@ -176,7 +176,7 @@ export function KnowledgePanel() {
             <h2 className="font-semibold text-[22px] text-[var(--color-text)] mb-3">
               技能库为空
             </h2>
-            <p className="text-[13px] text-[var(--color-text-muted)] leading-relaxed">
+            <p className="text-base text-[var(--color-text-muted)] leading-relaxed">
               点击"扫描集群"，Agent 会探索 Kubernetes
               集群并为每个服务生成结构化的技能文档。
             </p>
@@ -196,7 +196,7 @@ export function KnowledgePanel() {
       {showMarket && !showLog && <InstallSkillsPage onInstalled={reload} />}
 
       {!selectedSkill && !showMarket && !empty && !showLog && (
-        <div className="flex-1 flex items-center justify-center text-[13px] text-[var(--color-text-dim)]">
+        <div className="flex-1 flex items-center justify-center text-base text-[var(--color-text-dim)]">
           选择左侧技能查看详情
         </div>
       )}

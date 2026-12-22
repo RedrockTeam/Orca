@@ -100,7 +100,7 @@ export function MetricRow({
     used != null && total > 0 ? Math.round((used / total) * 100) : null;
   return (
     <div>
-      <div className="flex items-center justify-between mb-1 text-[12px]">
+      <div className="flex items-center justify-between mb-1 text-base">
         <span className="text-[var(--color-text-muted)]">{label}</span>
         <span className="text-[var(--color-text)] font-mono">
           {used != null ? `${used.toFixed(1)}` : "—"} / {total.toFixed(1)}{" "}
@@ -118,7 +118,7 @@ export function MetricRow({
       <div className="h-2 rounded-full bg-[var(--color-surface-2)] overflow-hidden">
         {pct != null && (
           <div
-            className="h-full rounded-full transition-all"
+            className="h-full rounded-full "
             style={{
               width: `${Math.min(pct, 100)}%`,
               backgroundColor: pctColor(pct),
@@ -142,7 +142,7 @@ export function WorkloadRow({
   const pctDegraded = Math.round((counts.degraded / counts.total) * 100);
   return (
     <div>
-      <div className="flex items-center justify-between mb-1 text-[12px]">
+      <div className="flex items-center justify-between mb-1 text-base">
         <span className="text-[var(--color-text-muted)]">{label}</span>
         <span className="font-mono text-[var(--color-text)]">
           <span className="text-[var(--color-ok)]">{counts.ready}</span>
@@ -191,7 +191,7 @@ export function TopList({
 }) {
   if (!items || items.length === 0)
     return (
-      <div className="text-[13px] text-[var(--color-text-dim)]">暂无数据</div>
+      <div className="text-base text-[var(--color-text-dim)]">暂无数据</div>
     );
   const maxVal = getValue(items[0]) || 1;
   return (
@@ -211,16 +211,16 @@ export function TopList({
                   : "var(--color-text)",
               }}
             />
-            <div className="relative flex items-center gap-2 text-[12px] py-1 px-1">
+            <div className="relative flex items-center gap-2 text-base py-1 px-1">
               <span
-                className={`w-5 text-right shrink-0 font-mono ${isTop3 ? "text-[var(--color-accent)] font-bold" : "text-[var(--color-text-dim)]"}`}
+                className={`w-5 text-right shrink-0 font-mono ${isTop3 ? "text-[var(--color-accent)] font-semibold" : "text-[var(--color-text-dim)]"}`}
               >
                 {i + 1}
               </span>
               <span className="flex-1 truncate text-[var(--color-text)]">
                 {p.name}
               </span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-dim)] shrink-0">
+              <span className="text-base px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-dim)] shrink-0">
                 {p.namespace}
               </span>
               <span

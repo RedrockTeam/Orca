@@ -16,7 +16,7 @@ export function ScanLogPanel({
   return (
     <div className="border-b border-[var(--color-border)] bg-[var(--color-surface)]/50 max-h-[40vh] overflow-y-auto">
       <div className="max-w-3xl mx-auto px-6 py-4 space-y-2">
-        <div className="text-[11px] font-medium text-[var(--color-text-dim)] flex items-center gap-2">
+        <div className="text-base font-medium text-[var(--color-text-dim)] flex items-center gap-2">
           扫描日志{" "}
           {scanning && (
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
@@ -34,13 +34,13 @@ export function ScanLogPanel({
 function LogEntry({ entry }: { entry: ScanLogEntry }) {
   if (entry.role === "error")
     return (
-      <div className="text-[12px] text-[var(--color-danger)] font-mono">
+      <div className="text-base text-[var(--color-danger)] font-mono">
         ERROR: {entry.content}
       </div>
     );
   if (entry.role === "tool")
     return (
-      <div className="text-[12px] font-mono text-[var(--color-text-dim)] pl-4 border-l-2 border-[var(--color-border)]">
+      <div className="text-base font-mono text-[var(--color-text-dim)] pl-4 border-l-2 border-[var(--color-border)]">
         <span className="text-[var(--color-text-muted)]">
           {entry.tool_name}
         </span>{" "}
@@ -50,7 +50,7 @@ function LogEntry({ entry }: { entry: ScanLogEntry }) {
     );
   if (entry.tool_calls)
     return (
-      <div className="text-[12px] font-mono">
+      <div className="text-base font-mono">
         {entry.content && (
           <div className="text-[var(--color-text-muted)]">{entry.content}</div>
         )}
@@ -63,7 +63,7 @@ function LogEntry({ entry }: { entry: ScanLogEntry }) {
     );
   if (entry.content)
     return (
-      <div className="text-[12.5px] text-[var(--color-text)]">
+      <div className="text-base text-[var(--color-text)]">
         {entry.content.slice(0, 200)}
       </div>
     );

@@ -14,13 +14,13 @@ export function ConvInvChip({
     <span
       className="group inline-flex items-center gap-1.5 pl-2 pr-1 py-0.5 rounded-md
       border border-[var(--color-border-strong)] bg-[var(--color-surface)]
-      text-[12px] max-w-[320px]"
+      text-base max-w-[320px]"
     >
       <SeverityDot severity={inv.severity} />
       <button
         type="button"
         onClick={onOpen}
-        className="truncate text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors"
+        className="truncate text-[var(--color-text)] hover:text-[var(--color-accent)] "
         title={inv.title}
       >
         {inv.title || "未命名调查"}

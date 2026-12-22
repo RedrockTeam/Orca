@@ -1,3 +1,5 @@
+import { LayerCard } from "@cloudflare/kumo";
+import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { useState } from "react";
 import { authFetch } from "../../../api/client";
 import {
@@ -15,6 +17,7 @@ export function ConnectionRow({
   conn: MCPConnectionInfo;
   onChanged: () => void;
 }) {
+  const [deleting, setDeleting] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [useLocalhost, setUseLocalhost] = useState(false);
@@ -53,40 +56,52 @@ export function ConnectionRow({
   };
 
   return (
-    <div className="rounded-md border border-[var(--color-border)]">
+    <LayerCard>
+      <ConfirmDialog
+        open={deleting}
+        title="删除 MCP 连接？"
+        subject={conn.name}
+        confirmLabel="删除"
+        danger
+        onCancel={() => setDeleting(false)}
+        onConfirm={() => {
+          setDeleting(false);
+          void act(() => deleteMCPConnection(conn.id));
+        }}
+      />
       <button
         type="button"
         onClick={() => setExpanded(!expanded)}
-        className="w-full text-left px-4 py-3 hover:bg-[var(--color-surface)] transition-colors rounded-md"
+        className="w-full text-left px-4 py-3 hover:bg-[var(--color-surface)] rounded-md"
       >
         <div className="flex items-center gap-2 mb-1">
           <span
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: statusColor }}
           />
-          <span className="text-[14px] text-[var(--color-text)] flex-1 truncate font-medium">
+          <span className="text-base text-[var(--color-text)] flex-1 truncate font-medium">
             {conn.name}
           </span>
-          <span className="text-[11px] font-mono text-[var(--color-text-dim)] uppercase">
+          <span className="text-base font-mono text-[var(--color-text-dim)] uppercase">
             {conn.transport}
           </span>
         </div>
-        <div className="text-[11px] font-mono text-[var(--color-text-dim)]">
+        <div className="text-base font-mono text-[var(--color-text-dim)]">
           {statusText}
         </div>
       </button>
       {expanded && (
-        <div className="border-t border-[var(--color-border)] px-4 py-3 bg-[var(--color-surface)]/50 text-[12px] space-y-3">
+        <div className="border-t border-[var(--color-border)] px-4 py-3 bg-[var(--color-surface)]/50 text-base space-y-3">
           {conn.tools.length > 0 && (
             <div>
-              <div className="text-[10.5px] font-medium text-[var(--color-text-dim)] mb-1.5">
+              <div className="text-base font-medium text-[var(--color-text-dim)] mb-1.5">
                 工具
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {conn.tools.map((t) => (
                   <span
                     key={t}
-                    className="px-2 py-0.5 rounded border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]"
+                    className="px-2 py-0.5 rounded border border-[var(--color-border)] text-base font-mono text-[var(--color-text-muted)]"
                   >
                     {t}
                   </span>
@@ -94,7 +109,7 @@ export function ConnectionRow({
               </div>
             </div>
           )}
-          <div className="text-[11px] font-mono text-[var(--color-text-dim)] space-y-0.5">
+          <div className="text-base font-mono text-[var(--color-text-dim)] space-y-0.5">
             {conn.url && <div>url: {conn.url}</div>}
             {conn.command && <div>cmd: {conn.command}</div>}
           </div>
@@ -130,7 +145,7 @@ export function ConnectionRow({
                 >
                   授权
                 </Btn>
-                <label className="flex items-center gap-1.5 text-[11px] text-[var(--color-text-dim)]">
+                <label className="flex items-center gap-1.5 text-base text-[var(--color-text-dim)]">
                   <input
                     type="checkbox"
                     checked={useLocalhost}
@@ -158,26 +173,19 @@ export function ConnectionRow({
             >
               {conn.enabled ? "禁用" : "启用"}
             </Btn>
-            <Btn
-              onClick={() => {
-                if (confirm(`删除 "${conn.name}"？`))
-                  act(() => deleteMCPConnection(conn.id));
-              }}
-              disabled={busy}
-              danger
-            >
+            <Btn onClick={() => setDeleting(true)} disabled={busy} danger>
               删除
             </Btn>
           </div>
 
           {showPaste && (
             <div className="mt-3 border-t border-[var(--color-border)] pt-3 space-y-2">
-              <p className="text-[12px] text-[var(--color-text-muted)]">
+              <p className="text-base text-[var(--color-text-muted)]">
                 在弹出窗口完成授权后，浏览器会跳转到 localhost（无法访问）。
                 从浏览器地址栏复制完整 URL 粘贴到下方：
               </p>
               {pasteErr && (
-                <p className="text-[12px] text-[var(--color-danger)]">
+                <p className="text-base text-[var(--color-danger)]">
                   {pasteErr}
                 </p>
               )}
@@ -186,7 +194,7 @@ export function ConnectionRow({
                 onChange={(e) => setCallbackUrl(e.target.value)}
                 placeholder="http://localhost/api/mcp/oauth/callback?code=...&state=..."
                 className="w-full px-2.5 py-1.5 rounded border border-[var(--color-border-strong)]
-                  bg-[var(--color-bg)] text-[12px] text-[var(--color-text)]
+                  bg-[var(--color-bg)] text-base text-[var(--color-text)]
                   focus:outline-none focus:border-[var(--color-accent)]
                   placeholder-[var(--color-text-dim)] font-mono"
               />
@@ -225,6 +233,6 @@ export function ConnectionRow({
           )}
         </div>
       )}
-    </div>
+    </LayerCard>
   );
 }

@@ -46,10 +46,10 @@ export function InvestigationRefCard({ toolCall, output }: Props) {
     return (
       <div className="my-2 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 flex items-center gap-2 orca-fade-in">
         <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] orca-pulse-dot" />
-        <span className="font-mono text-[11.5px] text-[var(--color-accent)]">
+        <span className="font-mono text-base text-[var(--color-accent)]">
           {toolCall.function.name}
         </span>
-        <span className="text-[11px] text-[var(--color-text-dim)]">
+        <span className="text-base text-[var(--color-text-dim)]">
           创建调查中…
         </span>
       </div>
@@ -58,10 +58,10 @@ export function InvestigationRefCard({ toolCall, output }: Props) {
   if (isError || !inv || !inv.id) {
     return (
       <div className="my-2 rounded-md border border-[var(--color-danger)]/40 bg-[var(--color-surface)] px-3 py-2 flex items-center gap-2 orca-fade-in">
-        <span className="font-mono text-[11.5px] text-[var(--color-danger)]">
+        <span className="font-mono text-base text-[var(--color-danger)]">
           {toolCall.function.name}
         </span>
-        <span className="text-[11px] text-[var(--color-text-muted)] truncate">
+        <span className="text-base text-[var(--color-text-muted)] truncate">
           {output ?? "无输出"}
         </span>
       </div>
@@ -76,7 +76,7 @@ export function InvestigationRefCard({ toolCall, output }: Props) {
       className={`my-2 w-full text-left rounded-md border border-[var(--color-border-strong)]
         bg-[var(--color-surface)] px-4 py-3 flex items-stretch gap-3
         hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]
-        transition-colors orca-fade-in
+        orca-fade-in
         ${archived ? "opacity-60" : ""}`}
     >
       <span className="w-[3px] rounded-full bg-[var(--color-accent)] shrink-0" />
@@ -91,12 +91,12 @@ export function InvestigationRefCard({ toolCall, output }: Props) {
           </span>
           {inv.status && <StatusBadge status={inv.status} />}
           {archived && (
-            <span className="text-[11px] font-medium text-[var(--color-text-dim)] border border-[var(--color-border)] px-1.5 py-0.5 rounded">
+            <span className="text-base font-medium text-[var(--color-text-dim)] border border-[var(--color-border)] px-1.5 py-0.5 rounded">
               已归档
             </span>
           )}
         </div>
-        <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--color-text-dim)]">
+        <div className="flex items-center gap-2 text-base font-mono text-[var(--color-text-dim)]">
           <span>调查 · investigation</span>
           <span>·</span>
           <span className="truncate">{inv.id.slice(0, 12)}</span>

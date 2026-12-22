@@ -16,7 +16,7 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
+      <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
         {label}
       </span>
       {children}

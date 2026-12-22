@@ -87,7 +87,7 @@ export function OAuthSection() {
       <LayerCard className="px-5 py-4">
         <div className="flex items-center gap-3 mb-3">
           <StatusDot ok={!!cfg?.enabled} />
-          <span className="text-[13px] text-[var(--color-text)]">
+          <span className="text-base text-[var(--color-text)]">
             {cfg?.enabled ? `已启用 · ${cfg.provider_name}` : "未配置"}
           </span>
           {!editing && (
@@ -108,11 +108,9 @@ export function OAuthSection() {
             className="space-y-3 border-t border-[var(--color-border)] pt-3"
           >
             {err && (
-              <div className="text-[12px] text-[var(--color-danger)]">
-                {err}
-              </div>
+              <div className="text-base text-[var(--color-danger)]">{err}</div>
             )}
-            <label className="flex items-center gap-2 text-[13px] text-[var(--color-text)]">
+            <label className="flex items-center gap-2 text-base text-[var(--color-text)]">
               <input
                 type="checkbox"
                 checked={enabled}

@@ -30,7 +30,7 @@ export function InvestigationHeader({
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
-        <span className="text-[14px] font-medium text-[var(--color-text)]">
+        <span className="text-base font-medium text-[var(--color-text)]">
           调查详情
         </span>
       </div>
@@ -42,7 +42,7 @@ export function InvestigationHeader({
           type="button"
           onClick={onToggleDrawer}
           className={`flex items-center gap-1.5 px-2 h-7 rounded border
-              text-[11px] font-medium transition-colors
+              text-base font-medium
               ${
                 drawerOpen
                   ? "border-[var(--color-accent)] text-[var(--color-accent)] bg-[var(--color-accent-soft)]"

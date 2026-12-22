@@ -31,7 +31,7 @@ export function AuthGuard({ children, onUser }: Props) {
   if (loading) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-[var(--color-bg)]">
-        <div className="text-[14px] text-[var(--color-text-dim)]">加载中…</div>
+        <div className="text-base text-[var(--color-text-dim)]">加载中…</div>
       </div>
     );
   }

@@ -16,7 +16,7 @@ export function SolutionContent({ content }: { content: string }) {
       )}
       {parsed.actions && parsed.actions.length > 0 && (
         <div className="mt-3">
-          <div className="text-[12px] font-semibold text-[var(--color-text-muted)] mb-1.5">
+          <div className="text-base font-semibold text-[var(--color-text-muted)] mb-1.5">
             审批后将执行以下操作：
           </div>
           <div className="space-y-1.5">
@@ -32,10 +32,10 @@ export function SolutionContent({ content }: { content: string }) {
                   key={i}
                   className="rounded bg-[var(--color-bg)] border border-[var(--color-border)] px-3 py-2"
                 >
-                  <code className="text-[12px] font-mono font-semibold text-[var(--color-accent)]">
+                  <code className="text-base font-mono font-semibold text-[var(--color-accent)]">
                     {action.tool}
                   </code>
-                  <pre className="text-[11px] font-mono text-[var(--color-text-muted)] mt-1 whitespace-pre-wrap">
+                  <pre className="text-base font-mono text-[var(--color-text-muted)] mt-1 whitespace-pre-wrap">
                     {argsDisplay}
                   </pre>
                 </div>
@@ -46,14 +46,14 @@ export function SolutionContent({ content }: { content: string }) {
       )}
       {parsed.commands && parsed.commands.length > 0 && (
         <div className="mt-3">
-          <div className="text-[12px] font-semibold text-[var(--color-text-muted)] mb-1.5">
+          <div className="text-base font-semibold text-[var(--color-text-muted)] mb-1.5">
             审批后将执行以下命令：
           </div>
           <div className="space-y-1">
             {parsed.commands.map((cmd, i) => (
               <code
                 key={i}
-                className="block px-3 py-1.5 rounded bg-[var(--color-bg)] text-[12px] font-mono text-[var(--color-text)] border border-[var(--color-border)]"
+                className="block px-3 py-1.5 rounded bg-[var(--color-bg)] text-base font-mono text-[var(--color-text)] border border-[var(--color-border)]"
               >
                 {cmd}
               </code>

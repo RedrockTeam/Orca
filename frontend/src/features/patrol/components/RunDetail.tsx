@@ -79,7 +79,7 @@ export function RunDetail({ conversationId }: { conversationId: string }) {
       </div>
 
       {messages === null && (
-        <div className="text-[12px] text-[var(--color-text-dim)]">加载中…</div>
+        <div className="text-base text-[var(--color-text-dim)]">加载中…</div>
       )}
 
       {assistantMessages.length > 0 && (
@@ -87,7 +87,7 @@ export function RunDetail({ conversationId }: { conversationId: string }) {
           {assistantMessages.map((m) => (
             <div key={m.id}>
               {m.content && (
-                <div className="orca-prose text-[13px] mb-1.5">
+                <div className="orca-prose text-base mb-1.5">
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>
                     {m.content}
                   </ReactMarkdown>

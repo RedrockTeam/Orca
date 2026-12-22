@@ -195,7 +195,7 @@ export function ChatPanel({
           onClick={quoteIntoInput}
           className="fixed z-50 flex items-center gap-1.5 px-2.5 py-1.5 rounded-md
             bg-[var(--color-text)] text-[var(--color-bg)]
-            shadow-lg text-[11px] font-mono
+            shadow-lg text-base font-mono
             hover:opacity-90 transition-opacity orca-fade-in"
           style={{
             top: quoteSel.top,
@@ -204,7 +204,7 @@ export function ChatPanel({
           }}
         >
           追问
-          <span className="text-[11.5px] opacity-70">↵</span>
+          <span className="text-base opacity-70">↵</span>
         </button>
       )}
       {/* Header */}
@@ -226,12 +226,12 @@ export function ChatPanel({
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <span className="text-[14px] font-medium text-[var(--color-text)]">
+          <span className="text-base font-medium text-[var(--color-text)]">
             {conversationId ? "对话" : "新对话"}
           </span>
         </div>
         {msgCount > 0 && (
-          <span className="text-[12px] text-[var(--color-text-dim)]">
+          <span className="text-base text-[var(--color-text-dim)]">
             {msgCount} 条消息
           </span>
         )}
@@ -241,7 +241,7 @@ export function ChatPanel({
       {conversationId && convInvestigations.length > 0 && (
         <div className="border-b border-[var(--color-border)] bg-[var(--color-bg)] px-6 py-2">
           <div className="max-w-3xl mx-auto flex items-center gap-2 flex-wrap">
-            <span className="text-[12px] text-[var(--color-text-dim)] mr-1">
+            <span className="text-base text-[var(--color-text-dim)] mr-1">
               引用
             </span>
             {convInvestigations.map((inv) => (
@@ -325,7 +325,7 @@ export function ChatPanel({
               className="rounded-lg border border-[var(--color-border-strong)]
                 bg-[var(--color-surface)]
                 focus-within:border-[var(--color-text)]
-                transition-colors"
+                "
             >
               {/* 草稿引用 chips */}
               {referencedInvs.length > 0 && (
@@ -348,10 +348,10 @@ export function ChatPanel({
                   className="flex items-start gap-2 px-3 py-2 border-b border-[var(--color-border)]
                     orca-fade-in"
                 >
-                  <span className="shrink-0 text-[var(--color-text-dim)] font-mono text-[12px] pt-[2px]">
+                  <span className="shrink-0 text-[var(--color-text-dim)] font-mono text-base pt-[2px]">
                     ↳
                   </span>
-                  <div className="flex-1 min-w-0 text-[12.5px] text-[var(--color-text-muted)] leading-snug whitespace-pre-wrap break-words max-h-16 overflow-hidden line-clamp-2">
+                  <div className="flex-1 min-w-0 text-base text-[var(--color-text-muted)] leading-snug whitespace-pre-wrap break-words max-h-16 overflow-hidden line-clamp-2">
                     {quoteDraft}
                   </div>
                   <button
@@ -359,7 +359,7 @@ export function ChatPanel({
                     onClick={() => setQuoteDraft(null)}
                     className="shrink-0 w-5 h-5 grid place-items-center rounded
                       text-[var(--color-text-dim)] hover:text-[var(--color-text)]
-                      hover:bg-[var(--color-surface-2)] transition-colors"
+                      hover:bg-[var(--color-surface-2)] "
                     aria-label="清除引用"
                   >
                     <svg
@@ -381,7 +381,7 @@ export function ChatPanel({
                   onClick={toggleAttachPicker}
                   className="shrink-0 w-8 h-8 grid place-items-center rounded
                     text-[var(--color-text-dim)] hover:text-[var(--color-text)]
-                    hover:bg-[var(--color-surface-2)] transition-colors"
+                    hover:bg-[var(--color-surface-2)] "
                   aria-label="引用调查"
                   title="引用调查"
                 >
@@ -446,7 +446,7 @@ export function ChatPanel({
               </div>
             </div>
           </div>
-          <div className="mt-2 px-1 text-[12px] text-[var(--color-text-dim)]">
+          <div className="mt-2 px-1 text-base text-[var(--color-text-dim)]">
             Orca 会调用只读工具进行排查·所有操作可在时间线中审计
           </div>
         </form>

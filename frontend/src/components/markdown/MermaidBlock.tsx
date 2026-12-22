@@ -54,7 +54,7 @@ export function MermaidBlock({ code }: { code: string }) {
 
   if (error) {
     return (
-      <pre className="text-[12px] text-[var(--color-danger)] bg-[var(--color-surface-2)] p-3 rounded-lg overflow-x-auto">
+      <pre className="text-base text-[var(--color-danger)] bg-[var(--color-surface-2)] p-3 rounded-lg overflow-x-auto">
         {error}
       </pre>
     );

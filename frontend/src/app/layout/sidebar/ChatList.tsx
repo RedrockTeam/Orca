@@ -67,7 +67,7 @@ export function ChatList({
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => onSelectConversation(c.id)}
               className={`group relative flex items-center gap-2 pl-3 pr-2 min-w-0 py-[7px] rounded-md cursor-pointer
-                text-[13px] transition-colors
+                text-base
                 ${
                   active
                     ? "bg-[var(--color-surface-2)] text-[var(--color-text)]"
@@ -90,7 +90,7 @@ export function ChatList({
                     setPendingDelete(c);
                   }}
                   className="shrink-0 w-5 h-5 grid place-items-center rounded
-                    text-[var(--color-text-dim)] hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-3)] transition-colors"
+                    text-[var(--color-text-dim)] hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-3)] "
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -106,7 +106,7 @@ export function ChatList({
                   </svg>
                 </button>
               ) : (
-                <span className="shrink-0 text-[11px] text-[var(--color-text-dim)] font-mono tabular-nums">
+                <span className="shrink-0 text-base text-[var(--color-text-dim)] font-mono tabular-nums">
                   {formatShort(c.updated_at)}
                 </span>
               )}

@@ -195,7 +195,7 @@ export function DashboardPanel() {
             {events === null ? (
               <p className="text-kumo-subtle">暂无可用数据</p>
             ) : events.length === 0 ? (
-              <div className="text-[13px] text-[var(--color-text-dim)] py-3">
+              <div className="text-base text-[var(--color-text-dim)] py-3">
                 暂无事件
               </div>
             ) : (
@@ -206,7 +206,7 @@ export function DashboardPanel() {
                     type="button"
                     onClick={() => navigate(`/events/${ev.id}`)}
                     className={`w-full text-left flex items-center gap-3 px-4 py-2.5
-                      hover:bg-[var(--color-surface-2)] transition-colors text-[13px]
+                      hover:bg-[var(--color-surface-2)] text-base
                       ${i > 0 ? "border-t border-[var(--color-border)]" : ""}`}
                   >
                     <SeverityDot severity={ev.severity} />
@@ -214,11 +214,11 @@ export function DashboardPanel() {
                       {ev.title}
                     </span>
                     {!ev.processed_at && (
-                      <span className="text-[11px] font-medium text-[var(--color-warn)]">
+                      <span className="text-base font-medium text-[var(--color-warn)]">
                         待处理
                       </span>
                     )}
-                    <span className="text-[12px] text-[var(--color-text-dim)] shrink-0">
+                    <span className="text-base text-[var(--color-text-dim)] shrink-0">
                       {formatRelativeTime(ev.created_at)}
                     </span>
                   </button>
@@ -239,7 +239,7 @@ export function DashboardPanel() {
             {investigations === null ? (
               <p className="text-kumo-subtle">暂无可用数据</p>
             ) : investigations.length === 0 ? (
-              <div className="text-[13px] text-[var(--color-text-dim)] py-3">
+              <div className="text-base text-[var(--color-text-dim)] py-3">
                 暂无进行中的调查
               </div>
             ) : (
@@ -250,7 +250,7 @@ export function DashboardPanel() {
                     type="button"
                     onClick={() => navigate(`/i/${inv.id}`)}
                     className={`w-full text-left flex items-center gap-3 px-4 py-2.5
-                      hover:bg-[var(--color-surface-2)] transition-colors text-[13px]
+                      hover:bg-[var(--color-surface-2)] text-base
                       ${i > 0 ? "border-t border-[var(--color-border)]" : ""}`}
                   >
                     <SeverityDot severity={inv.severity} />
@@ -278,14 +278,14 @@ export function DashboardPanel() {
                     <span
                       className={`w-2 h-2 rounded-full shrink-0 ${node.ready ? "bg-[var(--color-ok)]" : "bg-[var(--color-danger)]"}`}
                     />
-                    <span className="text-[13px] font-medium text-[var(--color-text)] truncate">
+                    <span className="text-base font-medium text-[var(--color-text)] truncate">
                       {node.name}
                     </span>
                     {node.conditions?.length > 0 &&
                       node.conditions.map((c) => (
                         <span
                           key={c}
-                          className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--color-danger)]/10 text-[var(--color-danger)]"
+                          className="text-base px-1.5 py-0.5 rounded bg-[var(--color-danger)]/10 text-[var(--color-danger)]"
                         >
                           {c}
                         </span>
@@ -308,7 +308,7 @@ export function DashboardPanel() {
                       total={node.mem_allocatable / 1024 ** 3}
                       unit="GiB"
                     />
-                    <div className="flex items-center justify-between text-[12px] text-[var(--color-text-dim)]">
+                    <div className="flex items-center justify-between text-base text-[var(--color-text-dim)]">
                       <span>Pod</span>
                       <span className="font-mono">
                         {node.pod_count} / {node.pod_capacity}
@@ -345,7 +345,7 @@ export function DashboardPanel() {
               {(overview.problem_pods?.length ?? 0) === 0 ? (
                 <div className="flex items-center gap-2 py-2">
                   <span className="w-2 h-2 rounded-full bg-[var(--color-ok)]" />
-                  <span className="text-[13px] text-[var(--color-ok)]">
+                  <span className="text-base text-[var(--color-ok)]">
                     一切正常
                   </span>
                 </div>
@@ -354,7 +354,7 @@ export function DashboardPanel() {
                   {(overview.problem_pods ?? []).slice(0, 8).map((pp) => (
                     <div
                       key={`${pp.namespace}/${pp.name}`}
-                      className="flex items-start gap-2 text-[12px]"
+                      className="flex items-start gap-2 text-base"
                     >
                       <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 bg-[var(--color-danger)]" />
                       <div className="min-w-0 flex-1">
@@ -367,7 +367,7 @@ export function DashboardPanel() {
                           </span>
                         </div>
                         <div className="flex items-center gap-2 text-[var(--color-text-dim)]">
-                          <span className="px-1.5 py-0.5 rounded bg-[var(--color-danger)]/10 text-[var(--color-danger)] text-[10px]">
+                          <span className="px-1.5 py-0.5 rounded bg-[var(--color-danger)]/10 text-[var(--color-danger)] text-base">
                             {pp.reason}
                           </span>
                           {pp.restarts > 0 && (
@@ -401,14 +401,14 @@ export function DashboardPanel() {
                 return (
                   <div
                     key={ns.name}
-                    className="flex items-center gap-3 text-[12px]"
+                    className="flex items-center gap-3 text-base"
                   >
                     <span className="w-28 shrink-0 truncate text-[var(--color-text)] font-medium">
                       {ns.name}
                     </span>
                     <div className="flex-1 h-2 rounded-full bg-[var(--color-surface-2)] overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-all"
+                        className="h-full rounded-full "
                         style={{
                           width: `${Math.max(pct, 2)}%`,
                           backgroundColor: barColor,
@@ -423,7 +423,7 @@ export function DashboardPanel() {
                       {formatBytes(ns.mem_requests)}
                     </span>
                     <span className="w-14 text-right shrink-0">
-                      <span className="inline-flex items-center gap-1 text-[11px] text-[var(--color-text-dim)]">
+                      <span className="inline-flex items-center gap-1 text-base text-[var(--color-text-dim)]">
                         <span className="font-mono">{ns.pod_count}</span> pod
                       </span>
                     </span>

@@ -1,3 +1,4 @@
+import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -64,8 +65,10 @@ export function PatrolPanel() {
     );
   };
 
+  const [deleting, setDeleting] = useState(false);
   const handleDelete = async () => {
-    if (!patrol || !confirm(`删除巡检 "${patrol.name}"？`)) return;
+    if (!patrol) return;
+    setDeleting(false);
     await deletePatrol(patrol.id);
     setPatrol(null);
     navigate("/patrol");
@@ -85,7 +88,7 @@ export function PatrolPanel() {
   if (!patrol) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-4">
-        <p className="text-[13px] text-[var(--color-text-dim)]">
+        <p className="text-base text-[var(--color-text-dim)]">
           选择左侧巡检任务查看详情
         </p>
         <Button
@@ -115,9 +118,17 @@ export function PatrolPanel() {
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="max-w-3xl mx-auto px-6 md:px-10 py-8">
-        {/* 标题栏 */}
-        <div className="flex items-center justify-between mb-4">
-          <h1 className="text-[22px] font-semibold text-[var(--color-text)]">
+        <ConfirmDialog
+          open={deleting}
+          title="删除巡检？"
+          subject={patrol.name}
+          confirmLabel="删除"
+          danger
+          onCancel={() => setDeleting(false)}
+          onConfirm={handleDelete}
+        />
+        <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
+          <h1 className="text-2xl font-semibold text-[var(--color-text)]">
             {patrol.name}
           </h1>
           <div className="flex items-center gap-2">
@@ -131,20 +142,24 @@ export function PatrolPanel() {
             >
               编辑
             </Button>
-            <Button type="button" onClick={handleDelete} variant="destructive">
+            <Button
+              type="button"
+              onClick={() => setDeleting(true)}
+              variant="destructive"
+            >
               删除
             </Button>
           </div>
         </div>
 
         {/* 信息区 */}
-        <div className="flex flex-wrap gap-x-6 gap-y-2 mb-6 text-[13px]">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 mb-6 text-base">
           <div className="flex items-center gap-2">
             <span className="text-[var(--color-text-dim)]">状态</span>
             <button
               type="button"
               onClick={handleToggleEnabled}
-              className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${
+              className={`px-2 py-0.5 rounded-full text-base font-medium border ${
                 patrol.enabled
                   ? "bg-[var(--color-ok)]/10 text-[var(--color-ok)] border-[var(--color-ok)]/20"
                   : "bg-[var(--color-surface-2)] text-[var(--color-text-dim)] border-[var(--color-border)]"
@@ -175,28 +190,26 @@ export function PatrolPanel() {
 
         {/* Prompt */}
         <div className="mb-8">
-          <h2 className="text-[15px] font-semibold text-[var(--color-text)] mb-3">
+          <h2 className="text-base font-semibold text-[var(--color-text)] mb-3">
             巡检指令
           </h2>
-          <div className="px-4 py-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[13px] text-[var(--color-text)] whitespace-pre-wrap leading-relaxed">
+          <div className="px-4 py-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-base text-[var(--color-text)] whitespace-pre-wrap leading-relaxed">
             {patrol.prompt}
           </div>
         </div>
 
         {/* 运行历史 */}
-        <h2 className="text-[15px] font-semibold text-[var(--color-text)] mb-3">
+        <h2 className="text-base font-semibold text-[var(--color-text)] mb-3">
           运行历史
         </h2>
         {runs.length === 0 ? (
-          <p className="text-[13px] text-[var(--color-text-dim)]">
-            暂无运行记录
-          </p>
+          <p className="text-base text-[var(--color-text-dim)]">暂无运行记录</p>
         ) : (
           <div className="space-y-2">
             {runs.map((r) => (
               <div
                 key={r.id}
-                className="rounded-lg border border-[var(--color-border)] px-4 py-3 text-[13px]"
+                className="rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
               >
                 <div className="flex items-center gap-3 mb-1">
                   <span
@@ -212,7 +225,7 @@ export function PatrolPanel() {
                     {formatRelativeTime(r.created_at)}
                   </span>
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[11px] ${
+                    className={`px-1.5 py-0.5 rounded text-base ${
                       r.status === "completed"
                         ? "bg-[var(--color-ok)]/10 text-[var(--color-ok)]"
                         : r.status === "running"
@@ -233,12 +246,12 @@ export function PatrolPanel() {
                   )}
                 </div>
                 {r.summary && (
-                  <p className="text-[12px] text-[var(--color-text-muted)] mt-1 line-clamp-2">
+                  <p className="text-base text-[var(--color-text-muted)] mt-1 line-clamp-2">
                     {extractBrief(r.summary)}
                   </p>
                 )}
                 {r.error && (
-                  <p className="text-[12px] text-[var(--color-danger)] mt-1">
+                  <p className="text-base text-[var(--color-danger)] mt-1">
                     {r.error}
                   </p>
                 )}

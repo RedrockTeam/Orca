@@ -11,7 +11,7 @@ export function TabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`px-3 py-2 text-[13px] font-medium border-b-2 -mb-px transition-colors ${
+      className={`px-3 py-2 text-base font-medium border-b-2 -mb-px ${
         active
           ? "border-[var(--color-accent)] text-[var(--color-accent)]"
           : "border-transparent text-[var(--color-text-dim)] hover:text-[var(--color-text)]"

@@ -85,7 +85,7 @@ export function AssistantTurn({
     <div className="mb-7 orca-fade-in pl-4 border-l-2 border-[var(--color-accent)]/60">
       <div className="flex items-center gap-2 mb-2 -ml-[22px]">
         <span className="w-4 h-4 rounded-full bg-[var(--color-bg)] border-2 border-[var(--color-accent)] shadow-[0_0_0_3px_var(--color-bg)]" />
-        <span className="font-semibold text-[15px] text-[var(--color-text-muted)]">
+        <span className="font-semibold text-base text-[var(--color-text-muted)]">
           orca
         </span>
       </div>
@@ -106,7 +106,7 @@ export function AssistantTurn({
             type="button"
             onClick={handleCopy}
             title="复制"
-            className="p-1.5 rounded hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)] transition-colors"
+            className="p-1.5 rounded hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)] "
           >
             {copied ? (
               <svg
@@ -139,7 +139,7 @@ export function AssistantTurn({
               type="button"
               onClick={onRegenerate}
               title="重新生成"
-              className="p-1.5 rounded hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)] transition-colors"
+              className="p-1.5 rounded hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)] "
             >
               <svg
                 viewBox="0 0 24 24"
@@ -156,7 +156,7 @@ export function AssistantTurn({
             </button>
           )}
           {totalTokens != null && totalTokens > 0 && (
-            <span className="ml-auto text-[11px] font-mono flex items-center gap-1.5">
+            <span className="ml-auto text-base font-mono flex items-center gap-1.5">
               <span title="输入 tokens">
                 ↑{promptTokens?.toLocaleString() ?? "?"}
               </span>

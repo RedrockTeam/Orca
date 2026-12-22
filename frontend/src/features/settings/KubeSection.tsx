@@ -45,19 +45,19 @@ export function KubeSection({
       <LayerCard className="px-5 py-4">
         <div className="flex items-center gap-3 mb-3">
           <StatusDot ok={!!kube?.connected} />
-          <span className="text-[13px] text-[var(--color-text)]">
+          <span className="text-base text-[var(--color-text)]">
             {kube?.connected
               ? `已连接 · ${kube.mode} · ${kube.server_version}`
               : "未连接"}
           </span>
         </div>
         {kube?.last_error && (
-          <div className="text-[12px] text-[var(--color-danger)] font-mono mb-3">
+          <div className="text-base text-[var(--color-danger)] font-mono mb-3">
             {kube.last_error}
           </div>
         )}
         {err && (
-          <div className="text-[12px] text-[var(--color-danger)] font-mono mb-3">
+          <div className="text-base text-[var(--color-danger)] font-mono mb-3">
             {err}
           </div>
         )}

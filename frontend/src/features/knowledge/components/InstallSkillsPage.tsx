@@ -118,7 +118,7 @@ export function InstallSkillsPage({
           <h1 className="text-[20px] font-semibold text-[var(--color-text)] mb-1">
             安装技能
           </h1>
-          <p className="text-[12px] text-[var(--color-text-muted)] mb-5">
+          <p className="text-base text-[var(--color-text-muted)] mb-5">
             从 GitHub 仓库安装遵循{" "}
             <a
               href="https://agentskills.io"
@@ -138,7 +138,7 @@ export function InstallSkillsPage({
               onKeyDown={(e) => e.key === "Enter" && handleScan()}
               placeholder="GitHub 仓库，如 anthropics/skills"
               className="flex-1 px-3 py-2 rounded-lg border border-[var(--color-border-strong)]
-                bg-[var(--color-bg)] text-[13px] text-[var(--color-text)]
+                bg-[var(--color-bg)] text-base text-[var(--color-text)]
                 focus:border-[var(--color-accent)] focus:outline-none"
             />
             <Button
@@ -152,13 +152,13 @@ export function InstallSkillsPage({
           </div>
 
           {error && (
-            <div className="text-[12px] text-[var(--color-danger)] mb-3">
+            <div className="text-base text-[var(--color-danger)] mb-3">
               {error}
             </div>
           )}
 
           {result && result.installed.length > 0 && (
-            <div className="rounded-lg border border-[var(--color-ok)]/40 bg-[var(--color-ok)]/5 px-3 py-2 mb-3 text-[12px] text-[var(--color-ok)]">
+            <div className="rounded-lg border border-[var(--color-ok)]/40 bg-[var(--color-ok)]/5 px-3 py-2 mb-3 text-base text-[var(--color-ok)]">
               已安装 {result.installed.length} 个技能
             </div>
           )}
@@ -166,7 +166,7 @@ export function InstallSkillsPage({
           {skills.length > 0 && (
             <>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[13px] font-semibold text-[var(--color-text)]">
+                <span className="text-base font-semibold text-[var(--color-text)]">
                   发现 {skills.length} 个技能
                 </span>
                 <div className="flex items-center gap-2">
@@ -174,7 +174,7 @@ export function InstallSkillsPage({
                     <button
                       type="button"
                       onClick={selectAll}
-                      className="text-[11px] text-[var(--color-accent)] hover:underline"
+                      className="text-base text-[var(--color-accent)] hover:underline"
                     >
                       {filtered
                         .filter((s) => !s.installed)
@@ -201,7 +201,7 @@ export function InstallSkillsPage({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="搜索…"
                 className="w-full px-3 py-1.5 rounded border border-[var(--color-border)]
-                  bg-[var(--color-bg)] text-[12px] text-[var(--color-text)]
+                  bg-[var(--color-bg)] text-base text-[var(--color-text)]
                   focus:border-[var(--color-accent)] focus:outline-none mb-2"
               />
 
@@ -210,7 +210,7 @@ export function InstallSkillsPage({
                   <div
                     key={sk.name}
                     onClick={() => setPreview(sk)}
-                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg cursor-pointer transition-colors
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg cursor-pointer
                       ${preview?.name === sk.name ? "bg-[var(--color-surface-2)]" : "hover:bg-[var(--color-surface-2)]/50"}`}
                   >
                     {/* 复选框 */}
@@ -239,16 +239,16 @@ export function InstallSkillsPage({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-[13px] font-semibold text-[var(--color-text)] truncate">
+                        <span className="text-base font-semibold text-[var(--color-text)] truncate">
                           {sk.name}
                         </span>
                         {sk.installed && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-[var(--color-ok)]/10 text-[var(--color-ok)] shrink-0">
+                          <span className="text-base px-1.5 py-0.5 rounded-full bg-[var(--color-ok)]/10 text-[var(--color-ok)] shrink-0">
                             已安装
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-[var(--color-text-dim)] truncate mt-0.5">
+                      <p className="text-base text-[var(--color-text-dim)] truncate mt-0.5">
                         {(sk.description || "").slice(0, 80)}
                         {(sk.description || "").length > 80 ? "…" : ""}
                       </p>
@@ -262,14 +262,14 @@ export function InstallSkillsPage({
           {scanning && (
             <div className="text-center py-12">
               <div className="inline-block w-5 h-5 border-2 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mb-3" />
-              <p className="text-[12px] text-[var(--color-text-dim)]">
+              <p className="text-base text-[var(--color-text-dim)]">
                 正在扫描仓库…
               </p>
             </div>
           )}
 
           {!scanning && skills.length === 0 && !error && (
-            <div className="text-center py-12 text-[12px] text-[var(--color-text-dim)]">
+            <div className="text-center py-12 text-base text-[var(--color-text-dim)]">
               输入 GitHub 仓库地址，扫描发现可安装的技能
             </div>
           )}
@@ -287,7 +287,7 @@ export function InstallSkillsPage({
             onToggle={toggleSelect}
           />
         ) : (
-          <div className="flex items-center justify-center h-full text-[13px] text-[var(--color-text-dim)]">
+          <div className="flex items-center justify-center h-full text-base text-[var(--color-text-dim)]">
             点击左侧技能查看详情
           </div>
         )}

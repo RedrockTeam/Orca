@@ -44,11 +44,11 @@ export function SiteSection() {
       </h2>
       <LayerCard className="px-5 py-4">
         <div className="flex items-center gap-3">
-          <span className="text-[13px] text-[var(--color-text)]">
+          <span className="text-base text-[var(--color-text)]">
             {baseUrl || "未设置"}
           </span>
           {saved && (
-            <span className="text-[12px] text-[var(--color-ok)]">已保存</span>
+            <span className="text-base text-[var(--color-ok)]">已保存</span>
           )}
           {!editing && (
             <Button
@@ -74,7 +74,7 @@ export function SiteSection() {
                 className="w-full"
               />
             </Field>
-            <p className="text-[11px] text-[var(--color-text-dim)]">
+            <p className="text-base text-[var(--color-text-dim)]">
               用于 OAuth 回调、MCP 连接等场景，不要以 / 结尾
             </p>
             <div className="flex gap-2">
