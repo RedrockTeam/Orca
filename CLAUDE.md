@@ -11,7 +11,7 @@ Orca 是一个开源的 AI 运维 Agent，部署在 Kubernetes 集群内部，�
 ## 技术栈
 
 - 后端：Go
-- 前端：React 19 + TypeScript + React Router 8（Data Mode）+ Vite 8 + Tailwind CSS v4；pnpm + ESLint + Prettier
+- 前端使用 React 19 + TypeScript + React Router 8（Data Mode）+ Vite 8 + Tailwind CSS v4 + Cloudflare Kumo，使用 pnpm、ESLint 和 Prettier 管理工程。
 - 数据库：PostgreSQL（Phase 2 起加 pgvector 扩展做向量检索，MVP 阶段不启用）
 - K8s 交互：client-go（in-cluster + kubeconfig 自动 fallback）
 - LLM 接入：OpenAI-compatible API（支持 Ollama / OpenAI / DeepSeek / 任何兼容端点）
@@ -137,9 +137,9 @@ users 表：id, name, avatar, provider, provider_id, role(admin/member), modules
 
 ### Web 前端 (React)
 
-页面：Dashboard（集群概览+巡检状态+事件统计）、Events（事件列表+筛选）、Investigation（单事件对话记录+审计）、Chat（自由对话）、Knowledge（服务编辑+Runbook 上传+记忆查看）、Patrol（巡检配置+历史报告）、Settings（插件/MCP/用户/LLM 配置）。
+主导航使用 Kumo Sidebar。集群概览展示资源、工作负载、事件和调查。事件与调查各有可筛选的列表和详情页。其他模块包括智能对话、定时巡检、知识库、触发器、MCP 工具、通知和设置。
 
-WebSocket 实时推送事件和 Investigation 更新，Agent 推理过程流式输出。
+聊天和知识库扫描通过 Fetch 消费 SSE。集群概览每 30 秒刷新一次，调查详情在流水线运行期间每 5 秒轮询一次。路由、组件选择与主题约定见 [前端开发说明](frontend/CLAUDE.md)。
 
 ### IM 机器人
 
@@ -398,7 +398,7 @@ orca/
 │   │   │   ├── patrol.go               # /api/patrol 巡检接口
 │   │   │   ├── webhooks.go             # /api/webhooks/* Webhook 入口
 │   │   │   ├── settings.go             # /api/settings 配置接口
-│   │   │   └── ws.go                   # WebSocket 推送
+│   │   │   └── cluster_overview.go     # 集群概览数据
 │   │   └── db/
 │   │       └── db.go                   # PostgreSQL 连接（GORM）+ AutoMigrate
 │   ├── config.yaml                     # 运行时配置模板

@@ -20,7 +20,7 @@ pnpm run format:check # 检查格式
 
 **没有配置任何测试框架**。类型检查用 `pnpm exec tsc -b`（build 会跑一次）。
 
-React 19 + React Router 8（Data Mode）+ Vite 8 + Tailwind CSS v4 + TypeScript。
+React 19 + React Router 8（Data Mode）+ Vite 8 + Tailwind CSS v4 + TypeScript + Cloudflare Kumo。
 使用 pnpm 12.23.0 管理依赖，Prettier 统一格式，ESLint 检查代码。
 
 ## 目录与职责
@@ -43,12 +43,12 @@ React 19 + React Router 8（Data Mode）+ Vite 8 + Tailwind CSS v4 + TypeScript�
 
 `src/app/routes.tsx` 集中声明路由，`main.tsx` 使用 `createBrowserRouter(routes)` 和
 `RouterProvider` 挂载。`app/AppLayout.tsx` 是共享布局，通过 `Outlet` 渲染主内容，
-通过 `useMatches` 的 route handle 获取当前模块，保持侧栏及移动端导航同步。
+通过 `useMatches` 的 route handle 获取当前模块，保持侧栏及移动端导航同步。主导航在 `app/layout/Navigation.tsx`，事件和调查仅在详情页显示二级列表。
 
 - `/`：看板；未知路径仍显示看板。
-- `/c/:conversationId?`：新对话或已有会话。
-- `/events/:eventId?`：事件列表与详情。
-- `/i/:investigationId?`：调查列表与详情，`?view=` 控制列表筛选。
+- `/c/:conversationId?`：移动端默认显示会话列表，`/c?new=1` 直接打开新对话，带 ID 时显示已有会话。
+- `/events/:eventId?`：事件列表与详情。列表的 `view` 可选 `all`、`unprocessed`、`critical`。
+- `/i/:investigationId?`：调查列表与详情。列表的 `view` 可选 `active`、`resolved`、`archived`、`all`。
 - `/knowledge/:slug?`：知识库，`__marketplace__` 为技能市场。
 - `/patrol/:patrolId?`：巡检列表与详情，`?new=1` 显示创建表单。
 - `/triggers`、`/mcp`、`/notifications`、`/settings`：对应设置页面。
@@ -92,20 +92,17 @@ Reader 里维护 `buffer`，按 `\n\n` / `\r\n\r\n` 切帧，组件层只消费 
 
 滚动时的监听会清空 `quoteSel`。
 
-## 主题系统（Tailwind v4 `@theme`）
+## Kumo 组件与主题
 
-`index.css` 用 `@theme { ... }` 定义 light 色板；`[data-theme='dark'] { ... }` 是 dark 覆盖。组件里用 `bg-[var(--color-xxx)]` 语法直接引。
-
-- `lib/theme.ts` 只做 localStorage 读写 + `documentElement.setAttribute('data-theme', ...)`
-- `main.tsx` 在 root render 前调 `applyTheme(getInitialTheme())`，避免 light→dark flash
-- 切换由 IconRail 底部按钮触发
-
-**全局 `:focus-visible` 有一条 2px accent outline**（在 `index.css`），专门对 `textarea`/`input` 关掉，否则会在 composer 上出现奇怪的绿框 outline。
+- 有对应组件时统一使用 Kumo。运行 `pnpm exec kumo ls` 查看本地清单，用 `pnpm exec kumo doc <组件名>` 核对当前版本的属性与示例。
+- 主导航用 `Sidebar`，列表筛选用 `Tabs`，事件与调查表格共用 `components/ui/ActivityTable.tsx`。筛选条件写入 URL。
+- 弹窗用受控的 `LayerDialog.Root`。在 `LayerDialog.Content` 下直接放置一个 `Title` 和一个 `Body`，可选 `Description` 和 `Actions`。把表单子组件放进 `Body`，避免运行时结构校验失败。
+- 资源占用用 `Meter`，排名图用 `Chart`。在 `features/dashboard/components/RankingChart.tsx` 中按需注册 ECharts 模块，保留图表的文本数据和深色模式支持。
+- Markdown 复用 `components/markdown/markdownComponents.tsx`。代码块使用 `@cloudflare/kumo/code` 的 `CodeHighlighted`，由 `main.tsx` 提供 `ShikiProvider`。Mermaid 图表按需加载。
+- `index.css` 用 `@source` 扫描 Kumo 的 dist，先导入 Kumo 样式再导入 Tailwind。正文和交互控件使用 14px，颜色优先使用 Kumo 语义变量。
+- 顶栏切换主题。`lib/theme.ts` 将偏好保存到 `orca.theme`，同时更新根元素的 `data-mode` 与 `data-theme`。`main.tsx` 在首次渲染前应用主题。
 
 ## 关键约定
 
-- 字体从 Google Fonts 按需加载（`@import` 在 `index.css` 首行）：Geist Sans / Instrument Serif / JetBrains Mono。字重和 italic 变体要用到的话，**先确认 `@import` 里声明了对应值**
-- `.orca-prose` 是自写的类 markdown 样式类；不要换回 `@tailwindcss/typography` 的 `prose` 类（`@tailwindcss/typography` 装了但没挂载使用）
-- 所有"应用内"颜色都必须走 `var(--color-*)`；写死的 hex 只在 CSS token 定义里允许
 - Tool 返回结果以 `"ERROR: "` 前缀代表失败（`ToolCallCard.tsx` 里硬编码），后端协议要保持一致
 - 中文硬编码是刻意的（暂不做 i18n），copy 直接写字面量；`index.html` 的 `lang="zh-CN"`

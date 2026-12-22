@@ -153,12 +153,14 @@ Agent Core
 
 ### 前端
 
+- [x] **集群概览**：Kumo Meter 展示资源使用率和节点就绪率，Kumo Chart 展示命名空间 CPU 请求量和 Pod 资源消耗排名
+- [x] **事件与调查列表**：按处理状态或严重程度筛选事件，按调查状态切换视图，筛选条件保存在 URL 中
 - [x] **Chat 对话**：消息操作（复制 / 重新生成）+ Token 显示 + Investigation 引用
 - [x] **事件详情**：平铺式 Agent 处理过程展示
 - [x] **Investigation 详情**：流水线进度条 + 方案审批 UI + 排查报告/修复方案/评审/验证 timeline
 - [x] **Skill 浏览器**：Tab 切换概述 / References / Scripts + Mermaid 渲染
-- [x] **代码高亮**：Shiki 语法高亮 + 复制按钮
-- [x] **移动端适配**：底部导航栏 + 面板切换
+- [x] **代码高亮**：Kumo CodeHighlighted + Shiki，支持复制代码
+- [x] **导航与主题**：桌面可折叠侧栏，移动端通过顶部菜单切换模块，浅色与深色偏好保存在本机
 
 ### 部署与认证
 
@@ -199,12 +201,14 @@ cd backend
 cp config.yaml.example config.yaml  # 编辑填入 LLM API Key
 go run ./cmd/orca
 
-# 前端（需要 Node 22+）
+# 另开终端，从仓库根目录启动前端（Node 22+、pnpm 12.23.0）
 cd frontend
-pnpm install
+pnpm install --frozen-lockfile
 pnpm run dev
-# Vite dev server 自动代理 /api → localhost:9000
+# Vite 将 /api 和 /healthz 代理到 localhost:9000
 ```
+
+[前端开发指南](frontend/README.md) 包含 Kumo 组件查询、路由、构建和页面验证步骤。
 
 ---
 
@@ -223,7 +227,7 @@ docker build -t orca:latest .
 | 组件 | 选型 |
 |---|---|
 | 后端 | Go + Gin + GORM |
-| 前端 | React 19 + TypeScript + React Router 8 + Vite 8 + Tailwind CSS v4 |
+| 前端 | React 19 + TypeScript + React Router 8 + Vite 8 + Tailwind CSS v4 + Cloudflare Kumo |
 | LLM 框架 | CloudWeGo Eino |
 | MCP SDK | mark3labs/mcp-go |
 | Git 操作 | go-git（纯 Go，无需系统 git） |
@@ -234,8 +238,9 @@ docker build -t orca:latest .
 | 调度 | robfig/cron/v3 |
 | 前端工程 | pnpm 12 + ESLint + Prettier |
 | 前端通信 | Fetch + SSE |
-| 代码高亮 | Shiki |
-| 图表渲染 | Mermaid |
+| 代码高亮 | Kumo CodeHighlighted + Shiki |
+| 集群指标 | Kumo Meter + Kumo Chart（Apache ECharts） |
+| Markdown 图表 | Mermaid（按需加载） |
 | 部署 | Kubernetes（单镜像 Deployment） |
 
 ---
