@@ -1,4 +1,5 @@
-import { Button } from "@cloudflare/kumo";
+import { CodeHighlighted } from "@cloudflare/kumo/code";
+import { Badge, Loader, LayerCard, Button } from "@cloudflare/kumo";
 import { useState } from "react";
 import { approveAction, rejectAction } from "../../api/approvals";
 import { type ToolCall } from "../../api/chat";
@@ -85,160 +86,54 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
     setBusy(false);
   };
 
-  // 状态显示
-  let stateLabel: string;
-  let stateColor: string;
-  let stateIcon: React.ReactNode;
-
-  if (running) {
-    stateLabel = "运行中";
-    stateColor = "text-[var(--color-accent)]";
-    stateIcon = (
-      <svg className="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
-        <circle
-          cx="12"
-          cy="12"
-          r="9"
-          stroke="currentColor"
-          strokeOpacity="0.3"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M21 12a9 9 0 0 0-9-9"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  } else if (isApprovalPending) {
-    stateLabel = "等待确认";
-    stateColor = "text-[var(--color-warn)]";
-    stateIcon = (
-      <svg
-        className="w-3.5 h-3.5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 8v4M12 16h.01" />
-      </svg>
-    );
-  } else if (wasRejected) {
-    stateLabel = "已拒绝";
-    stateColor = "text-[var(--color-text-dim)]";
-    stateIcon = (
-      <svg
-        className="w-3.5 h-3.5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M15 9l-6 6M9 9l6 6" />
-      </svg>
-    );
-  } else if (isError) {
-    stateLabel = "失败";
-    stateColor = "text-[var(--color-danger)]";
-    stateIcon = (
-      <svg
-        className="w-3.5 h-3.5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M15 9l-6 6M9 9l6 6" />
-      </svg>
-    );
-  } else {
-    stateLabel = "完成";
-    stateColor = "text-[var(--color-ok)]";
-    stateIcon = (
-      <svg
-        className="w-3.5 h-3.5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M9 12l2 2 4-4" />
-      </svg>
-    );
-  }
-
+  const stateLabel = running
+    ? "运行中"
+    : isApprovalPending
+      ? "等待确认"
+      : wasRejected
+        ? "已拒绝"
+        : isError
+          ? "失败"
+          : "完成";
   return (
-    <div className="relative my-2 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden orca-fade-in">
-      {running && (
-        <div className="absolute inset-x-0 top-0 h-[1px] orca-shimmer pointer-events-none" />
-      )}
-      <Button
-        variant="ghost"
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="h-auto p-0 whitespace-normal text-left justify-start w-full flex items-center gap-2 px-3 py-1.5 hover:bg-[var(--color-surface-2)] text-left "
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className={`w-3 h-3 shrink-0 text-[var(--color-text-dim)] transition-transform ${open ? "rotate-90" : ""}`}
-          fill="currentColor"
+    <LayerCard className="my-2 overflow-hidden">
+      <div className="flex flex-wrap gap-2 items-center px-3 py-2">
+        <Button
+          variant="ghost"
+          className="min-w-0 flex-1 justify-start"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
         >
-          <path d="M8 5l8 7-8 7V5z" />
-        </svg>
-        <span className="font-mono text-base text-[var(--color-text-dim)]">
-          $
-        </span>
-        <code className="font-mono text-base text-[var(--color-accent)]">
-          {name}
-        </code>
-        <span className="flex-1" />
-
-        {/* 审批按钮 */}
+          <span aria-hidden="true">{open ? "▾" : "▸"}</span>
+          <code className="truncate">{name}</code>
+        </Button>
         {isApprovalPending && (
-          <span
-            className="flex items-center gap-1.5 mr-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Button
-              variant="ghost"
-              type="button"
-              onClick={handleApprove}
-              disabled={busy}
-              className="h-auto p-0 whitespace-normal text-left justify-start px-2 py-0.5 rounded text-base font-medium bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20
-                hover:bg-[var(--color-ok)]/20 disabled:opacity-50 "
-            >
-              ✓ 确认
+          <>
+            <Button variant="primary" disabled={busy} onClick={handleApprove}>
+              确认
             </Button>
-            <Button
-              variant="ghost"
-              type="button"
-              onClick={handleReject}
-              disabled={busy}
-              className="h-auto p-0 whitespace-normal text-left justify-start px-2 py-0.5 rounded text-base font-medium bg-[var(--color-surface-2)] text-[var(--color-text-dim)] border border-[var(--color-border)]
-                hover:text-[var(--color-danger)] hover:border-[var(--color-danger)]/30 disabled:opacity-50 "
-            >
-              ✗ 拒绝
+            <Button variant="secondary" disabled={busy} onClick={handleReject}>
+              拒绝
             </Button>
-          </span>
+          </>
         )}
-
-        <span className={`flex items-center gap-1 text-base ${stateColor}`}>
-          {stateIcon}
+        {running && <Loader size="sm" />}
+        <Badge
+          variant={
+            running
+              ? "info"
+              : isApprovalPending
+                ? "warning"
+                : wasRejected
+                  ? "secondary"
+                  : isError
+                    ? "error"
+                    : "success"
+          }
+        >
           {stateLabel}
-        </span>
-      </Button>
-
+        </Badge>
+      </div>
       {/* 审批描述 */}
       {isApprovalPending && approval?.description && (
         <div className="px-3 py-1.5 border-t border-[var(--color-border)] text-base text-[var(--color-warn)] bg-[var(--color-warn)]/5">
@@ -252,28 +147,20 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
             <div className="text-base font-medium text-[var(--color-text-dim)] mb-1">
               输入
             </div>
-            <pre className="bg-[var(--color-bg)] border border-[var(--color-border)] p-2 rounded overflow-x-auto text-base font-mono text-[var(--color-text-muted)] leading-[1.55]">
-              {prettyJSON(toolCall.function.arguments)}
-            </pre>
+            <CodeHighlighted
+              lang="json"
+              code={prettyJSON(toolCall.function.arguments)}
+              showCopyButton
+            />
           </div>
           {!running && !approval && (
             <div>
-              <div className="text-base font-medium text-[var(--color-text-dim)] mb-1">
-                输出
-              </div>
-              <pre
-                className={`bg-[var(--color-bg)] border border-[var(--color-border)] p-2 rounded overflow-x-auto whitespace-pre-wrap text-base font-mono leading-[1.55] ${
-                  isError
-                    ? "text-[var(--color-danger)]"
-                    : "text-[var(--color-text-muted)]"
-                }`}
-              >
-                {output}
-              </pre>
+              <p className="mb-1 text-kumo-subtle">输出</p>
+              <CodeHighlighted lang="text" code={output ?? ""} showCopyButton />
             </div>
           )}
         </div>
       )}
-    </div>
+    </LayerCard>
   );
 }

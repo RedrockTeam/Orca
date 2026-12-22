@@ -1,3 +1,4 @@
+import { CodeHighlighted } from "@cloudflare/kumo/code";
 import { Textarea, Button } from "@cloudflare/kumo";
 
 import { useState } from "react";
@@ -5,7 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { updateSkill, type Skill } from "../../../api/skills";
 import { mdComponents } from "../skillMarkdown";
-import { TabButton } from "./TabButton";
+import { SkillTabs } from "./SkillTabs";
 
 // ---- 已安装 Skill 详情 ----
 
@@ -79,39 +80,13 @@ export function InstalledSkillDetail({
         )}
 
         {/* Tab 栏 */}
-        <div className="flex gap-1 mb-6 border-b border-[var(--color-border)]">
-          <TabButton
-            active={tab === "content"}
-            onClick={() => {
-              setTab("content");
-              setExpandedFile(null);
-            }}
-          >
-            概述
-          </TabButton>
-          {refKeys.length > 0 && (
-            <TabButton
-              active={tab === "refs"}
-              onClick={() => {
-                setTab("refs");
-                setExpandedFile(refKeys.length === 1 ? refKeys[0] : null);
-              }}
-            >
-              References ({refKeys.length})
-            </TabButton>
-          )}
-          {scriptKeys.length > 0 && (
-            <TabButton
-              active={tab === "scripts"}
-              onClick={() => {
-                setTab("scripts");
-                setExpandedFile(scriptKeys.length === 1 ? scriptKeys[0] : null);
-              }}
-            >
-              Scripts ({scriptKeys.length})
-            </TabButton>
-          )}
-        </div>
+        <SkillTabs
+          value={tab}
+          onChange={setTab}
+          refs={refKeys}
+          scripts={scriptKeys}
+          onExpand={setExpandedFile}
+        />
 
         {/* 概述 */}
         {tab === "content" && (
@@ -235,9 +210,11 @@ export function InstalledSkillDetail({
                 </Button>
                 {expandedFile === name && (
                   <div className="border-t border-[var(--color-border)]">
-                    <pre className="px-4 py-3 overflow-x-auto text-base leading-relaxed bg-[var(--color-surface-2)]">
-                      <code>{(skill.scripts || {})[name] || ""}</code>
-                    </pre>
+                    <CodeHighlighted
+                      code={(skill.scripts || {})[name] || ""}
+                      lang={name.split(".").pop() ?? "text"}
+                      showCopyButton
+                    />
                   </div>
                 )}
               </div>

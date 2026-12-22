@@ -1,6 +1,6 @@
 import { ActivityTable } from "../../components/ui/ActivityTable";
 import { Link } from "react-router";
-import { Badge } from "@cloudflare/kumo";
+import { Badge, Tabs } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { listEvents, type OrcaEvent } from "../../api/events";
@@ -20,7 +20,7 @@ const VIEWS: { key: EventView; label: string }[] = [
 ];
 
 export function EventsListPanel({ refreshToken }: Props) {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const raw = params.get("view");
   const view = raw === "critical" || raw === "unprocessed" ? raw : "all";
   const [items, setItems] = useState<OrcaEvent[] | null>(null);
@@ -55,18 +55,14 @@ export function EventsListPanel({ refreshToken }: Props) {
         <header className="flex items-center justify-between">
           <h1 className="text-2xl font-semibold">事件</h1>
         </header>
-        <nav className="flex flex-wrap gap-4 border-b border-kumo-line">
-          {VIEWS.map((v) => (
-            <Link
-              key={v.key}
-              aria-current={view === v.key ? "page" : undefined}
-              className="px-1 pb-3 text-kumo-subtle hover:text-kumo-default aria-[current=page]:text-kumo-link aria-[current=page]:border-b-2"
-              to={"?view=" + v.key}
-            >
-              {v.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="overflow-x-auto">
+          <Tabs
+            variant="underline"
+            tabs={VIEWS.map((v) => ({ value: v.key, label: v.label }))}
+            selectedValue={view}
+            onValueChange={(value) => setParams({ view: value })}
+          />
+        </div>
         <ActivityTable
           error={err}
           rows={

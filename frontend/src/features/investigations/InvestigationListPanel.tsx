@@ -1,6 +1,6 @@
 import { ActivityTable } from "../../components/ui/ActivityTable";
-import { Link } from "react-router";
-import { Badge } from "@cloudflare/kumo";
+
+import { Badge, Tabs } from "@cloudflare/kumo";
 import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
@@ -70,18 +70,14 @@ export function InvestigationListPanel({
             }}
           />
         </header>
-        <nav className="flex flex-wrap gap-4 border-b border-kumo-line">
-          {VIEWS.map((v) => (
-            <Link
-              key={v.key}
-              aria-current={view === v.key ? "page" : undefined}
-              className="px-1 pb-3 text-kumo-subtle hover:text-kumo-default aria-[current=page]:text-kumo-link aria-[current=page]:border-b-2"
-              to={"?view=" + v.key}
-            >
-              {v.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="overflow-x-auto">
+          <Tabs
+            variant="underline"
+            tabs={VIEWS.map((v) => ({ value: v.key, label: v.label }))}
+            selectedValue={view}
+            onValueChange={(value) => navigate("?view=" + value)}
+          />
+        </div>
         <ActivityTable
           error={err}
           rows={

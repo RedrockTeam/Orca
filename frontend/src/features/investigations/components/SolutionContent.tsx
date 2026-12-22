@@ -1,3 +1,4 @@
+import { CodeHighlighted } from "@cloudflare/kumo/code";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -35,9 +36,11 @@ export function SolutionContent({ content }: { content: string }) {
                   <code className="text-base font-mono font-semibold text-[var(--color-accent)]">
                     {action.tool}
                   </code>
-                  <pre className="text-base font-mono text-[var(--color-text-muted)] mt-1 whitespace-pre-wrap">
-                    {argsDisplay}
-                  </pre>
+                  <CodeHighlighted
+                    code={argsDisplay}
+                    lang="json"
+                    showCopyButton
+                  />
                 </div>
               );
             })}
@@ -51,12 +54,7 @@ export function SolutionContent({ content }: { content: string }) {
           </div>
           <div className="space-y-1">
             {parsed.commands.map((cmd, i) => (
-              <code
-                key={i}
-                className="block px-3 py-1.5 rounded bg-[var(--color-bg)] text-base font-mono text-[var(--color-text)] border border-[var(--color-border)]"
-              >
-                {cmd}
-              </code>
+              <CodeHighlighted key={i} code={cmd} lang="bash" showCopyButton />
             ))}
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { Button, LayerDialog } from "@cloudflare/kumo";
+import { Button, Sidebar, useSidebar, Badge } from "@cloudflare/kumo";
 import {
   HouseIcon,
   ChatsIcon,
@@ -19,7 +19,7 @@ import {
   UserCircleIcon,
 } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { getStatus, type StatusResponse } from "../../api/status";
 import { applyTheme, getInitialTheme } from "../../lib/theme";
 import { logout } from "../../features/auth/session";
@@ -43,60 +43,66 @@ const groups: { title: string; links: Module[] }[] = [
   { title: "管理", links: ["triggers", "mcp", "notifications", "settings"] },
 ];
 
-function Menu({
-  active,
-  compact = false,
-  onSelect,
-}: {
-  active: Module;
-  compact?: boolean;
-  onSelect?: () => void;
-}) {
+function Menu({ active }: { active: Module }) {
+  const navigate = useNavigate();
+  const { setOpenMobile } = useSidebar();
   return (
-    <nav aria-label="主导航" className="flex-1 overflow-auto px-3">
+    <Sidebar.Content>
       {groups.map(({ title, links }) => (
-        <div
-          key={title}
-          className="py-3 space-y-1 border-b last:border-0 border-kumo-line"
-        >
-          {!compact && (
-            <div className="px-3 mb-2 text-kumo-subtle">{title}</div>
-          )}
-          {links.map((key) => {
-            const [label, Icon] = items[key];
-            const selected = key === active;
-            return (
-              <Link
-                key={key}
-                to={MODULE_PATHS[key]}
-                onClick={onSelect}
-                title={label}
-                aria-label={label}
-                aria-current={selected ? "page" : undefined}
-                className={`flex h-9 items-center gap-3 rounded-lg ${compact ? "justify-center" : "px-3"} ${selected ? "bg-kumo-info-tint text-kumo-link font-medium" : "hover:bg-kumo-tint"}`}
-              >
-                <Icon size={18} weight={selected ? "fill" : "regular"} />
-                {!compact && label}
-              </Link>
-            );
-          })}
-        </div>
+        <Sidebar.Group key={title}>
+          <Sidebar.GroupLabel>{title}</Sidebar.GroupLabel>
+          <Sidebar.Menu>
+            {links.map((key) => {
+              const [label, Icon] = items[key];
+              return (
+                <Sidebar.MenuItem key={key}>
+                  <Sidebar.MenuButton
+                    active={key === active}
+                    icon={Icon}
+                    href={MODULE_PATHS[key]}
+                    tooltip={label}
+                    aria-label={label}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+                        return;
+                      e.preventDefault();
+                      setOpenMobile(false);
+                      void navigate(MODULE_PATHS[key]);
+                    }}
+                  >
+                    {label}
+                  </Sidebar.MenuButton>
+                </Sidebar.MenuItem>
+              );
+            })}
+          </Sidebar.Menu>
+        </Sidebar.Group>
       ))}
-    </nav>
+    </Sidebar.Content>
   );
 }
-export function Navigation({
-  active,
-  username,
-  children,
-}: {
+type NavigationProps = {
   active: Module;
   username?: string;
   children: React.ReactNode;
-}) {
+};
+export function Navigation(props: NavigationProps) {
+  return (
+    <Sidebar.Provider
+      contained
+      defaultOpen={window.innerWidth >= 1100}
+      collapsible="icon"
+      defaultWidth={216}
+      mobileBreakpoint={768}
+      className="h-full min-h-0! flex-col"
+    >
+      <Workspace {...props} />
+    </Sidebar.Provider>
+  );
+}
+function Workspace({ active, username, children }: NavigationProps) {
+  const { toggleSidebar, open, isMobile } = useSidebar();
   const [theme, setTheme] = useState(getInitialTheme);
-  const [compact, setCompact] = useState(() => window.innerWidth < 1100);
-  const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<StatusResponse>();
   useEffect(() => {
     const load = () =>
@@ -121,7 +127,7 @@ export function Navigation({
           variant="ghost"
           aria-label="打开导航"
           className="md:hidden"
-          onClick={() => setOpen(true)}
+          onClick={toggleSidebar}
         >
           <ListIcon size={20} />
         </Button>
@@ -159,49 +165,38 @@ export function Navigation({
           </Button>
         </div>
       </header>
-      <LayerDialog.Root open={open} onOpenChange={setOpen}>
-        <LayerDialog.Content closeLabel="关闭">
-          <LayerDialog.Title>导航</LayerDialog.Title>
-          <LayerDialog.Body>
-            <Menu active={active} onSelect={() => setOpen(false)} />
-          </LayerDialog.Body>
-        </LayerDialog.Content>
-      </LayerDialog.Root>
       <div className="flex flex-1 min-h-0">
-        <aside
-          className={`hidden md:flex flex-col shrink-0 border-r border-kumo-line bg-kumo-canvas ${compact ? "w-16" : "w-52"}`}
-        >
-          <Menu active={active} compact={compact} />
-          {status && !compact && (
-            <Link
-              to="/settings"
-              className="mx-3 mb-3 grid gap-2 rounded-lg hover:bg-kumo-tint px-3 py-2 text-kumo-subtle"
-            >
-              {[
-                ["Kubernetes", status.kubernetes.connected],
-                ["LLM", status.llm.configured],
-              ].map(([label, ok]) => (
-                <span key={String(label)} className="flex items-center gap-2">
-                  <span
-                    className={`size-2 rounded-full ${ok ? "bg-kumo-success" : "bg-kumo-warning"}`}
-                  />
-                  {label}
-                </span>
-              ))}
-            </Link>
-          )}
-          <div className="border-t border-kumo-line p-3">
+        <Sidebar>
+          <Menu active={active} />
+          <Sidebar.Footer>
+            {status && (open || isMobile) && (
+              <Link
+                to="/settings"
+                onClick={() => {
+                  if (isMobile) toggleSidebar();
+                }}
+                className="flex flex-wrap gap-2 px-2 py-2"
+              >
+                <Badge
+                  variant={status.kubernetes.connected ? "success" : "warning"}
+                >
+                  Kubernetes
+                </Badge>
+                <Badge variant={status.llm.configured ? "success" : "warning"}>
+                  LLM
+                </Badge>
+              </Link>
+            )}
             <Button
-              className="w-full"
               variant="ghost"
               aria-label="折叠或展开导航"
-              onClick={() => setCompact(!compact)}
+              onClick={toggleSidebar}
             >
               <SidebarIcon size={18} />
-              {!compact && "收起导航"}
+              {(open || isMobile) && "收起导航"}
             </Button>
-          </div>
-        </aside>
+          </Sidebar.Footer>
+        </Sidebar>
         {children}
       </div>
     </div>

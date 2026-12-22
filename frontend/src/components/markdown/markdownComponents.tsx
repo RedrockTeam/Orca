@@ -1,3 +1,4 @@
+import { Table, Loader } from "@cloudflare/kumo";
 import { type Components } from "react-markdown";
 import { Suspense } from "react";
 import { HighlightedCode } from "./HighlightedCode";
@@ -27,17 +28,26 @@ export const markdownComponents: Components = {
     }
     if (lang === "mermaid") {
       return (
-        <Suspense fallback={<pre>{text}</pre>}>
+        <Suspense fallback={<Loader />}>
           <MermaidBlock code={text} />
         </Suspense>
       );
     }
     return <HighlightedCode lang={lang ?? "text"} code={text} />;
   },
-  table({ children, ...props }) {
+  thead: ({ children }) => <Table.Header>{children}</Table.Header>,
+  tbody: ({ children }) => <Table.Body>{children}</Table.Body>,
+  tr: ({ children }) => <Table.Row>{children}</Table.Row>,
+  th: ({ children, style }) => (
+    <Table.Head style={style}>{children}</Table.Head>
+  ),
+  td: ({ children, style }) => (
+    <Table.Cell style={style}>{children}</Table.Cell>
+  ),
+  table({ children }) {
     return (
       <div className="overflow-x-auto -mx-2 px-2">
-        <table {...props}>{children}</table>
+        <Table>{children}</Table>
       </div>
     );
   },
