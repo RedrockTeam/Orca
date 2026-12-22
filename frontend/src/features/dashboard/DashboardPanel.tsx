@@ -1,3 +1,13 @@
+import { Badge, Button, LayerCard } from "@cloudflare/kumo";
+import {
+  CpuIcon,
+  MemoryIcon,
+  CubeIcon,
+  HardDrivesIcon,
+  PlusIcon,
+  GearIcon,
+  BookOpenIcon,
+} from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { getClusterOverview, type ClusterOverview } from "../../api/cluster";
@@ -12,9 +22,8 @@ import { SeverityDot, StatusBadge } from "../investigations/investigationUI";
 import {
   Card,
   MetricRow,
-  QuickAction,
+  Resource,
   SectionTitle,
-  StatusRow,
   TopList,
   WorkloadRow,
 } from "./components/DashboardWidgets";
@@ -24,17 +33,23 @@ export function DashboardPanel() {
   const navigate = useNavigate();
   const [status, setStatus] = useState<StatusResponse | null>(null);
   const [overview, setOverview] = useState<ClusterOverview | null>(null);
-  const [events, setEvents] = useState<OrcaEvent[]>([]);
-  const [investigations, setInvestigations] = useState<Investigation[]>([]);
+  const [events, setEvents] = useState<OrcaEvent[] | null>(null);
+  const [investigations, setInvestigations] = useState<Investigation[] | null>(
+    null,
+  );
 
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const load = () => {
       getStatus()
-        .then(setStatus)
-        .catch(() => {});
+        .then((data) => {
+          setStatus(data);
+          setFailed(false);
+        })
+        .catch(() => setFailed(true));
       getClusterOverview()
         .then(setOverview)
-        .catch(() => {});
+        .catch(() => setOverview(null));
       listEvents({ limit: 5 })
         .then(setEvents)
         .catch(() => {});
@@ -50,97 +65,205 @@ export function DashboardPanel() {
   const kubeOk = !!status?.kubernetes.connected;
   const llmOk = !!status?.llm.configured;
 
+  const cluster = kubeOk ? overview : null;
   return (
-    <div className="flex-1 overflow-y-auto">
-      <div className="max-w-6xl mx-auto px-4 py-6 md:px-8 md:py-8 pb-20 md:pb-8 space-y-5">
-        <h1 className="text-[22px] font-semibold text-[var(--color-text)]">
-          Dashboard
-        </h1>
-
-        {/* Row 1: 系统状态 + 集群资源 + 快捷操作 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Card title="系统状态">
-            <div className="space-y-3">
-              <StatusRow
-                label="LLM"
-                ok={llmOk}
-                detail={
-                  llmOk
-                    ? `${status!.llm.provider} / ${status!.llm.model}`
-                    : "未配置"
-                }
-              />
-              <StatusRow
-                label="K8s"
-                ok={kubeOk}
-                detail={
-                  kubeOk
-                    ? `${status!.kubernetes.mode} / ${status!.kubernetes.server_version}`
-                    : "未连接"
-                }
-              />
-              <StatusRow
-                label="工具"
-                ok={(status?.tools.length ?? 0) > 0}
-                detail={`${status?.tools.length ?? 0} 个就绪`}
-              />
+    <div className="flex-1 overflow-auto bg-kumo-canvas tabular-nums">
+      <div className="max-w-7xl mx-auto px-4 py-6 lg:px-8 lg:py-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-2xl font-semibold">集群概览</h1>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" onClick={() => navigate("/knowledge")}>
+              <BookOpenIcon />
+              知识库
+            </Button>
+            <Button variant="secondary" onClick={() => navigate("/settings")}>
+              <GearIcon />
+              配置
+            </Button>
+            <Button variant="primary" onClick={() => navigate("/c?new=1")}>
+              <PlusIcon />
+              新对话
+            </Button>
+          </div>
+        </div>
+        {failed && (
+          <p role="alert" className="text-kumo-danger">
+            无法获取系统状态，正在等待自动重试。
+          </p>
+        )}
+        <LayerCard className="grid gap-4 px-5 py-4 sm:grid-cols-3">
+          <div className="grid gap-2">
+            <span>Kubernetes</span>
+            <div>
+              <Badge variant={kubeOk ? "success" : "secondary"}>
+                {kubeOk
+                  ? status?.kubernetes.mode +
+                    " · " +
+                    status?.kubernetes.server_version
+                  : status
+                    ? "未连接"
+                    : "—"}
+              </Badge>
             </div>
-          </Card>
+          </div>
+          <div className="min-w-0 grid gap-2">
+            <span>语言模型</span>
+            <span className="truncate text-kumo-subtle">
+              {llmOk
+                ? status?.llm.provider + " / " + status?.llm.model
+                : status
+                  ? "未配置"
+                  : "—"}
+            </span>
+          </div>
+          <div className="grid gap-2">
+            <span>可用工具</span>
+            <span className="text-kumo-subtle">
+              {status ? (status.tools?.length ?? 0) : "—"} 个就绪
+            </span>
+          </div>
+        </LayerCard>
+        {cluster ? (
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+            <Resource
+              label="CPU"
+              icon={<CpuIcon size={18} />}
+              used={cluster.cpu.usage}
+              total={cluster.cpu.allocatable}
+              unit="核"
+            />
+            <Resource
+              label="内存"
+              icon={<MemoryIcon size={18} />}
+              used={
+                cluster.memory.usage === null
+                  ? null
+                  : cluster.memory.usage / 1024 ** 3
+              }
+              total={cluster.memory.allocatable / 1024 ** 3}
+              unit="GiB"
+            />
+            <Resource
+              label="Pod"
+              icon={<CubeIcon size={18} />}
+              used={cluster.pods.usage}
+              total={cluster.pods.allocatable}
+              unit=""
+            />
+            <Resource
+              label="节点就绪率"
+              icon={<HardDrivesIcon size={18} />}
+              used={cluster.nodes.ready}
+              total={cluster.nodes.total}
+              unit=""
+            />
+          </div>
+        ) : (
+          <LayerCard className="flex flex-col items-center px-5 py-10 text-center gap-3">
+            <HardDrivesIcon size={36} className="text-kumo-brand" />
+            <h2 className="text-lg font-semibold">
+              {!status || kubeOk
+                ? "暂未获取到资源数据"
+                : "连接 Kubernetes 集群"}
+            </h2>
+            {status && !kubeOk && (
+              <>
+                <p className="text-kumo-subtle">
+                  配置集群连接后，可查看资源使用率、节点状态和异常 Pod。
+                </p>
+                <Button
+                  variant="secondary"
+                  onClick={() => navigate("/settings")}
+                >
+                  前往设置
+                </Button>
+              </>
+            )}
+          </LayerCard>
+        )}
 
-          <Card title="集群资源">
-            {overview && kubeOk ? (
-              <div className="space-y-3">
-                <MetricRow
-                  label="CPU"
-                  used={overview.cpu.usage}
-                  total={overview.cpu.allocatable}
-                  unit="cores"
-                />
-                <MetricRow
-                  label="内存"
-                  used={
-                    overview.memory.usage
-                      ? overview.memory.usage / 1024 ** 3
-                      : null
-                  }
-                  total={overview.memory.allocatable / 1024 ** 3}
-                  unit="GiB"
-                />
-                <MetricRow
-                  label="Pod"
-                  used={overview.pods.usage}
-                  total={overview.pods.allocatable}
-                  unit=""
-                />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Card
+            title="最近事件"
+            count={events?.length}
+            action={
+              (events?.length ?? 0) > 0
+                ? { label: "查看全部", onClick: () => navigate("/events") }
+                : undefined
+            }
+          >
+            {events === null ? (
+              <p className="text-kumo-subtle">暂无可用数据</p>
+            ) : events.length === 0 ? (
+              <div className="text-[13px] text-[var(--color-text-dim)] py-3">
+                暂无事件
               </div>
             ) : (
-              <div className="text-[13px] text-[var(--color-text-dim)]">
-                {kubeOk ? "加载中…" : "K8s 未连接"}
+              <div className="-mx-4">
+                {events.map((ev, i) => (
+                  <button
+                    key={ev.id}
+                    type="button"
+                    onClick={() => navigate(`/events/${ev.id}`)}
+                    className={`w-full text-left flex items-center gap-3 px-4 py-2.5
+                      hover:bg-[var(--color-surface-2)] transition-colors text-[13px]
+                      ${i > 0 ? "border-t border-[var(--color-border)]" : ""}`}
+                  >
+                    <SeverityDot severity={ev.severity} />
+                    <span className="flex-1 truncate text-[var(--color-text)]">
+                      {ev.title}
+                    </span>
+                    {!ev.processed_at && (
+                      <span className="text-[11px] font-medium text-[var(--color-warn)]">
+                        待处理
+                      </span>
+                    )}
+                    <span className="text-[12px] text-[var(--color-text-dim)] shrink-0">
+                      {formatRelativeTime(ev.created_at)}
+                    </span>
+                  </button>
+                ))}
               </div>
             )}
           </Card>
 
-          <Card title="快捷操作">
-            <div className="space-y-1.5">
-              <QuickAction
-                label="新对话"
-                desc="向 Agent 提问"
-                onClick={() => navigate("/c")}
-              />
-              <QuickAction
-                label="扫描集群"
-                desc="生成知识库文档"
-                onClick={() => navigate("/knowledge?scan=1")}
-              />
-              <QuickAction
-                label="配置 LLM"
-                desc="设置 API 密钥"
-                onClick={() => navigate("/settings")}
-              />
-            </div>
+          <Card
+            title="活跃调查"
+            count={investigations?.length}
+            action={
+              (investigations?.length ?? 0) > 0
+                ? { label: "查看全部", onClick: () => navigate("/i") }
+                : undefined
+            }
+          >
+            {investigations === null ? (
+              <p className="text-kumo-subtle">暂无可用数据</p>
+            ) : investigations.length === 0 ? (
+              <div className="text-[13px] text-[var(--color-text-dim)] py-3">
+                暂无进行中的调查
+              </div>
+            ) : (
+              <div className="-mx-4">
+                {investigations.map((inv, i) => (
+                  <button
+                    key={inv.id}
+                    type="button"
+                    onClick={() => navigate(`/i/${inv.id}`)}
+                    className={`w-full text-left flex items-center gap-3 px-4 py-2.5
+                      hover:bg-[var(--color-surface-2)] transition-colors text-[13px]
+                      ${i > 0 ? "border-t border-[var(--color-border)]" : ""}`}
+                  >
+                    <SeverityDot severity={inv.severity} />
+                    <span className="flex-1 truncate text-[var(--color-text)]">
+                      {inv.title}
+                    </span>
+                    <StatusBadge status={inv.status} />
+                  </button>
+                ))}
+              </div>
+            )}
           </Card>
         </div>
-
         {/* Row 2: 节点状态 */}
         {overview && kubeOk && (overview.node_details?.length ?? 0) > 0 && (
           <div>
@@ -158,7 +281,7 @@ export function DashboardPanel() {
                     <span className="text-[13px] font-medium text-[var(--color-text)] truncate">
                       {node.name}
                     </span>
-                    {node.conditions.length > 0 &&
+                    {node.conditions?.length > 0 &&
                       node.conditions.map((c) => (
                         <span
                           key={c}
@@ -177,7 +300,11 @@ export function DashboardPanel() {
                     />
                     <MetricRow
                       label="内存"
-                      used={node.mem_usage ? node.mem_usage / 1024 ** 3 : null}
+                      used={
+                        node.mem_usage != null
+                          ? node.mem_usage / 1024 ** 3
+                          : null
+                      }
                       total={node.mem_allocatable / 1024 ** 3}
                       unit="GiB"
                     />
@@ -260,7 +387,7 @@ export function DashboardPanel() {
         {/* Row 4: 命名空间资源 */}
         {overview && kubeOk && (overview.namespaces?.length ?? 0) > 0 && (
           <Card title="命名空间资源">
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 min-w-[540px]">
               {overview.namespaces.slice(0, 10).map((ns, idx) => {
                 const maxCpu = overview.namespaces[0].cpu_requests || 1;
                 const pct = Math.min((ns.cpu_requests / maxCpu) * 100, 100);
@@ -330,86 +457,6 @@ export function DashboardPanel() {
               </Card>
             </div>
           )}
-
-        {/* Row 6: 事件 + 调查 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Card
-            title="最近事件"
-            count={events.length}
-            action={
-              events.length > 0
-                ? { label: "查看全部", onClick: () => navigate("/events") }
-                : undefined
-            }
-          >
-            {events.length === 0 ? (
-              <div className="text-[13px] text-[var(--color-text-dim)] py-3">
-                暂无事件
-              </div>
-            ) : (
-              <div className="-mx-4">
-                {events.map((ev, i) => (
-                  <button
-                    key={ev.id}
-                    type="button"
-                    onClick={() => navigate(`/events/${ev.id}`)}
-                    className={`w-full text-left flex items-center gap-3 px-4 py-2.5
-                      hover:bg-[var(--color-surface-2)] transition-colors text-[13px]
-                      ${i > 0 ? "border-t border-[var(--color-border)]" : ""}`}
-                  >
-                    <SeverityDot severity={ev.severity} />
-                    <span className="flex-1 truncate text-[var(--color-text)]">
-                      {ev.title}
-                    </span>
-                    {!ev.processed_at && (
-                      <span className="text-[11px] font-medium text-[var(--color-warn)]">
-                        待处理
-                      </span>
-                    )}
-                    <span className="text-[12px] text-[var(--color-text-dim)] shrink-0">
-                      {formatRelativeTime(ev.created_at)}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </Card>
-
-          <Card
-            title="活跃调查"
-            count={investigations.length}
-            action={
-              investigations.length > 0
-                ? { label: "查看全部", onClick: () => navigate("/i") }
-                : undefined
-            }
-          >
-            {investigations.length === 0 ? (
-              <div className="text-[13px] text-[var(--color-text-dim)] py-3">
-                暂无进行中的调查
-              </div>
-            ) : (
-              <div className="-mx-4">
-                {investigations.map((inv, i) => (
-                  <button
-                    key={inv.id}
-                    type="button"
-                    onClick={() => navigate(`/i/${inv.id}`)}
-                    className={`w-full text-left flex items-center gap-3 px-4 py-2.5
-                      hover:bg-[var(--color-surface-2)] transition-colors text-[13px]
-                      ${i > 0 ? "border-t border-[var(--color-border)]" : ""}`}
-                  >
-                    <SeverityDot severity={inv.severity} />
-                    <span className="flex-1 truncate text-[var(--color-text)]">
-                      {inv.title}
-                    </span>
-                    <StatusBadge status={inv.status} />
-                  </button>
-                ))}
-              </div>
-            )}
-          </Card>
-        </div>
       </div>
     </div>
   );

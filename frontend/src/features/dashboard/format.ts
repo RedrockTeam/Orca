@@ -1,8 +1,7 @@
 export function pctColor(pct: number) {
-  if (pct > 85) return "#ef4444"; // 红
-  if (pct > 65) return "#f59e0b"; // 橙
-  if (pct > 30) return "#10b981"; // 绿
-  return "#06b6d4"; // 青
+  if (pct > 85) return "var(--color-danger)";
+  if (pct > 65) return "var(--color-kumo-brand)";
+  return "var(--color-accent)";
 }
 
 export function formatBytes(bytes: number): string {

@@ -1,4 +1,4 @@
-import { Button } from "@cloudflare/kumo";
+import { Button, LayerCard, Badge } from "@cloudflare/kumo";
 import { type WorkloadCounts } from "../../../api/cluster";
 import { pctColor } from "../format";
 
@@ -6,7 +6,7 @@ import { pctColor } from "../format";
 
 export function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-[14px] font-semibold text-[var(--color-text)] mb-2">
+    <h2 className="text-lg font-semibold text-[var(--color-text)] mb-2">
       {children}
     </h2>
   );
@@ -24,56 +24,67 @@ export function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)]">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)]">
-        <div className="flex items-center gap-2">
-          <span className="text-[13px] font-medium text-[var(--color-text)]">
-            {title}
-          </span>
-          {count != null && count > 0 && (
-            <span
-              className="text-[11px] font-medium text-[var(--color-text-dim)] bg-[var(--color-surface-2)]
-              px-1.5 py-0.5 rounded-full tabular-nums"
-            >
-              {count}
-            </span>
-          )}
-        </div>
+    <LayerCard className="min-w-0 overflow-hidden">
+      <div className="flex items-center gap-2 border-b border-kumo-line px-4 min-h-13">
+        <h2 className="font-semibold text-lg">{title}</h2>
+        {count != null && <Badge variant="secondary">{count}</Badge>}
         {action && (
-          <Button type="button" onClick={action.onClick} variant="ghost">
+          <Button className="ml-auto" variant="ghost" onClick={action.onClick}>
             {action.label} →
           </Button>
         )}
       </div>
-      <div className="p-4">{children}</div>
-    </div>
+      <div className="px-4 py-4 overflow-x-auto">{children}</div>
+    </LayerCard>
   );
 }
-
-export function StatusRow({
+export function Resource({
   label,
-  ok,
-  detail,
+  used,
+  total,
+  unit,
+  icon,
 }: {
   label: string;
-  ok: boolean;
-  detail: string;
+  used: number | null;
+  total: number;
+  unit: string;
+  icon: React.ReactNode;
 }) {
+  const pct =
+    used !== null && total > 0 ? Math.round((100 * used) / total) : null;
+  const digits = unit ? 1 : 0;
   return (
-    <div className="flex items-center gap-2.5 text-[13px]">
-      <span
-        className={`w-2 h-2 rounded-full shrink-0 ${
-          ok ? "bg-[var(--color-ok)]" : "bg-[var(--color-warn)]"
-        }`}
-      />
-      <span className="text-[var(--color-text-muted)] w-8 shrink-0">
+    <LayerCard className="px-5 py-4 min-w-0">
+      <div className="flex gap-2 items-center text-kumo-subtle">
+        {icon}
         {label}
-      </span>
-      <span className="text-[var(--color-text)] truncate">{detail}</span>
-    </div>
+      </div>
+      <h3 className="text-2xl font-semibold mt-3 mb-2">
+        {pct === null ? "—" : pct + "%"}
+      </h3>
+      <div className="h-1.5 rounded-full bg-kumo-tint overflow-hidden mb-3">
+        {pct !== null && (
+          <div
+            className="h-full rounded-full"
+            style={{
+              width: Math.min(pct, 100) + "%",
+              background:
+                unit === "" && label === "节点就绪率"
+                  ? pct === 100
+                    ? "var(--color-ok)"
+                    : "var(--color-warn)"
+                  : pctColor(pct),
+            }}
+          />
+        )}
+      </div>
+      <div className="text-kumo-subtle">
+        {used?.toFixed(digits) ?? "—"} / {total.toFixed(digits)} {unit}
+      </div>
+    </LayerCard>
   );
 }
-
 export function MetricRow({
   label,
   used,
@@ -222,32 +233,5 @@ export function TopList({
         );
       })}
     </div>
-  );
-}
-
-export function QuickAction({
-  label,
-  desc,
-  onClick,
-}: {
-  label: string;
-  desc: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="w-full text-left flex items-center gap-3 px-3 py-2 rounded-md
-        hover:bg-[var(--color-surface-2)] transition-colors group"
-    >
-      <div className="flex-1">
-        <div className="text-[13px] text-[var(--color-text)]">{label}</div>
-        <div className="text-[12px] text-[var(--color-text-dim)]">{desc}</div>
-      </div>
-      <span className="text-[var(--color-text-dim)] group-hover:text-[var(--color-text)] transition-colors">
-        →
-      </span>
-    </button>
   );
 }
