@@ -129,6 +129,10 @@ test("初始化、登录和管理触发器", async ({ page }, testInfo) => {
     await grafana.getByRole("link").click();
     await expect(page).toHaveURL(/events.*source=grafana/);
     await expect(page.locator("main")).toContainText("OrcaReceiptTest");
+    await expect(
+      page.getByRole("link", { name: /OrcaReceiptTest/ }),
+    ).toBeVisible();
+    await shot("event-mobile");
     await page.goBack();
     await page.reload();
     await expect(grafana).toContainText("已启用");
@@ -171,6 +175,25 @@ test("初始化、登录和管理触发器", async ({ page }, testInfo) => {
     ]) {
       await page.goto(base + route);
       await expect(page.locator("main")).toContainText(text);
+      if (route === "/notifications") {
+        await expect(button("配置")).toBeEnabled();
+        await button("配置").click();
+        await page.route(
+          "**/api/settings/notification",
+          (route) =>
+            route.fulfill({ status: 500, json: { error: "测试保存失败" } }),
+          { times: 1 },
+        );
+        await button("保存").click();
+        await expect(page.getByRole("alert")).toHaveText("测试保存失败");
+        await button("取消").click();
+      }
+      if (route === "/c?new=1") {
+        const task = page.getByRole("button", { name: /集群健康检查/ });
+        const title = await task.getByText("集群健康检查").boundingBox();
+        const tag = await task.getByText("巡检", { exact: true }).boundingBox();
+        expect(title!.y).toBeGreaterThan(tag!.y + tag!.height);
+      }
       await shot(route.split("?")[0].slice(1));
     }
     await button("退出登录").click();

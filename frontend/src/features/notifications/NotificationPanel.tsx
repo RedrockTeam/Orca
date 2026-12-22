@@ -1,4 +1,6 @@
+import { PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import {
+  Badge,
   Button,
   Input,
   LayerCard,
@@ -23,11 +25,18 @@ export function NotificationPanel() {
   const [err, setErr] = useState<string | null>(null);
   const [testResult, setTestResult] = useState<string | null>(null);
 
+  const [loadError, setLoadError] = useState(false);
   const reload = () => {
     authFetch("/api/settings/notification")
-      .then((r) => r.json())
-      .then(setCfg)
-      .catch(() => {});
+      .then((r) => {
+        if (!r.ok) throw new Error();
+        return r.json();
+      })
+      .then((data) => {
+        setCfg(data);
+        setLoadError(false);
+      })
+      .catch(() => setLoadError(true));
   };
 
   useEffect(() => {
@@ -42,6 +51,7 @@ export function NotificationPanel() {
     }
     setAppSecret("");
     setErr(null);
+    setTestResult(null);
     setEditing(true);
   };
 
@@ -50,7 +60,7 @@ export function NotificationPanel() {
     setBusy(true);
     setErr(null);
     try {
-      await authFetch("/api/settings/notification", {
+      const result = await authFetch("/api/settings/notification", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -60,6 +70,10 @@ export function NotificationPanel() {
           chat_id: chatId,
         }),
       });
+      if (!result.ok)
+        throw new Error(
+          (await result.json().catch(() => null))?.error || "保存失败，请重试",
+        );
       setEditing(false);
       reload();
     } catch (e) {
@@ -90,31 +104,35 @@ export function NotificationPanel() {
 
   return (
     <div className="flex-1 overflow-y-auto bg-kumo-canvas">
-      <div className="max-w-4xl mx-auto px-4 md:px-8 py-7">
-        <h1 className="text-2xl font-semibold text-[var(--color-text)] mb-6">
-          通知
-        </h1>
-
-        {/* 飞书 */}
-        <section>
-          <h2 className="text-[16px] font-semibold text-[var(--color-text)] mb-3">
-            飞书应用机器人
-          </h2>
-          <p className="text-base text-[var(--color-text-muted)] mb-4">
-            事件创建、调查创建、调查解决时自动推送卡片消息到飞书群。
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-8">
+        <h1 className="text-2xl font-semibold">通知</h1>
+        <p className="mt-2 mb-6 text-kumo-subtle">
+          在事件或调查创建、调查解决时，向团队推送消息。
+        </p>
+        {loadError && (
+          <p role="alert" className="mb-3 text-kumo-danger">
+            读取配置失败{" "}
+            <Button variant="secondary" onClick={reload}>
+              重试
+            </Button>
           </p>
-          <LayerCard className="px-5 py-4">
-            <div className="flex items-center gap-3 mb-3">
-              <span
-                className={`w-2 h-2 rounded-full shrink-0 ${cfg?.enabled ? "bg-[var(--color-ok)]" : "bg-[var(--color-warn)]"}`}
-              />
-              <span className="text-base text-[var(--color-text)]">
-                {cfg?.enabled ? "已启用" : "未配置"}
+        )}
+        <section>
+          <LayerCard className="p-5">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="grid size-11 place-items-center text-blue-500 bg-blue-500/10 rounded-xl">
+                <PaperPlaneTiltIcon size={26} weight="fill" />
               </span>
-              {cfg?.enabled && cfg.app_id && (
-                <span className="text-base text-[var(--color-text-dim)]">
-                  App: {cfg.app_id}
-                </span>
+              <div>
+                <h2 className="font-semibold text-lg">飞书应用机器人</h2>
+                {cfg?.app_id && (
+                  <p className="text-kumo-subtle break-all">{cfg.app_id}</p>
+                )}
+              </div>
+              {cfg && (
+                <Badge variant={cfg.enabled ? "success" : "secondary"}>
+                  {cfg.enabled ? "已启用" : "未启用"}
+                </Badge>
               )}
               {!editing && (
                 <div className="ml-auto flex items-center gap-2">
@@ -128,14 +146,26 @@ export function NotificationPanel() {
                       测试发送
                     </Button>
                   )}
-                  <Button type="button" onClick={startEdit} variant="ghost">
-                    {cfg?.enabled ? "修改" : "配置"}
+                  <Button
+                    type="button"
+                    onClick={startEdit}
+                    disabled={!cfg || busy || loadError}
+                    variant="primary"
+                  >
+                    {cfg?.app_id ? "修改" : "配置"}
                   </Button>
                 </div>
               )}
             </div>
             {testResult && (
-              <div className="text-base text-[var(--color-ok)] mb-3">
+              <div
+                role="status"
+                className={
+                  testResult === "已发送"
+                    ? "mt-3 text-kumo-success"
+                    : "mt-3 text-kumo-danger"
+                }
+              >
                 {testResult}
               </div>
             )}
@@ -143,10 +173,10 @@ export function NotificationPanel() {
             {editing && (
               <form
                 onSubmit={handleSave}
-                className="space-y-3 border-t border-[var(--color-border)] pt-3"
+                className="mt-4 space-y-4 border-t border-[var(--color-border)] pt-3"
               >
                 {err && (
-                  <div className="text-base text-[var(--color-danger)]">
+                  <div role="alert" className="text-kumo-danger">
                     {err}
                   </div>
                 )}
@@ -155,7 +185,7 @@ export function NotificationPanel() {
                   checked={enabled}
                   onCheckedChange={setEnabled}
                 />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid sm:grid-cols-2 gap-3">
                   <label className="block">
                     <span className="text-base text-[var(--color-text-dim)] mb-1 block">
                       App ID
@@ -200,6 +230,7 @@ export function NotificationPanel() {
                   </Button>
                   <Button
                     type="button"
+                    disabled={busy}
                     onClick={() => setEditing(false)}
                     variant="secondary"
                   >
