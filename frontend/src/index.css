@@ -1,95 +1,52 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap");
-
+@source "../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@import "@cloudflare/kumo/styles/tailwind";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-
-/* ================================================================
-   Design tokens — "Deep Ocean" theme
-   Light: Cool white + deep navy accents + teal highlights
-   Dark: Ocean depths + bioluminescent teal
-   ---------------------------------------------------------------- */
-@theme {
-  /* Light — 冷白 + 深靛蓝 + 青绿强调 */
-  --color-bg: #f8fafc;
-  --color-bg-grid: rgba(15, 23, 42, 0.02);
-  --color-surface: #ffffff;
-  --color-surface-2: #edf2f7;
-  --color-surface-3: #e2e8f0;
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
-  --color-text: #0f172a;
-  --color-text-muted: #475569;
-  --color-text-dim: #94a3b8;
-  --color-accent: #0891b2;
-  --color-accent-hover: #0e7490;
-  --color-accent-dim: #155e75;
-  --color-accent-soft: rgba(8, 145, 178, 0.08);
-  --color-ok: #059669;
-  --color-warn: #d97706;
-  --color-danger: #dc2626;
-  --color-user-bubble: #0f172a;
-  --color-user-bubble-text: #f8fafc;
-  /* 侧边栏品牌渐变 */
-  --color-sidebar-bg: #f8fafc;
-  --color-sidebar-border: #e2e8f0;
-
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --font-mono:
-    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-serif:
-    "Instrument Serif", ui-serif, Georgia, "Source Han Serif SC",
-    "Noto Serif SC", serif;
+@theme static {
+  --text-base: 14px;
+  --color-bg: var(--color-kumo-base);
+  --color-surface: var(--color-kumo-elevated);
+  --color-surface-2: var(--color-kumo-tint);
+  --color-surface-3: var(--color-kumo-recessed);
+  --color-border: var(--color-kumo-line);
+  --color-border-strong: light-dark(#c6c6ca, #525257);
+  --color-text: var(--text-color-kumo-default);
+  --color-text-muted: light-dark(#48484d, #ceced2);
+  --color-text-dim: light-dark(#65656b, #aaaab0);
+  --color-accent: light-dark(#1759c7, #80b3ff);
+  --color-accent-hover: light-dark(#1449a0, #aacbff);
+  --color-accent-dim: var(--text-color-kumo-link);
+  --color-accent-soft: var(--color-kumo-info-tint);
+  --color-ok: var(--text-color-kumo-success);
+  --color-warn: var(--text-color-kumo-warning);
+  --color-danger: var(--text-color-kumo-danger);
+  --color-user-bubble: var(--color-kumo-info-tint);
+  --color-user-bubble-text: var(--color-text);
+  --color-sidebar-bg: var(--color-kumo-canvas);
+  --color-sidebar-border: var(--color-border);
 }
-
-/* Dark — 深海 + 生物荧光 */
-[data-theme="dark"] {
-  --color-bg: #0b1120;
-  --color-bg-grid: rgba(148, 233, 233, 0.015);
-  --color-surface: #0f1729;
-  --color-surface-2: #162032;
-  --color-surface-3: #1e293b;
-  --color-border: #1e293b;
-  --color-border-strong: #334155;
-  --color-text: #e2e8f0;
-  --color-text-muted: #94a3b8;
-  --color-text-dim: #64748b;
-  --color-accent: #22d3ee;
-  --color-accent-hover: #67e8f9;
-  --color-accent-dim: #06b6d4;
-  --color-accent-soft: rgba(34, 211, 238, 0.1);
-  --color-ok: #34d399;
-  --color-warn: #fbbf24;
-  --color-danger: #f87171;
-  --color-user-bubble: #e2e8f0;
-  --color-user-bubble-text: #0b1120;
-  --color-sidebar-bg: #0a0f1e;
-  --color-sidebar-border: #1e293b;
-}
-
-/* ================================================================ */
-html,
 body {
-  margin: 0;
-  padding: 0;
+  font: 14px/1.5 var(--font-sans);
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-sans);
-  /* font-feature-settings removed: using system fonts */
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
 }
-
 #root {
-  height: 100vh;
+  height: 100dvh;
   display: flex;
 }
-
+button:enabled {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+  }
+}
 ::selection {
   background: var(--color-accent);
   color: var(--color-bg);
@@ -225,7 +182,7 @@ input:focus-visible {
    Prose — refined markdown rendering
    ---------------------------------------------------------------- */
 .orca-prose {
-  font-size: 0.9375rem;
+  font-size: 14px;
   line-height: 1.78;
   color: var(--color-text);
 }
@@ -262,7 +219,7 @@ input:focus-visible {
   margin: 1.2em 0 0.4em;
 }
 .orca-prose h4 {
-  font-size: 0.95rem;
+  font-size: 14px;
   font-weight: 600;
   margin: 1em 0 0.3em;
 }
@@ -284,7 +241,7 @@ input:focus-visible {
 }
 .orca-prose code {
   font-family: var(--font-mono);
-  font-size: 0.84em;
+  font-size: 14px;
   background: var(--color-accent-soft);
   padding: 0.15em 0.45em;
   border-radius: 4px;
@@ -299,7 +256,7 @@ input:focus-visible {
   border-radius: 10px;
   overflow-x: auto;
   margin: 0.8em 0;
-  font-size: 0.84rem;
+  font-size: 14px;
   line-height: 1.6;
 }
 .orca-prose pre code {
@@ -315,7 +272,7 @@ input:focus-visible {
   left: 0;
   padding: 3px 10px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 14px;
   color: var(--color-text-dim);
   opacity: 0.6;
   border-bottom-right-radius: 8px;
@@ -391,7 +348,7 @@ input:focus-visible {
   left: 0;
   padding: 3px 10px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 14px;
   color: var(--color-text-dim);
   opacity: 0.6;
   border-bottom-right-radius: 8px;
@@ -403,7 +360,7 @@ input:focus-visible {
   border: none;
   border-radius: 0;
   padding: 1rem 1.2rem;
-  font-size: 0.84rem;
+  font-size: 14px;
   line-height: 1.6;
   background: var(--color-surface-2) !important;
 }
@@ -421,7 +378,7 @@ input:focus-visible {
   border-collapse: collapse;
   margin: 0.8em 0;
   min-width: 400px;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   width: 100%;
 }
@@ -465,109 +422,7 @@ input:focus-visible {
   margin: 1.5em 0;
 }
 
-/* ================================================================
-   Unified Button Styles
-   ---------------------------------------------------------------- */
-/* 主要按钮 */
-.orca-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  background: var(--color-accent);
-  color: white;
-  border: none;
-  cursor: pointer;
-  transition: background-color 150ms ease;
-}
-.orca-btn-primary:hover {
-  background: var(--color-accent-hover);
-}
-.orca-btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* 次要按钮 */
-.orca-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  background: transparent;
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border-strong);
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
-}
-.orca-btn-secondary:hover {
-  background: var(--color-surface-2);
-  border-color: var(--color-border-strong);
-}
-.orca-btn-secondary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* 危险按钮 */
-.orca-btn-danger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  background: transparent;
-  color: var(--color-danger);
-  border: 1px solid color-mix(in srgb, var(--color-danger) 30%, transparent);
-  cursor: pointer;
-  transition: background-color 150ms ease;
-}
-.orca-btn-danger:hover {
-  background: color-mix(in srgb, var(--color-danger) 8%, transparent);
-}
-.orca-btn-danger:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* 文字链接按钮 */
-.orca-btn-link {
-  display: inline-flex;
-  align-items: center;
-  font-size: 13px;
-  color: var(--color-accent);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: background-color 150ms ease;
-}
-.orca-btn-link:hover {
-  background: var(--color-accent-soft);
-}
-
 /* Mobile safe area */
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* Utility shorthands */
-.font-serif-display {
-  font-family: var(--font-serif);
-  font-style: italic;
-  letter-spacing: -0.01em;
 }

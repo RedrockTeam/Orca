@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { setupAdmin } from "../../api/auth";
 import { setToken } from "../../api/client";
-import { INPUT_CLS } from "./styles";
+import { AuthShell } from "./AuthShell";
+import { Button, Input } from "@cloudflare/kumo";
 
 export function SetupPage({ onDone }: { onDone: () => void }) {
   const [username, setUsername] = useState("");
@@ -35,83 +36,79 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-[var(--color-bg)]">
-      <div className="w-full max-w-sm px-6">
-        <div className="mb-8 text-center">
-          <h1 className="text-[28px] font-semibold text-[var(--color-text)] mb-2">
-            欢迎使用 Orca
-          </h1>
-          <p className="text-[14px] text-[var(--color-text-muted)]">
-            初始化配置
+    <AuthShell
+      title="初始化 Orca"
+      description="设置站点地址并创建首个管理员账户。"
+    >
+      {" "}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {err && (
+          <div role="alert" className="text-[13px] text-[var(--color-danger)]">
+            {err}
+          </div>
+        )}
+        <div>
+          <Input
+            label="站点 URL"
+            name="baseUrl"
+            autoComplete="url"
+            value={baseUrl}
+            onChange={(e) => setBaseUrl(e.target.value)}
+            className="w-full"
+            placeholder="https://orca.example.com"
+            required
+          />
+          <p className="text-[11px] text-[var(--color-text-dim)] mt-1">
+            用于 OAuth 回调等场景，不要以 / 结尾
           </p>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {err && (
-            <div className="text-[13px] text-[var(--color-danger)]">{err}</div>
-          )}
-          <div>
-            <label className="block text-[13px] text-[var(--color-text-muted)] mb-1">
-              站点 URL
-            </label>
-            <input
-              value={baseUrl}
-              onChange={(e) => setBaseUrl(e.target.value)}
-              className={INPUT_CLS}
-              placeholder="https://orca.example.com"
-              required
-            />
-            <p className="text-[11px] text-[var(--color-text-dim)] mt-1">
-              用于 OAuth 回调等场景，不要以 / 结尾
-            </p>
-          </div>
-          <div>
-            <label className="block text-[13px] text-[var(--color-text-muted)] mb-1">
-              管理员用户名
-            </label>
-            <input
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className={INPUT_CLS}
-              placeholder="admin"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-[13px] text-[var(--color-text-muted)] mb-1">
-              密码
-            </label>
-            <input
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              type="password"
-              className={INPUT_CLS}
-              placeholder="至少 6 位"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-[13px] text-[var(--color-text-muted)] mb-1">
-              确认密码
-            </label>
-            <input
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              type="password"
-              className={INPUT_CLS}
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={busy || !username || !password}
-            className="w-full h-10 rounded-md bg-[var(--color-accent)] text-white
-              hover:bg-[var(--color-accent-hover)] disabled:opacity-50
-              text-[14px] font-medium transition-colors"
-          >
-            {busy ? "创建中…" : "创建管理员"}
-          </button>
-        </form>
-      </div>
-    </div>
+        <div>
+          <Input
+            label="管理员用户名"
+            name="username"
+            autoComplete="username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="w-full"
+            placeholder="admin"
+            required
+          />
+        </div>
+        <div>
+          <Input
+            label="密码"
+            name="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            type="password"
+            className="w-full"
+            placeholder="至少 6 位"
+            required
+          />
+        </div>
+        <div>
+          <Input
+            label="确认密码"
+            name="confirm"
+            autoComplete="new-password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            type="password"
+            className="w-full"
+            required
+          />
+        </div>
+        <Button
+          type="submit"
+          disabled={busy || !username || !password}
+          className="w-full"
+          variant="primary"
+          loading={busy}
+        >
+          {busy ? "创建中…" : "创建管理员"}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { login } from "../../api/auth";
 import { setToken } from "../../api/client";
-import { INPUT_CLS } from "./styles";
+import { AuthShell } from "./AuthShell";
+import { Button, Input } from "@cloudflare/kumo";
 
 export function LoginPage({
   onDone,
@@ -54,77 +55,67 @@ export function LoginPage({
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-[var(--color-bg)]">
-      <div className="w-full max-w-sm px-6">
-        <div className="mb-8 text-center">
-          <h1 className="text-[28px] font-semibold text-[var(--color-text)] mb-2">
-            Orca
-          </h1>
-          <p className="text-[14px] text-[var(--color-text-muted)]">
-            登录以继续
-          </p>
+    <AuthShell title="登录 Orca" description="访问 Kubernetes 运维控制台">
+      {" "}
+      {oauthEnabled && (
+        <div className="mb-6">
+          <Button
+            type="button"
+            onClick={handleSSO}
+            className="w-full"
+            variant="secondary"
+          >
+            通过 {oauthProviderName} 登录
+          </Button>
+          <div className="flex items-center gap-3 my-5">
+            <div className="flex-1 border-t border-[var(--color-border)]" />
+            <span className="text-[12px] text-[var(--color-text-dim)]">
+              或用密码登录
+            </span>
+            <div className="flex-1 border-t border-[var(--color-border)]" />
+          </div>
         </div>
-
-        {oauthEnabled && (
-          <div className="mb-6">
-            <button
-              type="button"
-              onClick={handleSSO}
-              className="w-full h-10 rounded-md border border-[var(--color-border-strong)]
-                bg-[var(--color-bg)] text-[14px] text-[var(--color-text)]
-                hover:bg-[var(--color-surface-2)] transition-colors font-medium"
-            >
-              通过 {oauthProviderName} 登录
-            </button>
-            <div className="flex items-center gap-3 my-5">
-              <div className="flex-1 border-t border-[var(--color-border)]" />
-              <span className="text-[12px] text-[var(--color-text-dim)]">
-                或用密码登录
-              </span>
-              <div className="flex-1 border-t border-[var(--color-border)]" />
-            </div>
+      )}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {err && (
+          <div role="alert" className="text-[13px] text-[var(--color-danger)]">
+            {err}
           </div>
         )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {err && (
-            <div className="text-[13px] text-[var(--color-danger)]">{err}</div>
-          )}
-          <div>
-            <label className="block text-[13px] text-[var(--color-text-muted)] mb-1">
-              用户名
-            </label>
-            <input
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className={INPUT_CLS}
-              required
-              autoFocus={!oauthEnabled}
-            />
-          </div>
-          <div>
-            <label className="block text-[13px] text-[var(--color-text-muted)] mb-1">
-              密码
-            </label>
-            <input
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              type="password"
-              className={INPUT_CLS}
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={busy || !username || !password}
-            className="w-full h-10 rounded-md bg-[var(--color-accent)] text-white
-              hover:bg-[var(--color-accent-hover)] disabled:opacity-50
-              text-[14px] font-medium transition-colors"
-          >
-            {busy ? "登录中…" : "登录"}
-          </button>
-        </form>
-      </div>
-    </div>
+        <div>
+          <Input
+            label="用户名"
+            name="username"
+            autoComplete="username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="w-full"
+            required
+            autoFocus={!oauthEnabled}
+          />
+        </div>
+        <div>
+          <Input
+            label="密码"
+            name="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            type="password"
+            className="w-full"
+            required
+          />
+        </div>
+        <Button
+          type="submit"
+          disabled={busy || !username || !password}
+          className="w-full"
+          variant="primary"
+          loading={busy}
+        >
+          {busy ? "登录中…" : "登录"}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }
