@@ -4,10 +4,10 @@ import { type AuthStatus } from "../api/auth";
 import { type InvestigationView } from "../api/investigations";
 import { AuthGuard } from "../features/auth/AuthGuard";
 import { type AppContext } from "./context";
-import { IconRail } from "./layout/IconRail";
-import { MobileTabBar } from "./layout/MobileTabBar";
+import { Navigation } from "./layout/Navigation";
+
 import { SecondaryPanel } from "./layout/SecondaryPanel";
-import { MODULE_PATHS, type Module } from "./navigation";
+import { type Module } from "./navigation";
 
 const MODULES_WITH_PANEL: Module[] = [
   "chat",
@@ -38,11 +38,8 @@ function AppLayout() {
   const [refreshToken, setRefreshToken] = useState(0);
   const [currentUser, setCurrentUser] = useState<AuthStatus["user"]>(undefined);
   const bumpRefresh = () => setRefreshToken((value) => value + 1);
-  const handleModuleSelect = (module: Module) => {
-    void navigate(MODULE_PATHS[module]);
-  };
   const handleSelectConversation = (id: string | null) => {
-    void navigate(id ? `/c/${id}` : "/c");
+    void navigate(id ? `/c/${id}` : "/c?new=1");
   };
   const handleSelectKnowledgeSlug = (slug: string) => {
     void navigate(`/knowledge/${encodeURIComponent(slug)}`);
@@ -58,24 +55,18 @@ function AppLayout() {
     investigationId ||
     slug ||
     patrolId ||
-    (module === "patrol" && searchParams.get("new") === "1"),
+    ((module === "patrol" || module === "chat") &&
+      searchParams.get("new") === "1"),
   );
 
   return (
     <AuthGuard onUser={setCurrentUser}>
-      <div className="flex w-full h-full bg-[var(--color-bg)] overflow-x-hidden">
-        {/* 桌面侧栏 */}
-        <div className="hidden md:flex">
-          <IconRail
-            active={module}
-            onSelect={handleModuleSelect}
-            username={currentUser?.username}
-          />
-        </div>
-
+      <Navigation active={module} username={currentUser?.username}>
         {/* 二级面板：桌面常驻，移动端全屏（无详情时显示） */}
         {hasSecondaryPanel && (
-          <div className={`${hasDetail ? "hidden md:flex" : "flex"} md:flex`}>
+          <div
+            className={`${hasDetail ? "hidden md:flex" : "flex flex-1 min-w-0"} md:flex md:flex-none`}
+          >
             <SecondaryPanel
               module={module}
               refreshToken={refreshToken}
@@ -98,16 +89,8 @@ function AppLayout() {
             context={{ refreshToken, bumpRefresh } satisfies AppContext}
           />
         </main>
-
-        {/* 移动端底部导航栏 */}
-        <MobileTabBar
-          active={module}
-          onSelect={handleModuleSelect}
-          hideBar={hasDetail}
-        />
-      </div>
+      </Navigation>
     </AuthGuard>
   );
 }
-
 export default AppLayout;
