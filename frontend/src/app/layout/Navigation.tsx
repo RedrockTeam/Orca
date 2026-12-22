@@ -135,9 +135,9 @@ function Workspace({ active, username, children }: NavigationProps) {
   return (
     <div className="flex w-full h-full min-w-0">
       <Sidebar>
-        <Sidebar.Header>
+        <Sidebar.Header className="h-14">
           <Link
-            className="flex items-center gap-2.5 px-1 text-xl font-semibold text-white"
+            className="flex items-center gap-2.5 px-1 text-xl font-semibold text-kumo-default"
             to="/"
             aria-label="Orca"
             onClick={() => {
@@ -149,17 +149,19 @@ function Workspace({ active, username, children }: NavigationProps) {
           </Link>
         </Sidebar.Header>
         <Menu active={active} />
-        <Sidebar.Footer className="h-16 gap-3">
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-indigo-400/25 text-indigo-100 font-semibold">
+        <Sidebar.Footer className="h-14 gap-3">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-kumo-tint text-kumo-default font-semibold">
             {username?.slice(0, 1).toUpperCase()}
           </span>
           {wide && (
-            <span className="truncate font-medium text-white">{username}</span>
+            <span className="truncate font-medium text-kumo-default">
+              {username}
+            </span>
           )}
         </Sidebar.Footer>
       </Sidebar>
       <div className="flex flex-col flex-1 min-w-0">
-        <header className="flex h-[58px] shrink-0 items-center gap-3 px-3 md:px-5 border-b border-kumo-line bg-kumo-base">
+        <header className="flex h-14 shrink-0 items-center gap-3 px-3 md:px-5 border-b border-kumo-line bg-kumo-base">
           <Button
             variant="ghost"
             shape="square"
@@ -178,11 +180,13 @@ function Workspace({ active, username, children }: NavigationProps) {
               variant="ghost"
               aria-label="搜索页面"
               onClick={() => setSearching(true)}
-              className="md:bg-kumo-tint md:w-48 md:mr-4 text-kumo-subtle"
+              className="md:w-52 md:mr-4 text-kumo-subtle md:border md:border-kumo-line"
             >
               <MagnifyingGlassIcon size={17} />
               <span className="hidden md:block">搜索页面</span>
-              <kbd className="ml-auto hidden md:block text-sm">⌘ K</kbd>
+              <kbd className="ml-auto hidden md:block text-sm">
+                {navigator.platform.includes("Mac") ? "⌘ K" : "Ctrl K"}
+              </kbd>
             </Button>
             {status && (
               <Link

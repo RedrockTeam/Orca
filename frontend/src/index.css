@@ -322,43 +322,28 @@ button:enabled {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Keep navigation distinct from the light and dark work surfaces. */
+/* Keep navigation and pages on the native Kumo neutral scale. */
 [data-sidebar-wrapper] {
-  --sidebar-bg: #141d30;
-  --sidebar-active-bg: #24324c;
-}
-[data-sidebar="sidebar"] {
-  --color-kumo-line: #2a354b;
-  --text-color-kumo-default: #d3dbea;
-  --text-color-kumo-strong: #fff;
-  --text-color-kumo-subtle: #97a7c2;
+  --sidebar-bg: var(--color-kumo-base);
+  --sidebar-active-bg: var(--color-kumo-tint);
 }
 [data-sidebar="sidebar"] [data-sidebar="menu-button"] {
-  min-height: 38px;
-  font-size: 14px;
-  font-weight: 500;
+  min-height: 36px;
+  font-size: var(--text-base);
+  font-weight: 400;
 }
 [data-sidebar="sidebar"] [data-sidebar="menu-button"] svg {
-  color: inherit;
+  width: 17px;
+  height: 17px;
   opacity: 1;
-  width: 18px;
-  height: 18px;
+  color: var(--text-color-kumo-subtle);
 }
-[data-sidebar="menu-button"][data-active] {
-  --sidebar-active-bg: #244681;
-  color: #fff;
+[data-sidebar="sidebar"] [data-sidebar="menu-button"][data-active] {
+  font-weight: 600;
 }
-:root[data-theme="light"] {
-  --color-kumo-canvas: #f5f7fb;
-  --color-kumo-line: #dfe4ed;
-  --text-color-kumo-default: #162136;
-  --text-color-kumo-subtle: #53647d;
+[data-sidebar="sidebar"] [data-sidebar="menu-button"][data-active] svg {
+  color: currentColor;
 }
-:root[data-theme="dark"] {
-  --color-kumo-canvas: #0e1421;
-  --color-kumo-base: #182133;
-  --color-kumo-line: #303d52;
-  --color-kumo-tint: #222e42;
-  --text-color-kumo-default: #e7ecf5;
-  --text-color-kumo-subtle: #a6b6ce;
+main > .bg-kumo-canvas {
+  background-color: var(--color-kumo-base);
 }
