@@ -1,4 +1,4 @@
-import { Badge, Button, LayerCard } from "@cloudflare/kumo";
+import { Table, Badge, Button, LayerCard } from "@cloudflare/kumo";
 import {
   CpuIcon,
   MemoryIcon,
@@ -24,6 +24,7 @@ import {
   MetricRow,
   Resource,
   SectionTitle,
+  Ranking,
   TopList,
   WorkloadRow,
 } from "./components/DashboardWidgets";
@@ -387,53 +388,36 @@ export function DashboardPanel() {
         {/* Row 4: 命名空间资源 */}
         {overview && kubeOk && (overview.namespaces?.length ?? 0) > 0 && (
           <Card title="命名空间资源">
-            <div className="space-y-2.5 min-w-[540px]">
-              {overview.namespaces.slice(0, 10).map((ns, idx) => {
-                const maxCpu = overview.namespaces[0].cpu_requests || 1;
-                const pct = Math.min((ns.cpu_requests / maxCpu) * 100, 100);
-                // 排名越靠前颜色越深
-                const barColor =
-                  idx < 2
-                    ? "var(--color-accent)"
-                    : idx < 5
-                      ? "var(--color-accent-soft, var(--color-accent))"
-                      : "var(--color-surface-3, var(--color-border))";
-                return (
-                  <div
-                    key={ns.name}
-                    className="flex items-center gap-3 text-base"
-                  >
-                    <span className="w-28 shrink-0 truncate text-[var(--color-text)] font-medium">
-                      {ns.name}
-                    </span>
-                    <div className="flex-1 h-2 rounded-full bg-[var(--color-surface-2)] overflow-hidden">
-                      <div
-                        className="h-full rounded-full "
-                        style={{
-                          width: `${Math.max(pct, 2)}%`,
-                          backgroundColor: barColor,
-                          opacity: 0.8,
-                        }}
-                      />
-                    </div>
-                    <span className="w-20 text-right text-[var(--color-text-dim)] font-mono shrink-0">
-                      {ns.cpu_requests.toFixed(2)} cores
-                    </span>
-                    <span className="w-20 text-right text-[var(--color-text-dim)] font-mono shrink-0">
-                      {formatBytes(ns.mem_requests)}
-                    </span>
-                    <span className="w-14 text-right shrink-0">
-                      <span className="inline-flex items-center gap-1 text-base text-[var(--color-text-dim)]">
-                        <span className="font-mono">{ns.pod_count}</span> pod
-                      </span>
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
+            <Ranking
+              rows={overview.namespaces
+                .slice(0, 10)
+                .map((ns) => ({
+                  name: ns.name,
+                  value: ns.cpu_requests,
+                  display: ns.cpu_requests.toFixed(2) + " 核",
+                }))}
+            />
+            <Table>
+              <Table.Header>
+                <Table.Row>
+                  {["命名空间", "CPU 请求", "内存请求", "Pod"].map((h) => (
+                    <Table.Head key={h}>{h}</Table.Head>
+                  ))}
+                </Table.Row>
+              </Table.Header>
+              <Table.Body>
+                {overview.namespaces.slice(0, 10).map((ns) => (
+                  <Table.Row key={ns.name}>
+                    <Table.Cell>{ns.name}</Table.Cell>
+                    <Table.Cell>{ns.cpu_requests.toFixed(2)} 核</Table.Cell>
+                    <Table.Cell>{formatBytes(ns.mem_requests)}</Table.Cell>
+                    <Table.Cell>{ns.pod_count}</Table.Cell>
+                  </Table.Row>
+                ))}
+              </Table.Body>
+            </Table>
           </Card>
         )}
-
         {/* Row 5: Top 10 */}
         {overview &&
           kubeOk &&

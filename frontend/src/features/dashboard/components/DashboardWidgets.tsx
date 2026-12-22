@@ -1,6 +1,21 @@
-import { Button, LayerCard, Badge } from "@cloudflare/kumo";
+import { Meter, Button, LayerCard, Badge } from "@cloudflare/kumo";
 import { type WorkloadCounts } from "../../../api/cluster";
-import { pctColor } from "../format";
+import { lazy, Suspense } from "react";
+const RankingChart = lazy(() => import("./RankingChart"));
+export function Ranking(props: React.ComponentProps<typeof RankingChart>) {
+  return (
+    <Suspense fallback={<p role="status">加载图表…</p>}>
+      <RankingChart {...props} />
+    </Suspense>
+  );
+}
+function utilization(pct: number) {
+  return pct > 85
+    ? "bg-kumo-danger"
+    : pct > 65
+      ? "bg-kumo-brand"
+      : "bg-blue-500";
+}
 
 // ---- 子组件 ----
 
@@ -56,30 +71,29 @@ export function Resource({
   const digits = unit ? 1 : 0;
   return (
     <LayerCard className="px-5 py-4 min-w-0">
-      <div className="flex gap-2 items-center text-kumo-subtle">
+      <div className="flex items-center gap-2 mb-3">
         {icon}
-        {label}
+        <h3 className="font-semibold text-xl">
+          {pct === null ? "—" : pct + "%"}
+        </h3>
       </div>
-      <h3 className="text-2xl font-semibold mt-3 mb-2">
-        {pct === null ? "—" : pct + "%"}
-      </h3>
-      <div className="h-1.5 rounded-full bg-kumo-tint overflow-hidden mb-3">
-        {pct !== null && (
-          <div
-            className="h-full rounded-full"
-            style={{
-              width: Math.min(pct, 100) + "%",
-              background:
-                unit === "" && label === "节点就绪率"
-                  ? pct === 100
-                    ? "var(--color-ok)"
-                    : "var(--color-warn)"
-                  : pctColor(pct),
-            }}
-          />
-        )}
-      </div>
-      <div className="text-kumo-subtle">
+      {pct === null ? (
+        <div>{label}</div>
+      ) : (
+        <Meter
+          label={label}
+          value={Math.min(pct, 100)}
+          showValue={false}
+          indicatorClassName={
+            label === "节点就绪率"
+              ? used === total
+                ? "bg-kumo-success"
+                : "bg-kumo-warning"
+              : utilization(pct)
+          }
+        />
+      )}
+      <div className="text-kumo-subtle mt-2">
         {used?.toFixed(digits) ?? "—"} / {total.toFixed(digits)} {unit}
       </div>
     </LayerCard>
@@ -98,38 +112,23 @@ export function MetricRow({
 }) {
   const pct =
     used != null && total > 0 ? Math.round((used / total) * 100) : null;
+  const value =
+    (used?.toFixed(1) ?? "—") + " / " + total.toFixed(1) + " " + unit;
+  if (pct === null)
+    return (
+      <p>
+        {label} · {value}
+      </p>
+    );
   return (
-    <div>
-      <div className="flex items-center justify-between mb-1 text-base">
-        <span className="text-[var(--color-text-muted)]">{label}</span>
-        <span className="text-[var(--color-text)] font-mono">
-          {used != null ? `${used.toFixed(1)}` : "—"} / {total.toFixed(1)}{" "}
-          {unit}
-          {pct != null && (
-            <span
-              className="ml-1.5 font-semibold"
-              style={{ color: pctColor(pct) }}
-            >
-              {pct}%
-            </span>
-          )}
-        </span>
-      </div>
-      <div className="h-2 rounded-full bg-[var(--color-surface-2)] overflow-hidden">
-        {pct != null && (
-          <div
-            className="h-full rounded-full "
-            style={{
-              width: `${Math.min(pct, 100)}%`,
-              backgroundColor: pctColor(pct),
-            }}
-          />
-        )}
-      </div>
-    </div>
+    <Meter
+      label={label}
+      value={Math.min(pct, 100)}
+      customValue={value + " · " + pct + "%"}
+      indicatorClassName={utilization(pct)}
+    />
   );
 }
-
 export function WorkloadRow({
   label,
   counts,
@@ -138,48 +137,26 @@ export function WorkloadRow({
   counts: WorkloadCounts;
 }) {
   if (counts.total === 0) return null;
-  const pctReady = Math.round((counts.ready / counts.total) * 100);
-  const pctDegraded = Math.round((counts.degraded / counts.total) * 100);
   return (
     <div>
-      <div className="flex items-center justify-between mb-1 text-base">
-        <span className="text-[var(--color-text-muted)]">{label}</span>
-        <span className="font-mono text-[var(--color-text)]">
-          <span className="text-[var(--color-ok)]">{counts.ready}</span>
-          {counts.degraded > 0 && (
-            <span className="text-[var(--color-warn)]">
-              {" "}
-              / {counts.degraded}
-            </span>
-          )}
-          {counts.unavailable > 0 && (
-            <span className="text-[var(--color-danger)]">
-              {" "}
-              / {counts.unavailable}
-            </span>
-          )}
-          <span className="text-[var(--color-text-dim)]">
-            {" "}
-            / {counts.total}
-          </span>
-        </span>
-      </div>
-      <div className="h-2 rounded-full bg-[var(--color-surface-2)] overflow-hidden flex">
-        <div
-          className="h-full bg-[var(--color-ok)]"
-          style={{ width: `${pctReady}%` }}
-        />
+      <Meter
+        label={label}
+        value={counts.ready}
+        max={counts.total}
+        customValue={counts.ready + " / " + counts.total + " 就绪"}
+        indicatorClassName="bg-kumo-success"
+      />
+      <div className="flex gap-2">
         {counts.degraded > 0 && (
-          <div
-            className="h-full bg-[var(--color-warn)]"
-            style={{ width: `${pctDegraded}%` }}
-          />
+          <Badge variant="warning">{counts.degraded} 降级</Badge>
+        )}
+        {counts.unavailable > 0 && (
+          <Badge variant="error">{counts.unavailable} 不可用</Badge>
         )}
       </div>
     </div>
   );
 }
-
 export function TopList({
   items,
   formatValue,
@@ -189,49 +166,13 @@ export function TopList({
   formatValue: (item: { cpu: number; memory: number }) => string;
   getValue: (item: { cpu: number; memory: number }) => number;
 }) {
-  if (!items || items.length === 0)
-    return (
-      <div className="text-base text-[var(--color-text-dim)]">暂无数据</div>
-    );
-  const maxVal = getValue(items[0]) || 1;
   return (
-    <div className="space-y-1.5">
-      {items.map((p, i) => {
-        const pct = Math.min((getValue(p) / maxVal) * 100, 100);
-        const isTop3 = i < 3;
-        return (
-          <div key={`${p.namespace}/${p.name}`} className="relative">
-            {/* 背景条 */}
-            <div
-              className="absolute inset-y-0 left-0 rounded-r opacity-[0.07]"
-              style={{
-                width: `${pct}%`,
-                backgroundColor: isTop3
-                  ? "var(--color-accent)"
-                  : "var(--color-text)",
-              }}
-            />
-            <div className="relative flex items-center gap-2 text-base py-1 px-1">
-              <span
-                className={`w-5 text-right shrink-0 font-mono ${isTop3 ? "text-[var(--color-accent)] font-semibold" : "text-[var(--color-text-dim)]"}`}
-              >
-                {i + 1}
-              </span>
-              <span className="flex-1 truncate text-[var(--color-text)]">
-                {p.name}
-              </span>
-              <span className="text-base px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-dim)] shrink-0">
-                {p.namespace}
-              </span>
-              <span
-                className={`w-24 text-right font-mono shrink-0 ${isTop3 ? "text-[var(--color-text)] font-medium" : "text-[var(--color-text-dim)]"}`}
-              >
-                {formatValue(p)}
-              </span>
-            </div>
-          </div>
-        );
-      })}
-    </div>
+    <Ranking
+      rows={(items ?? []).map((p) => ({
+        name: p.namespace + "/" + p.name,
+        value: getValue(p),
+        display: formatValue(p),
+      }))}
+    />
   );
 }
