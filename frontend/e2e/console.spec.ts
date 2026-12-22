@@ -95,6 +95,10 @@ test("初始化、登录和管理触发器", async ({ page }, testInfo) => {
       }
       for (const row of await rows.all()) {
         await expect(row.getByRole("button", { name: "启用" })).toBeVisible();
+        const badge = await row
+          .getByText("未启用", { exact: true })
+          .boundingBox();
+        expect(badge!.height).toBeLessThanOrEqual(28);
         expect(
           await row.evaluate((el) => el.scrollWidth - el.clientWidth),
         ).toBe(0);

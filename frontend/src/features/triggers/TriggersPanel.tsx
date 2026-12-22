@@ -12,7 +12,6 @@ import {
   BookOpenIcon,
   FireIcon,
   GearIcon,
-  PlusIcon,
   PulseIcon,
   SpiralIcon,
   WebhooksLogoIcon,
@@ -35,7 +34,6 @@ const sources: Record<
   {
     title: string;
     icon: typeof PulseIcon;
-    color: string;
     description: string;
     setup: string;
   }
@@ -43,7 +41,6 @@ const sources: Record<
   grafana: {
     title: "Grafana",
     icon: SpiralIcon,
-    color: "#f58210",
     description: "接收 Grafana Alerting 告警，关联服务和命名空间。",
     setup:
       "在 Alerting → Contact points 中新建 Webhook 联系点，并关联通知策略。",
@@ -51,21 +48,18 @@ const sources: Record<
   alertmanager: {
     title: "Alertmanager",
     icon: FireIcon,
-    color: "#e54c34",
     description: "接收 Prometheus 告警，提取告警级别和服务标签。",
     setup: "在 alertmanager.yml 中添加 Webhook 接收器，配置路由后重新加载。",
   },
   "uptime-kuma": {
     title: "Uptime Kuma",
     icon: PulseIcon,
-    color: "#059669",
     description: "监测站点可用性，在服务离线时触发排查。",
     setup: "在设置 → 通知中添加 Webhook，并在需要监控的站点启用该通知。",
   },
   generic: {
     title: "通用 Webhook",
     icon: WebhooksLogoIcon,
-    color: "#8155da",
     description: "通过 JSON 接入自建监控或其他告警平台。",
     setup: "从告警平台向下面的地址发送 POST 请求，正文为 JSON 对象。",
   },
@@ -75,7 +69,6 @@ function sourceInfo(p: PluginInfo) {
     sources[p.name] ?? {
       title: p.name,
       icon: WebhooksLogoIcon,
-      color: "#3972dc",
       description: p.description,
       setup: "在告警平台添加 Webhook。",
     }
@@ -124,8 +117,8 @@ export function TriggersPanel() {
             接入指南
           </Button>
         </header>
-        <p className="mt-2 mb-5 text-kumo-subtle">
-          接入监控平台，自动将告警转为事件并启动排查。
+        <p className="mt-1.5 mb-7 text-kumo-subtle">
+          通过 Webhook 接收监控平台的告警，自动创建事件并启动排查。
         </p>
         <Tabs
           variant="underline"
@@ -151,42 +144,44 @@ export function TriggersPanel() {
           </div>
         )}
         {!plugins && !error && <Loader />}
-        <div className="grid gap-5 mt-6 lg:grid-cols-2">
-          {visible?.map((p) => {
-            const { title, icon: Icon, color, description } = sourceInfo(p);
-            return (
-              <article key={p.name} className="min-w-0">
-                <LayerCard className="flex h-full flex-col overflow-hidden">
-                  <div className="flex items-center gap-3 px-5 pt-5">
-                    <span
-                      style={{ color, backgroundColor: color + "18" }}
-                      className="grid size-11 shrink-0 place-items-center rounded-xl"
-                    >
-                      <Icon
-                        size={29}
-                        weight={p.name === "alertmanager" ? "fill" : "bold"}
-                      />
+        {visible && visible.length > 0 && (
+          <LayerCard className="mt-5 overflow-hidden divide-y divide-kumo-line">
+            <div className="hidden lg:grid grid-cols-[1fr_112px_186px] items-center gap-4 bg-kumo-canvas py-3 px-5 font-medium">
+              <span>告警源</span>
+              <span>状态</span>
+              <span className="text-right">操作</span>
+            </div>
+            {visible.map((p) => {
+              const { title, icon: Icon, description } = sourceInfo(p);
+              return (
+                <article
+                  key={p.name}
+                  className="grid grid-cols-[1fr_auto] items-start gap-4 lg:grid-cols-[1fr_112px_186px] lg:items-center p-4 lg:p-5"
+                >
+                  <div className="flex gap-3.5 min-w-0">
+                    <span className="shrink-0 grid size-10 place-items-center rounded-lg border border-kumo-line bg-kumo-canvas">
+                      <Icon size={23} />
                     </span>
-                    <h2 className="text-lg font-semibold">{title}</h2>
-                    <span className="ml-auto shrink-0">
-                      <Badge variant={p.enabled ? "success" : "secondary"}>
-                        {p.enabled ? "已启用" : "未启用"}
-                      </Badge>
-                    </span>
+                    <div>
+                      <h2 className="font-semibold">{title}</h2>
+                      <p className="mt-0.5 text-kumo-subtle">{description}</p>
+                    </div>
                   </div>
-                  <p className="flex-1 text-kumo-subtle px-5 pt-4 pb-5">
-                    {description}
-                  </p>
-                  <footer className="flex items-center justify-between gap-2 border-t border-kumo-line px-5 py-3">
+                  <Badge variant={p.enabled ? "success" : "secondary"}>
+                    {p.enabled ? "已启用" : "未启用"}
+                  </Badge>
+                  <div className="col-span-2 lg:col-span-1 flex items-center justify-between lg:justify-end gap-5">
                     <Link
-                      className="inline-flex gap-1.5 items-center text-kumo-link hover:underline"
+                      className="inline-flex items-center gap-1 text-kumo-link hover:underline"
                       to={"/events?source=" + encodeURIComponent(p.name)}
                     >
-                      查看事件 <ArrowRightIcon />
+                      查看事件
+                      <ArrowRightIcon size={14} />
                     </Link>
                     {p.enabled ? (
                       <Button
                         variant="secondary"
+                        className="w-20 justify-center"
                         onClick={() => select(p.name)}
                       >
                         <GearIcon />
@@ -194,20 +189,20 @@ export function TriggersPanel() {
                       </Button>
                     ) : (
                       <Button
-                        variant="primary"
+                        variant="secondary"
+                        className="w-20 justify-center"
                         disabled={!!busy}
                         onClick={() => void toggle(p)}
                       >
-                        <PlusIcon />
                         启用
                       </Button>
                     )}
-                  </footer>
-                </LayerCard>
-              </article>
-            );
-          })}
-        </div>
+                  </div>
+                </article>
+              );
+            })}
+          </LayerCard>
+        )}
         {visible?.length === 0 && (
           <div className="py-16 text-center text-kumo-subtle">
             <p className="mb-4">没有符合条件的告警源</p>

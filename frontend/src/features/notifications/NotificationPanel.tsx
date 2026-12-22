@@ -120,8 +120,8 @@ export function NotificationPanel() {
         <section>
           <LayerCard className="p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="grid size-11 place-items-center text-blue-500 bg-blue-500/10 rounded-xl">
-                <PaperPlaneTiltIcon size={26} weight="fill" />
+              <span className="grid size-11 place-items-center text-kumo-default bg-kumo-canvas border border-kumo-line rounded-lg">
+                <PaperPlaneTiltIcon size={22} />
               </span>
               <div>
                 <h2 className="font-semibold text-lg">飞书应用机器人</h2>

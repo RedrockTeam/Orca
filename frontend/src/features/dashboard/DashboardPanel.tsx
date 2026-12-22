@@ -101,7 +101,7 @@ export function DashboardPanel() {
             无法获取系统状态，正在等待自动重试。
           </p>
         )}
-        <div className="grid gap-4 lg:grid-cols-3">
+        <LayerCard className="grid lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-kumo-line">
           {[
             {
               title: "Kubernetes",
@@ -110,7 +110,6 @@ export function DashboardPanel() {
               ready: kubeOk,
               value: kubeOk ? status?.kubernetes.server_version : "未连接",
               action: kubeOk ? "管理连接" : "连接集群",
-              color: "#326de6",
             },
             {
               title: "语言模型",
@@ -119,7 +118,6 @@ export function DashboardPanel() {
               ready: llmOk,
               value: llmOk ? status?.llm.model : "未配置",
               action: llmOk ? "管理模型" : "配置模型",
-              color: "#8056d9",
             },
             {
               title: "告警源",
@@ -128,18 +126,12 @@ export function DashboardPanel() {
               ready: !!sources,
               value: sources === undefined ? "—" : sources + " 个已启用",
               action: sources ? "管理触发器" : "接入告警",
-              color: "#d9790a",
             },
-          ].map(({ title, Icon, to, ready, value, action, color }) => (
-            <LayerCard key={title} className="p-5 min-w-0">
+          ].map(({ title, Icon, to, ready, value, action }) => (
+            <section key={title} className="p-5 min-w-0">
               <div className="flex items-center gap-3">
-                <span
-                  className="grid size-10 place-items-center rounded-xl"
-                  style={{ color, backgroundColor: color + "18" }}
-                >
-                  <Icon weight="duotone" size={24} />
-                </span>
-                <h2 className="font-semibold text-lg">{title}</h2>
+                <Icon size={19} className="text-kumo-subtle" />
+                <h2 className="font-semibold">{title}</h2>
               </div>
               <div className="mt-5 flex items-center justify-between gap-2">
                 <span className="truncate text-kumo-subtle">
@@ -159,9 +151,9 @@ export function DashboardPanel() {
                   <ArrowRightIcon />
                 </Link>
               </div>
-            </LayerCard>
+            </section>
           ))}
-        </div>
+        </LayerCard>
         {cluster ? (
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
             <Resource
@@ -219,7 +211,7 @@ export function DashboardPanel() {
               <p className="text-kumo-subtle">暂无可用数据</p>
             ) : events.length === 0 ? (
               <div className="flex flex-col items-center gap-3 py-10 text-kumo-subtle">
-                <PulseIcon size={32} weight="duotone" />
+                <PulseIcon size={26} weight="regular" />
                 <p>暂无事件</p>
                 <Link to="/triggers" className="text-kumo-link hover:underline">
                   管理告警源
@@ -266,7 +258,7 @@ export function DashboardPanel() {
               <p className="text-kumo-subtle">暂无可用数据</p>
             ) : investigations.length === 0 ? (
               <div className="flex flex-col items-center gap-3 py-10 text-kumo-subtle">
-                <DetectiveIcon size={32} weight="duotone" />
+                <DetectiveIcon size={26} weight="regular" />
                 <p>暂无进行中的调查</p>
                 <Link to="/i" className="text-kumo-link hover:underline">
                   查看调查记录
