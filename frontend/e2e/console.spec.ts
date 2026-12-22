@@ -216,6 +216,43 @@ test("初始化、登录和管理触发器", async ({ page }, testInfo) => {
       }
       await shot(route.split("?")[0].slice(1));
     }
+    await page.getByRole("tab", { name: "LLM 配置" }).click();
+    await expect(field("model")).toBeVisible();
+    await expect(page.locator("main")).not.toContainText("api_key is empty");
+    await expect(button("保存配置")).toBeDisabled();
+    for (const width of [1280, 540, 390]) {
+      await page.setViewportSize({ width, height: 820 });
+      await shot("model-" + width);
+      expect(
+        await page
+          .locator("main form")
+          .evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBe(0);
+    }
+    await field("apiKey").fill(randomUUID());
+    await page.getByRole("radio", { name: "Anthropic" }).click();
+    await expect(field("apiKey")).toHaveValue("");
+    await field("model").fill("orca-test-model");
+    await field("apiKey").fill(randomUUID());
+    await field("endpoint").fill("http://127.0.0.1:1");
+    await button("高级设置").click();
+    await field("iterations").fill("201");
+    await expect(button("保存配置")).toBeDisabled();
+    await expect(page.getByRole("alert")).toContainText("1 至 200");
+    await field("iterations").fill("12");
+    await button("保存配置").click();
+    await expect(button("测试连接")).toBeVisible();
+    await page.reload();
+    await expect(page.locator("main")).toContainText("orca-test-model");
+    await shot("model-saved");
+    await button("测试连接").click();
+    await expect(page.getByRole("status")).toContainText("连接失败");
+    await button("修改配置").click();
+    await expect(field("apiKey")).toHaveValue("");
+    await expect(field("model")).toHaveValue("orca-test-model");
+    await button("高级设置").click();
+    await expect(field("iterations")).toHaveValue("12");
+    await button("取消").click();
     await button("退出登录").click();
     await expect(button("登录")).toBeVisible();
     expect(errors).toEqual([]);
