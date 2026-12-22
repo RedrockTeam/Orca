@@ -1,206 +1,284 @@
 import {
+  Badge,
   Button,
+  Collapsible,
   Input,
   LayerCard,
-  Select,
-  SensitiveInput,
+  Radio,
 } from "@cloudflare/kumo";
+import {
+  BrainIcon,
+  CaretRightIcon,
+  PlugsConnectedIcon,
+} from "@phosphor-icons/react";
 import { useState, type FormEvent } from "react";
 import { testLLMConnection, updateLLMSettings } from "../../api/settings";
-import { type StatusResponse } from "../../api/status";
-import { Field, StatusDot } from "./components/SettingsFields";
+import type { StatusResponse } from "../../api/status";
+import { PasswordField } from "../auth/PasswordField";
 
-// ---- LLM ----
+type ModelSettings = StatusResponse["llm"];
+type Props = { llm: ModelSettings; onSaved: (value: ModelSettings) => void };
 
-export function LLMSection({
-  status,
-  onSaved,
-}: {
-  status: StatusResponse | null;
-  onSaved: () => void;
-}) {
-  const llm = status?.llm;
+export function LLMSection({ llm, onSaved }: Props) {
   const [editing, setEditing] = useState(false);
   const [testing, setTesting] = useState(false);
-  const [testResult, setTestResult] = useState<{
-    ok: boolean;
-    reply?: string;
-    error?: string;
-  } | null>(null);
-  const [provider, setProvider] = useState("");
-  const [endpoint, setEndpoint] = useState("");
-  const [apiKey, setApiKey] = useState("");
-  const [model, setModel] = useState("");
-  const [maxIter, setMaxIter] = useState(20);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-
-  const startEdit = () => {
-    if (llm) {
-      setProvider(llm.provider || "openai");
-      setEndpoint(llm.endpoint || "");
-      setModel(llm.model || "");
-      setMaxIter(llm.max_iterations || 20);
+  const [result, setResult] = useState<{ ok: boolean; message: string }>();
+  async function test() {
+    setTesting(true);
+    setResult(undefined);
+    try {
+      const response = await testLLMConnection();
+      setResult(
+        response.ok
+          ? { ok: true, message: "连接正常，模型已响应测试请求。" }
+          : {
+              ok: false,
+              message: "连接失败，请检查模型名称、密钥和接口地址。",
+            },
+      );
+    } catch {
+      setResult({ ok: false, message: "无法完成测试，请检查网络连接后重试。" });
+    } finally {
+      setTesting(false);
     }
-    setApiKey("");
-    setErr(null);
-    setEditing(true);
-  };
+  }
+  return (
+    <section className="max-w-2xl space-y-6">
+      <header className="flex gap-3 items-start">
+        <span className="grid shrink-0 place-items-center size-10 rounded-lg border border-kumo-line bg-kumo-canvas">
+          <BrainIcon size={23} />
+        </span>
+        <div>
+          <h2 className="text-lg font-semibold">模型接入</h2>
+          <p className="text-kumo-subtle mt-0.5">
+            智能对话、告警排查和定时巡检共用此模型。
+          </p>
+        </div>
+      </header>
+      {editing || !llm.configured ? (
+        <ModelForm
+          llm={llm}
+          onSaved={(value) => {
+            onSaved(value);
+            setEditing(false);
+            setResult(undefined);
+          }}
+          onCancel={() => setEditing(false)}
+        />
+      ) : (
+        <LayerCard className="overflow-hidden">
+          <div className="p-5 space-y-4">
+            <div className="flex gap-3 items-center justify-between">
+              <h3 className="font-semibold break-all">{llm.model}</h3>
+              <Badge variant="secondary">已保存</Badge>
+            </div>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+              <dt className="text-kumo-subtle">服务提供商</dt>
+              <dd>
+                {llm.provider === "anthropic" ? "Anthropic" : "OpenAI 兼容"}
+              </dd>
+              <dt className="text-kumo-subtle">接口地址</dt>
+              <dd className="break-all">{llm.endpoint || "服务商默认地址"}</dd>
+              <dt className="text-kumo-subtle">最大迭代轮数</dt>
+              <dd>{llm.max_iterations || 20}</dd>
+            </dl>
+            <p
+              role="status"
+              className={
+                result
+                  ? result.ok
+                    ? "text-kumo-success"
+                    : "text-kumo-danger"
+                  : "text-kumo-subtle"
+              }
+            >
+              {result?.message ?? "测试连接会向已保存的模型发送一条简短请求。"}
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-end border-t border-kumo-line p-4 gap-2">
+            <Button
+              variant="secondary"
+              disabled={testing}
+              onClick={() => setEditing(true)}
+            >
+              修改配置
+            </Button>
+            <Button
+              variant="primary"
+              disabled={testing}
+              onClick={() => void test()}
+            >
+              <PlugsConnectedIcon />
+              {testing ? "测试中…" : "测试连接"}
+            </Button>
+          </div>
+        </LayerCard>
+      )}
+    </section>
+  );
+}
 
-  const handleSave = async (e: FormEvent) => {
+function ModelForm({
+  llm,
+  onSaved,
+  onCancel,
+}: Props & { onCancel: () => void }) {
+  const [provider, setProvider] = useState(llm.provider || "openai");
+  const [model, setModel] = useState(llm.model || "");
+  const [endpoint, setEndpoint] = useState(llm.endpoint || "");
+  const [key, setKey] = useState("");
+  const [iterations, setIterations] = useState(
+    String(llm.max_iterations || 20),
+  );
+  const [advanced, setAdvanced] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const validIterations =
+    Number.isInteger(Number(iterations)) &&
+    Number(iterations) >= 1 &&
+    Number(iterations) <= 200;
+  async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
-    setErr(null);
+    setError("");
     try {
-      await updateLLMSettings({
+      const value = await updateLLMSettings({
         provider,
-        endpoint: endpoint || undefined,
-        api_key: apiKey,
-        model,
-        max_iterations: maxIter,
+        model: model.trim(),
+        api_key: key.trim(),
+        endpoint: endpoint.trim() || undefined,
+        max_iterations: Number(iterations),
       });
-      setEditing(false);
-      onSaved();
+      onSaved(value);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "保存失败");
+      setError(
+        e instanceof Error && e.message.includes("failed to persist")
+          ? "配置已生效，但未能持久保存。请检查数据库后重试。"
+          : "保存失败，请检查模型配置和服务状态后重试。",
+      );
     } finally {
       setBusy(false);
     }
-  };
-
+  }
   return (
-    <section>
-      <h2 className="text-[16px] font-semibold text-[var(--color-text)] mb-3">
-        LLM 配置
-      </h2>
-      <LayerCard className="px-5 py-4">
-        <div className="flex items-center gap-3 mb-3">
-          <StatusDot ok={!!llm?.configured} />
-          <span className="text-base text-[var(--color-text)]">
-            {llm?.configured ? `${llm.provider} / ${llm.model}` : "未配置"}
-          </span>
-          {!editing && (
-            <div className="ml-auto flex items-center gap-2">
-              {llm?.configured && (
-                <Button
-                  type="button"
-                  disabled={testing}
-                  onClick={async () => {
-                    setTesting(true);
-                    setTestResult(null);
-                    try {
-                      setTestResult(await testLLMConnection());
-                    } catch (e) {
-                      setTestResult({
-                        ok: false,
-                        error: e instanceof Error ? e.message : "失败",
-                      });
-                    } finally {
-                      setTesting(false);
-                    }
-                  }}
-                  variant="ghost"
-                >
-                  {testing ? "测试中…" : "测试连接"}
-                </Button>
-              )}
-              <Button type="button" onClick={startEdit} variant="ghost">
-                {llm?.configured ? "修改" : "配置"}
-              </Button>
-            </div>
+    <form onSubmit={submit}>
+      <fieldset disabled={busy} className="grid gap-5 min-w-0">
+        <Radio.Group
+          appearance="card"
+          legend="服务提供商"
+          value={provider}
+          onValueChange={(value) => {
+            setProvider(value);
+            setModel("");
+            setEndpoint("");
+            setKey("");
+            setError("");
+          }}
+        >
+          <div className="grid grid-cols-2 gap-3">
+            <Radio.Item value="openai" label="OpenAI 兼容" />
+            <Radio.Item value="anthropic" label="Anthropic" />
+          </div>
+        </Radio.Group>
+        <Input
+          label="模型名称"
+          name="model"
+          required
+          className="w-full"
+          value={model}
+          onChange={(e) => setModel(e.target.value)}
+          placeholder={
+            provider === "anthropic" ? "输入 Claude 模型 ID" : "例如 gpt-4o"
+          }
+        />
+        <div className="space-y-1.5">
+          <PasswordField
+            name="apiKey"
+            label="API 密钥"
+            value={key}
+            onChange={setKey}
+            autoComplete="new-password"
+            placeholder={
+              llm.configured ? "请重新输入密钥" : "输入服务商提供的 API Key"
+            }
+          />
+          {llm.configured && (
+            <p className="text-kumo-subtle">修改配置时需要重新填写密钥。</p>
           )}
         </div>
-        {llm?.last_error && (
-          <div className="text-base text-[var(--color-danger)] font-mono mb-3">
-            {llm.last_error}
-          </div>
-        )}
-        {testResult && (
-          <div
-            className={`text-base font-mono mb-3 ${testResult.ok ? "text-[var(--color-ok)]" : "text-[var(--color-danger)]"}`}
-          >
-            {testResult.ok
-              ? `连接正常 — ${testResult.reply?.slice(0, 80)}`
-              : `失败 — ${testResult.error}`}
-          </div>
-        )}
-        {editing && (
-          <form
-            onSubmit={handleSave}
-            className="space-y-3 border-t border-[var(--color-border)] pt-3"
-          >
-            {err && (
-              <div className="text-base text-[var(--color-danger)] font-mono">
-                {err}
-              </div>
-            )}
-            <div className="grid grid-cols-2 gap-3">
-              <Field label="Provider *">
-                <Select
-                  aria-label="服务提供商"
-                  items={{ openai: "OpenAI (兼容)", anthropic: "Anthropic" }}
-                  value={provider}
-                  onValueChange={(value) => setProvider(value ?? provider)}
-                />
-              </Field>
-              <Field label="Model *">
-                <Input
-                  value={model}
-                  onChange={(e) => setModel(e.target.value)}
-                  placeholder="gpt-4o"
-                  className="w-full"
-                  required
-                />
-              </Field>
-            </div>
-            <Field label="Endpoint（留空用默认）">
+        <div className="space-y-1.5">
+          <Input
+            name="endpoint"
+            label="接口地址（可选）"
+            type="url"
+            pattern="https?://.+"
+            value={endpoint}
+            onChange={(e) => setEndpoint(e.target.value)}
+            className="w-full"
+            placeholder={
+              provider === "anthropic"
+                ? "https://api.anthropic.com"
+                : "https://api.openai.com/v1"
+            }
+          />
+          <p className="text-kumo-subtle">
+            使用代理或自建服务时填写，留空使用默认地址。
+          </p>
+        </div>
+        <Collapsible.Root open={advanced} onOpenChange={setAdvanced}>
+          <Collapsible.Trigger className="flex items-center gap-1.5 py-1 font-medium">
+            <CaretRightIcon size={14} className={advanced ? "rotate-90" : ""} />
+            高级设置
+          </Collapsible.Trigger>
+          <Collapsible.Panel>
+            <div className="pt-3 space-y-2">
               <Input
-                value={endpoint}
-                onChange={(e) => setEndpoint(e.target.value)}
-                className="w-full"
+                name="iterations"
+                label="最大迭代轮数"
+                value={iterations}
+                type="number"
+                required
+                min={1}
+                max={200}
+                onChange={(e) => setIterations(e.target.value)}
+                className="w-32"
               />
-            </Field>
-            <div className="grid grid-cols-2 gap-3">
-              <Field label="API Key *">
-                <SensitiveInput
-                  value={apiKey}
-                  onChange={(e) => setApiKey(e.target.value)}
-
-                  placeholder="sk-..."
-                  className="w-full"
-                  required
-                />
-              </Field>
-              <Field label="最大迭代轮数">
-                <Input
-                  value={maxIter}
-                  onChange={(e) => setMaxIter(Number(e.target.value))}
-                  type="number"
-                  min={1}
-                  max={200}
-                  className="w-full"
-                />
-              </Field>
+              <p className="text-kumo-subtle">
+                限制单次排查的执行轮数，可设置为 1 至 200。
+              </p>
             </div>
-            <div className="flex gap-2">
-              <Button
-                type="submit"
-                disabled={busy || !provider || !model || !apiKey}
-                variant="primary"
-              >
-                {busy ? "保存中…" : "保存"}
-              </Button>
-              <Button
-                type="button"
-                onClick={() => setEditing(false)}
-                variant="secondary"
-              >
-                取消
-              </Button>
-            </div>
-          </form>
+          </Collapsible.Panel>
+        </Collapsible.Root>
+        {!validIterations && (
+          <p role="alert" className="text-kumo-danger">
+            请在高级设置中输入 1 至 200 之间的整数。
+          </p>
         )}
-      </LayerCard>
-    </section>
+      </fieldset>
+      {error && (
+        <p className="mt-4 text-kumo-danger" role="alert">
+          {error}
+        </p>
+      )}
+      <footer className="mt-5 flex items-center justify-end gap-2 border-t border-kumo-line pt-4">
+        {llm.configured && (
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={busy}
+            onClick={onCancel}
+          >
+            取消
+          </Button>
+        )}
+        <Button
+          variant="primary"
+          type="submit"
+          disabled={busy || !model.trim() || !key.trim() || !validIterations}
+        >
+          {busy ? "保存中…" : "保存配置"}
+        </Button>
+      </footer>
+    </form>
   );
 }

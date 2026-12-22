@@ -3,7 +3,7 @@ import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 interface Props {
-  name: "password" | "confirm";
+  name: "password" | "confirm" | "apiKey";
   label: string;
   autoComplete: "current-password" | "new-password";
   value: string;
