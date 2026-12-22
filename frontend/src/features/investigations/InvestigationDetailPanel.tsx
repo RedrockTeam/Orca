@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router";
@@ -275,16 +276,14 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                   此调查已于 {formatRelativeTime(inv.archived_at!)}{" "}
                   归档，内容只读。
                 </span>
-                <button
+                <Button
                   type="button"
                   disabled={busy}
                   onClick={doUnarchive}
-                  className="px-3 h-7 rounded bg-[var(--color-accent)] text-white
-                  hover:bg-[var(--color-accent-hover)]
-                  disabled:opacity-50 text-[12px] transition-colors"
+                  variant="primary"
                 >
                   取消归档
-                </button>
+                </Button>
               </div>
             )}
 
@@ -414,25 +413,26 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                 </div>
               )}
               {!archived && canDiagnose && (
-                <button
+                <Button
                   type="button"
                   onClick={doDiagnose}
                   disabled={busy}
-                  className="ml-auto px-3 h-7 rounded-lg bg-[var(--color-accent)] text-white text-[12px] font-medium
-                  hover:opacity-90 disabled:opacity-50 transition-opacity"
+                  variant="primary"
+                  className="ml-auto"
                 >
                   {inv.status === "open" ? "开始诊断" : "重新诊断"}
-                </button>
+                </Button>
               )}
               {!archived && (
-                <button
+                <Button
                   type="button"
                   onClick={() => setAskArchive(true)}
                   disabled={busy}
-                  className={`${canDiagnose ? "" : "ml-auto "}orca-btn-secondary`}
+                  variant="secondary"
+                  className="ml-auto"
                 >
                   归档
-                </button>
+                </Button>
               )}
             </div>
 
@@ -443,16 +443,16 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                   描述
                 </span>
                 {!archived && !editingDesc && (
-                  <button
+                  <Button
                     type="button"
                     onClick={() => {
                       setDescDraft(inv.description || "");
                       setEditingDesc(true);
                     }}
-                    className="orca-btn-link text-[12px]"
+                    variant="ghost"
                   >
                     编辑
-                  </button>
+                  </Button>
                 )}
               </div>
               {editingDesc && !archived ? (
@@ -467,19 +467,19 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                     focus:border-[var(--color-accent)] focus:outline-none transition-colors"
                   />
                   <div className="mt-2 flex gap-2 justify-end">
-                    <button
+                    <Button
                       onClick={() => setEditingDesc(false)}
-                      className="orca-btn-secondary"
+                      variant="secondary"
                     >
                       取消
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       onClick={saveDesc}
                       disabled={busy}
-                      className="orca-btn-primary"
+                      variant="primary"
                     >
                       保存
-                    </button>
+                    </Button>
                   </div>
                 </div>
               ) : (
@@ -537,15 +537,15 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                       focus:border-[var(--color-text)] focus:outline-none transition-colors"
                     />
                     <div className="flex gap-2 justify-end">
-                      <button
+                      <Button
                         onClick={() => {
                           setShowReject(false);
                           setRejectFeedback("");
                         }}
-                        className="orca-btn-secondary"
+                        variant="secondary"
                       >
                         取消
-                      </button>
+                      </Button>
                       <button
                         onClick={doReject}
                         disabled={busy}
@@ -586,17 +586,16 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
             />
 
             {/* Resolve dialog (overlay-style) */}
-            {askResolve && (
-              <ResolveDialog
-                setAskResolve={setAskResolve}
-                rootCause={rootCause}
-                setRootCause={setRootCause}
-                solution={solution}
-                setSolution={setSolution}
-                confirmResolve={confirmResolve}
-                busy={busy}
-              />
-            )}
+            <ResolveDialog
+              open={askResolve}
+              setAskResolve={setAskResolve}
+              rootCause={rootCause}
+              setRootCause={setRootCause}
+              solution={solution}
+              setSolution={setSolution}
+              confirmResolve={confirmResolve}
+              busy={busy}
+            />
           </div>
         </div>
         {drawerOpen && (

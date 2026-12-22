@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { LayerDialog, Input, Textarea } from "@cloudflare/kumo";
+import { useState } from "react";
 import {
   createInvestigation,
   type Investigation,
@@ -12,41 +13,27 @@ interface Props {
 }
 
 export function InvestigationCreateDialog({ open, onClose, onCreated }: Props) {
+  return (
+    <LayerDialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+    >
+      <LayerDialog.Content closeLabel="关闭">
+        <LayerDialog.Title>新建调查</LayerDialog.Title>
+        <InvestigationForm onCreated={onCreated} />
+      </LayerDialog.Content>
+    </LayerDialog.Root>
+  );
+}
+function InvestigationForm({ onCreated }: Pick<Props, "onCreated">) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [severity, setSeverity] = useState<InvestigationSeverity>("info");
   const [servicesText, setServicesText] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const titleRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    setTitle("");
-    setDescription("");
-    setSeverity("info");
-    setServicesText("");
-    setErr(null);
-    setBusy(false);
-    const t = setTimeout(() => titleRef.current?.focus(), 0);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      clearTimeout(t);
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
-
-  if (!open) return null;
-
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const t = title.trim();
@@ -74,142 +61,58 @@ export function InvestigationCreateDialog({ open, onClose, onCreated }: Props) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-6
-        bg-black/40 backdrop-blur-[1px] orca-fade-in"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-    >
-      <form
-        onSubmit={submit}
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-lg border border-[var(--color-border-strong)]
-          bg-[var(--color-surface)] shadow-2xl overflow-hidden"
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 h-9 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
-          <div className="flex items-center gap-2 font-medium text-[12px]">
-            <span className="text-[var(--color-accent)]">新建</span>
-            <span className="text-[var(--color-text-dim)] opacity-60">/</span>
-            <span className="text-[var(--color-text-dim)]">investigation</span>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-6 h-6 grid place-items-center rounded
-              text-[var(--color-text-dim)] hover:text-[var(--color-text)]
-              hover:bg-[var(--color-surface-2)] transition-colors"
-            aria-label="关闭"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="w-3.5 h-3.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
+    <>
+      <LayerDialog.Body>
+        <form id="new-investigation" onSubmit={submit} className="grid gap-4">
+          <Input
+            label="标题"
+            required
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
+          <Textarea
+            label="问题描述"
+            rows={4}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+          <label className="grid gap-1">
+            严重程度
+            <select
+              className="rounded-lg border border-kumo-line bg-kumo-base px-2 h-9"
+              value={severity}
+              onChange={(e) =>
+                setSeverity(e.target.value as InvestigationSeverity)
+              }
             >
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-        </div>
-
-        {/* Body */}
-        <div className="px-5 pt-5 pb-4 space-y-4">
-          <div>
-            <label className="block text-[11.5px] text-[var(--color-text-dim)] font-medium mb-1.5">
-              标题 *
-            </label>
-            <input
-              ref={titleRef}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="API gateway 5xx spike"
-              className="w-full px-3 h-9 rounded border border-[var(--color-border-strong)]
-                bg-[var(--color-bg)] text-[14px] text-[var(--color-text)]
-                focus:border-[var(--color-text)] focus:outline-none transition-colors"
-            />
-          </div>
-          <div>
-            <label className="block text-[11.5px] text-[var(--color-text-dim)] font-medium mb-1.5">
-              描述
-            </label>
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="初步观察、假设、影响面…（支持 markdown）"
-              rows={4}
-              className="w-full px-3 py-2 rounded border border-[var(--color-border-strong)]
-                bg-[var(--color-bg)] text-[14px] text-[var(--color-text)] leading-relaxed
-                focus:border-[var(--color-text)] focus:outline-none transition-colors resize-none"
-            />
-          </div>
-          <div className="flex items-start gap-4">
-            <div className="w-32 shrink-0">
-              <label className="block text-[11.5px] text-[var(--color-text-dim)] font-medium mb-1.5">
-                严重度
-              </label>
-              <select
-                value={severity}
-                onChange={(e) =>
-                  setSeverity(e.target.value as InvestigationSeverity)
-                }
-                className="w-full px-2 h-9 rounded border border-[var(--color-border-strong)]
-                  bg-[var(--color-bg)] text-[13px] text-[var(--color-text)]
-                  focus:border-[var(--color-text)] focus:outline-none transition-colors"
-              >
-                <option value="info">info</option>
-                <option value="warning">warning</option>
-                <option value="critical">critical</option>
-              </select>
-            </div>
-            <div className="flex-1 min-w-0">
-              <label className="block text-[11.5px] text-[var(--color-text-dim)] font-medium mb-1.5">
-                相关服务（逗号或空格分隔）
-              </label>
-              <input
-                value={servicesText}
-                onChange={(e) => setServicesText(e.target.value)}
-                placeholder="api-gateway, checkout"
-                className="w-full px-3 h-9 rounded border border-[var(--color-border-strong)]
-                  bg-[var(--color-bg)] text-[13px] text-[var(--color-text)] font-mono
-                  focus:border-[var(--color-text)] focus:outline-none transition-colors"
-              />
-            </div>
-          </div>
+              <option value="info">信息</option>
+              <option value="warning">警告</option>
+              <option value="critical">严重</option>
+            </select>
+          </label>
+          <Input
+            label="相关服务（逗号或空格分隔）"
+            value={servicesText}
+            onChange={(e) => setServicesText(e.target.value)}
+            placeholder="api-gateway, checkout"
+          />
           {err && (
-            <div className="text-[12px] text-[var(--color-danger)] font-mono">
+            <p role="alert" className="text-kumo-danger">
               {err}
-            </div>
+            </p>
           )}
-        </div>
-
-        {/* Footer */}
-        <div className="flex items-center justify-end gap-2 px-5 py-3 border-t border-[var(--color-border)] bg-[var(--color-bg)]">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-3 h-8 rounded border border-[var(--color-border-strong)]
-              bg-transparent text-[var(--color-text)]
-              hover:bg-[var(--color-surface-2)]
-              text-[11px] transition-colors"
-          >
-            取消
-          </button>
-          <button
-            type="submit"
-            disabled={busy || !title.trim()}
-            className="px-3 h-8 rounded text-[var(--color-bg)]
-              bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)]
-              disabled:bg-[var(--color-surface-3)] disabled:text-[var(--color-text-dim)]
-              disabled:cursor-not-allowed
-              text-[11px] transition-colors"
-          >
-            {busy ? "创建中…" : "创建"}
-          </button>
-        </div>
-      </form>
-    </div>
+        </form>
+      </LayerDialog.Body>
+      <LayerDialog.Actions dismissLabel="取消">
+        <LayerDialog.Action
+          form="new-investigation"
+          type="submit"
+          disabled={!title.trim()}
+          loading={busy}
+        >
+          创建调查
+        </LayerDialog.Action>
+      </LayerDialog.Actions>
+    </>
   );
 }

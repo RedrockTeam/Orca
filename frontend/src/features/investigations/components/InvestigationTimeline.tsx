@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import {
   type InvestigationEntry,
   type InvestigationEntryType,
@@ -35,12 +36,9 @@ export function InvestigationTimeline({
           时间线
         </span>
         {!archived && (
-          <button
-            onClick={() => setShowAddEntry(true)}
-            className="orca-btn-link text-[12px]"
-          >
+          <Button onClick={() => setShowAddEntry(true)} variant="ghost">
             + 添加
-          </button>
+          </Button>
         )}
       </div>
       {entries.length === 0 ? (
@@ -85,23 +83,22 @@ export function InvestigationTimeline({
                     focus:border-[var(--color-text)] focus:outline-none transition-colors"
           />
           <div className="mt-2 flex gap-2 justify-end">
-            <button
+            <Button
               onClick={() => {
                 setShowAddEntry(false);
                 setEntryContent("");
               }}
-              className="px-2.5 h-7 rounded border border-[var(--color-border-strong)] text-[var(--color-text)]
-                      text-[12px] font-medium"
+              variant="secondary"
             >
               取消
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={submitEntry}
               disabled={busy || !entryContent.trim()}
-              className="orca-btn-primary"
+              variant="primary"
             >
               添加
-            </button>
+            </Button>
           </div>
         </div>
       )}

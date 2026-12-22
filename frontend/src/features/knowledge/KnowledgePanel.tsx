@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import { startScan, streamScanProgress } from "../../api/knowledge";
@@ -141,15 +142,15 @@ export function KnowledgePanel() {
               {showLog ? "隐藏日志" : "查看日志"}
             </button>
           )}
-          <button
+          <Button
             type="button"
             onClick={
               scanning ? () => scanAbortRef.current?.abort() : handleScan
             }
-            className={scanning ? "orca-btn-danger" : "orca-btn-secondary"}
+            variant={scanning ? "destructive" : "secondary"}
           >
             {scanning ? "停止" : "扫描集群"}
-          </button>
+          </Button>
         </div>
       </header>
 

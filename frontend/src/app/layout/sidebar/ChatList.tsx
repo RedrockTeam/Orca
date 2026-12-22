@@ -1,3 +1,4 @@
+import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { useEffect, useState } from "react";
 import {
   deleteConversation,
@@ -38,45 +39,16 @@ export function ChatList({
 
   return (
     <>
-      {pendingDelete && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-          onClick={() => setPendingDelete(null)}
-        >
-          <div
-            className="bg-[var(--color-bg)] border border-[var(--color-border)] rounded-lg p-5 max-w-sm mx-4 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="text-[15px] font-semibold text-[var(--color-text)] mb-2">
-              删除此对话？
-            </h3>
-            <p className="text-[13px] text-[var(--color-text-muted)] mb-1">
-              {pendingDelete.title || "未命名"}
-            </p>
-            <p className="text-[12px] text-[var(--color-text-dim)] mb-4">
-              会永久移除对话记录与全部消息，无法恢复。
-            </p>
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setPendingDelete(null)}
-                className="h-8 px-3 rounded border border-[var(--color-border-strong)]
-                  text-[13px] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-2)] transition-colors"
-              >
-                取消
-              </button>
-              <button
-                type="button"
-                onClick={confirmDelete}
-                className="h-8 px-3 rounded bg-[var(--color-danger)] text-white
-                  text-[13px] hover:opacity-90 transition-opacity"
-              >
-                删除
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={!!pendingDelete}
+        danger
+        title="删除此对话？"
+        subject={pendingDelete?.title || "未命名"}
+        description="会永久移除对话记录与全部消息，无法恢复。"
+        confirmLabel="删除"
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
       <PanelHeader
         title="对话"
         action={{

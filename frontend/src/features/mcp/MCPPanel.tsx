@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { listMCPConnections, type MCPConnectionInfo } from "../../api/mcp";
 import { AddConnectionForm } from "./components/AddConnectionForm";
@@ -41,16 +42,13 @@ export function MCPPanel() {
               连接外部 MCP Server，扩展 Agent 能力。
             </p>
           </div>
-          <button
+          <Button
             type="button"
             onClick={() => setShowAdd(!showAdd)}
-            className="h-8 px-3 rounded border border-[var(--color-border-strong)]
-              bg-[var(--color-bg)] hover:bg-[var(--color-accent-soft)]
-              hover:border-[var(--color-accent)]
-              text-[13px] text-[var(--color-text)] font-mono transition-colors"
+            variant="secondary"
           >
             + 添加
-          </button>
+          </Button>
         </div>
 
         {err && (

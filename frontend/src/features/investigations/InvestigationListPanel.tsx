@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import {
@@ -96,17 +97,14 @@ export function InvestigationListPanel({
           <span>/</span>
           <span className="text-[var(--color-text-muted)]">investigations</span>
         </div>
-        <button
+        <Button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="flex items-center gap-1.5 px-2.5 h-7 rounded
-            bg-[var(--color-accent)] text-[var(--color-bg)]
-            hover:bg-[var(--color-accent-hover)]
-            text-[12px] font-medium transition-colors"
+          variant="primary"
         >
           <span className="leading-none">+</span>
           <span>新建</span>
-        </button>
+        </Button>
       </header>
 
       {/* Tab bar */}
@@ -226,15 +224,9 @@ function EmptyView({ onCreate }: { onCreate: () => void }) {
         调查是 Orca 中一个待解决问题的持久记录——当 AI
         在对话里发现要跨时间跟进的问题，会自动开一条；你也可以手工新建。
       </p>
-      <button
-        type="button"
-        onClick={onCreate}
-        className="px-3 h-8 rounded bg-[var(--color-accent)] text-[var(--color-bg)]
-          hover:bg-[var(--color-accent-hover)]
-          text-[11px] font-medium transition-colors"
-      >
+      <Button type="button" onClick={onCreate} variant="primary">
         新建一个
-      </button>
+      </Button>
     </div>
   );
 }

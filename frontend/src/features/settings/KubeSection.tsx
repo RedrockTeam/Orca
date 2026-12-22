@@ -1,3 +1,4 @@
+import { LayerCard, Button } from "@cloudflare/kumo";
 import { useState } from "react";
 import {
   connectKubeInCluster,
@@ -41,7 +42,7 @@ export function KubeSection({
       <h2 className="text-[16px] font-semibold text-[var(--color-text)] mb-3">
         Kubernetes 连接
       </h2>
-      <div className="rounded-md border border-[var(--color-border)] p-4">
+      <LayerCard className="px-5 py-4">
         <div className="flex items-center gap-3 mb-3">
           <StatusDot ok={!!kube?.connected} />
           <span className="text-[13px] text-[var(--color-text)]">
@@ -93,24 +94,24 @@ export function KubeSection({
               />
             </Field>
             <div className="flex gap-2">
-              <button
+              <Button
                 type="submit"
                 disabled={busy || !kubeconfigText.trim()}
-                className="h-8 px-4 rounded bg-[var(--color-accent)] text-[var(--color-bg)] disabled:opacity-50 text-[12px] font-medium"
+                variant="primary"
               >
                 {busy ? "连接中…" : "连接"}
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => setShowUpload(false)}
-                className="h-8 px-3 rounded border border-[var(--color-border-strong)] text-[var(--color-text-muted)] text-[12px]"
+                variant="secondary"
               >
                 取消
-              </button>
+              </Button>
             </div>
           </form>
         )}
-      </div>
+      </LayerCard>
     </section>
   );
 }

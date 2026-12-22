@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { type WorkloadCounts } from "../../../api/cluster";
 import { pctColor } from "../format";
 
@@ -39,13 +40,9 @@ export function Card({
           )}
         </div>
         {action && (
-          <button
-            type="button"
-            onClick={action.onClick}
-            className="orca-btn-link text-[13px]"
-          >
+          <Button type="button" onClick={action.onClick} variant="ghost">
             {action.label} →
-          </button>
+          </Button>
         )}
       </div>
       <div className="p-4">{children}</div>

@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import {
   useEffect,
   useRef,
@@ -237,19 +238,14 @@ export function HomePanel({ onSubmit, focusSignal }: Props) {
                     text-[var(--color-text)] placeholder-[var(--color-text-dim)]
                     focus:outline-none py-2 min-h-[28px] max-h-[180px]"
                 />
-                <button
+                <Button
                   type="submit"
                   disabled={!input.trim()}
-                  className="shrink-0 h-9 min-w-[72px] px-3 grid place-items-center rounded
-                    bg-[var(--color-accent)] text-[var(--color-bg)]
-                    hover:bg-[var(--color-accent-hover)]
-                    disabled:bg-[var(--color-surface-3)] disabled:text-[var(--color-text-dim)]
-                    disabled:cursor-not-allowed transition-colors
-                    text-[13px]"
+                  variant="primary"
                   aria-label="发送"
                 >
                   send
-                </button>
+                </Button>
               </div>
             </div>
           </div>

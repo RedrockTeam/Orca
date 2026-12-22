@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 // ======================== 共享 UI ========================
 
 export function PanelHeader({
@@ -13,13 +14,9 @@ export function PanelHeader({
         {title}
       </span>
       {action && (
-        <button
-          type="button"
-          onClick={action.onClick}
-          className="orca-btn-link text-[12px]"
-        >
+        <Button type="button" onClick={action.onClick} variant="ghost">
           {action.label}
-        </button>
+        </Button>
       )}
     </div>
   );

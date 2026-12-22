@@ -1,10 +1,6 @@
+import { Button, Input } from "@cloudflare/kumo";
 import { useEffect, useState, type FormEvent } from "react";
 import { authFetch } from "../../api/client";
-
-const INPUT_CLS = `w-full px-2.5 py-1.5 rounded border border-[var(--color-border-strong)]
-  bg-[var(--color-bg)] text-[13px] text-[var(--color-text)]
-  focus:outline-none focus:border-[var(--color-accent)]
-  placeholder-[var(--color-text-dim)] font-mono transition-colors`;
 
 export function NotificationPanel() {
   const [cfg, setCfg] = useState<{
@@ -117,22 +113,18 @@ export function NotificationPanel() {
               {!editing && (
                 <div className="ml-auto flex items-center gap-2">
                   {cfg?.enabled && (
-                    <button
+                    <Button
                       type="button"
                       onClick={handleTest}
                       disabled={busy}
-                      className="orca-btn-link text-[12px] text-[var(--color-text-muted)] disabled:opacity-50"
+                      variant="ghost"
                     >
                       测试发送
-                    </button>
+                    </Button>
                   )}
-                  <button
-                    type="button"
-                    onClick={startEdit}
-                    className="orca-btn-link text-[12px]"
-                  >
+                  <Button type="button" onClick={startEdit} variant="ghost">
                     {cfg?.enabled ? "修改" : "配置"}
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>
@@ -165,22 +157,22 @@ export function NotificationPanel() {
                     <span className="text-[12px] text-[var(--color-text-dim)] mb-1 block">
                       App ID
                     </span>
-                    <input
+                    <Input
                       value={appId}
                       onChange={(e) => setAppId(e.target.value)}
-                      className={INPUT_CLS}
+                      className="w-full"
                     />
                   </label>
                   <label className="block">
                     <span className="text-[12px] text-[var(--color-text-dim)] mb-1 block">
                       App Secret
                     </span>
-                    <input
+                    <Input
                       value={appSecret}
                       onChange={(e) => setAppSecret(e.target.value)}
                       type="password"
                       placeholder="留空保持不变"
-                      className={INPUT_CLS}
+                      className="w-full"
                     />
                   </label>
                 </div>
@@ -188,11 +180,11 @@ export function NotificationPanel() {
                   <span className="text-[12px] text-[var(--color-text-dim)] mb-1 block">
                     群 Chat ID
                   </span>
-                  <input
+                  <Input
                     value={chatId}
                     onChange={(e) => setChatId(e.target.value)}
                     placeholder="oc_xxx"
-                    className={INPUT_CLS}
+                    className="w-full"
                   />
                 </label>
                 <p className="text-[11px] text-[var(--color-text-dim)]">
@@ -200,20 +192,16 @@ export function NotificationPanel() {
                   Secret。 将机器人添加到目标群后，通过 API 获取群的 Chat ID。
                 </p>
                 <div className="flex gap-2">
-                  <button
-                    type="submit"
-                    disabled={busy}
-                    className="h-8 px-4 rounded bg-[var(--color-accent)] text-white disabled:opacity-50 text-[13px]"
-                  >
+                  <Button type="submit" disabled={busy} variant="primary">
                     保存
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
                     onClick={() => setEditing(false)}
-                    className="h-8 px-3 rounded border border-[var(--color-border-strong)] text-[var(--color-text-muted)] text-[13px]"
+                    variant="secondary"
                   >
                     取消
-                  </button>
+                  </Button>
                 </div>
               </form>
             )}

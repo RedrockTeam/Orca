@@ -1,7 +1,7 @@
+import { LayerCard, Button, Input } from "@cloudflare/kumo";
 import { useEffect, useState, type FormEvent } from "react";
 import { authFetch } from "../../api/client";
 import { Field } from "./components/SettingsFields";
-import { INPUT_CLS } from "./styles";
 
 // ---- Site ----
 
@@ -42,7 +42,7 @@ export function SiteSection() {
       <h2 className="text-[16px] font-semibold text-[var(--color-text)] mb-3">
         站点
       </h2>
-      <div className="rounded-md border border-[var(--color-border)] p-4">
+      <LayerCard className="px-5 py-4">
         <div className="flex items-center gap-3">
           <span className="text-[13px] text-[var(--color-text)]">
             {baseUrl || "未设置"}
@@ -51,13 +51,14 @@ export function SiteSection() {
             <span className="text-[12px] text-[var(--color-ok)]">已保存</span>
           )}
           {!editing && (
-            <button
+            <Button
               type="button"
               onClick={() => setEditing(true)}
-              className="ml-auto orca-btn-link text-[12px]"
+              variant="ghost"
+              className="ml-auto"
             >
               修改
-            </button>
+            </Button>
           )}
         </div>
         {editing && (
@@ -66,35 +67,31 @@ export function SiteSection() {
             className="mt-3 border-t border-[var(--color-border)] pt-3 space-y-3"
           >
             <Field label="站点 URL">
-              <input
+              <Input
                 value={baseUrl}
                 onChange={(e) => setBaseUrl(e.target.value)}
                 placeholder="https://orca.example.com"
-                className={INPUT_CLS}
+                className="w-full"
               />
             </Field>
             <p className="text-[11px] text-[var(--color-text-dim)]">
               用于 OAuth 回调、MCP 连接等场景，不要以 / 结尾
             </p>
             <div className="flex gap-2">
-              <button
-                type="submit"
-                disabled={busy}
-                className="h-8 px-4 rounded bg-[var(--color-accent)] text-white disabled:opacity-50 text-[13px]"
-              >
+              <Button type="submit" disabled={busy} variant="primary">
                 保存
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => setEditing(false)}
-                className="h-8 px-3 rounded border border-[var(--color-border-strong)] text-[var(--color-text-muted)] text-[13px]"
+                variant="secondary"
               >
                 取消
-              </button>
+              </Button>
             </div>
           </form>
         )}
-      </div>
+      </LayerCard>
     </section>
   );
 }

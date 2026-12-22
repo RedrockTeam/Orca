@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useState } from "react";
 import {
   installSkillsFromRepo,
@@ -140,14 +141,14 @@ export function InstallSkillsPage({
                 bg-[var(--color-bg)] text-[13px] text-[var(--color-text)]
                 focus:border-[var(--color-accent)] focus:outline-none"
             />
-            <button
+            <Button
               type="button"
               onClick={handleScan}
               disabled={scanning || !repoInput.trim()}
-              className="orca-btn-primary text-[12px] px-4"
+              variant="primary"
             >
               {scanning ? "扫描中…" : "扫描"}
-            </button>
+            </Button>
           </div>
 
           {error && (
@@ -183,14 +184,14 @@ export function InstallSkillsPage({
                     </button>
                   )}
                   {selected.size > 0 && (
-                    <button
+                    <Button
                       type="button"
                       onClick={handleInstall}
                       disabled={installing}
-                      className="orca-btn-primary text-[11px] px-3 py-1"
+                      variant="primary"
                     >
                       {installing ? "…" : `安装 (${selected.size})`}
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>

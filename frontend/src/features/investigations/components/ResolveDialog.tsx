@@ -1,4 +1,6 @@
+import { LayerDialog, Textarea } from "@cloudflare/kumo";
 interface Props {
+  open: boolean;
   setAskResolve: (value: boolean) => void;
   rootCause: string;
   setRootCause: (value: string) => void;
@@ -8,6 +10,7 @@ interface Props {
   busy: boolean;
 }
 export function ResolveDialog({
+  open,
   setAskResolve,
   rootCause,
   setRootCause,
@@ -17,65 +20,31 @@ export function ResolveDialog({
   busy,
 }: Props) {
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/40 backdrop-blur-[1px] orca-fade-in"
-      onClick={() => setAskResolve(false)}
-      role="dialog"
-      aria-modal="true"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface)] shadow-2xl overflow-hidden"
-      >
-        <div className="flex items-center px-5 h-10 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
-          <span className="text-[14px] font-medium text-[var(--color-text)]">
-            结单
-          </span>
-        </div>
-        <div className="px-5 pt-4 pb-4 space-y-3">
-          <div>
-            <label className="block text-[13px] text-[var(--color-text-muted)] mb-1.5">
-              根因分析
-            </label>
-            <textarea
+    <LayerDialog.Root open={open} onOpenChange={setAskResolve}>
+      <LayerDialog.Content closeLabel="关闭">
+        <LayerDialog.Title>调查结单</LayerDialog.Title>
+        <LayerDialog.Body>
+          <div className="grid gap-4">
+            <Textarea
+              label="根因分析"
+              rows={3}
               value={rootCause}
               onChange={(e) => setRootCause(e.target.value)}
-              rows={3}
-              className="w-full px-3 py-2 rounded border border-[var(--color-border-strong)]
-                        bg-[var(--color-bg)] text-[13px] text-[var(--color-text)] leading-relaxed
-                        focus:border-[var(--color-text)] focus:outline-none"
             />
-          </div>
-          <div>
-            <label className="block text-[13px] text-[var(--color-text-muted)] mb-1.5">
-              解决方案
-            </label>
-            <textarea
+            <Textarea
+              label="解决方案"
+              rows={3}
               value={solution}
               onChange={(e) => setSolution(e.target.value)}
-              rows={3}
-              className="w-full px-3 py-2 rounded border border-[var(--color-border-strong)]
-                        bg-[var(--color-bg)] text-[13px] text-[var(--color-text)] leading-relaxed
-                        focus:border-[var(--color-text)] focus:outline-none"
             />
           </div>
-        </div>
-        <div className="flex items-center justify-end gap-2 px-5 py-3 border-t border-[var(--color-border)] bg-[var(--color-bg)]">
-          <button
-            onClick={() => setAskResolve(false)}
-            className="orca-btn-secondary"
-          >
-            取消
-          </button>
-          <button
-            onClick={confirmResolve}
-            disabled={busy}
-            className="orca-btn-primary"
-          >
+        </LayerDialog.Body>
+        <LayerDialog.Actions dismissLabel="取消">
+          <LayerDialog.Action loading={busy} onClick={confirmResolve}>
             确认结单
-          </button>
-        </div>
-      </div>
-    </div>
+          </LayerDialog.Action>
+        </LayerDialog.Actions>
+      </LayerDialog.Content>
+    </LayerDialog.Root>
   );
 }

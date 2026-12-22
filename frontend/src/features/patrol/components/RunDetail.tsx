@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router";
@@ -40,27 +41,28 @@ export function RunDetail({ conversationId }: { conversationId: string }) {
 
   if (!expanded) {
     return (
-      <button
+      <Button
         type="button"
         onClick={() => setExpanded(true)}
-        className="orca-btn-secondary text-[12px] mt-2"
+        variant="secondary"
+        className="mt-2"
       >
         查看详细过程
-      </button>
+      </Button>
     );
   }
 
   return (
     <div className="mt-3 border-t border-[var(--color-border)] pt-3">
       <div className="flex items-center justify-between mb-3">
-        <button
+        <Button
           type="button"
           onClick={() => setExpanded(false)}
-          className="orca-btn-secondary text-[12px]"
+          variant="secondary"
         >
           收起
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           onClick={async () => {
             try {
@@ -70,10 +72,10 @@ export function RunDetail({ conversationId }: { conversationId: string }) {
               /* */
             }
           }}
-          className="orca-btn-secondary text-[12px]"
+          variant="secondary"
         >
           继续对话 →
-        </button>
+        </Button>
       </div>
 
       {messages === null && (

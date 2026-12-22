@@ -1,3 +1,4 @@
+import { Input } from "@cloudflare/kumo";
 // ---- 共用表单字段 ----
 
 export function PatrolForm({
@@ -28,11 +29,11 @@ export function PatrolForm({
         <span className="text-[12px] font-medium text-[var(--color-text-dim)] mb-1 block">
           名称
         </span>
-        <input
+        <Input
           value={name}
           onChange={(e) => onNameChange(e.target.value)}
           placeholder="集群健康检查"
-          className={INPUT_CLS}
+          className="w-full"
         />
       </label>
       <div className="grid grid-cols-2 gap-4">
@@ -40,11 +41,11 @@ export function PatrolForm({
           <span className="text-[12px] font-medium text-[var(--color-text-dim)] mb-1 block">
             Cron 表达式
           </span>
-          <input
+          <Input
             value={schedule}
             onChange={(e) => onScheduleChange(e.target.value)}
             placeholder="0 */6 * * *"
-            className={INPUT_CLS + " font-mono"}
+            className="w-full"
           />
           <span className="text-[11px] text-[var(--color-text-dim)] mt-1 block">
             每6小时: 0 */6 * * * · 每天9点: 0 9 * * * · 每小时: 0 * * * *

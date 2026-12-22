@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -124,13 +125,13 @@ export function InstalledSkillDetail({
             {skill.type !== "installed" && (
               <div className="flex justify-end mb-4">
                 {!editing ? (
-                  <button
+                  <Button
                     type="button"
                     onClick={() => setEditing(true)}
-                    className="orca-btn-link text-[12px]"
+                    variant="ghost"
                   >
                     编辑
-                  </button>
+                  </Button>
                 ) : null}
               </div>
             )}
@@ -155,24 +156,24 @@ export function InstalledSkillDetail({
                     font-mono leading-relaxed resize-y"
                 />
                 <div className="flex gap-2">
-                  <button
+                  <Button
                     type="button"
                     onClick={handleSave}
                     disabled={saving}
-                    className="orca-btn-primary"
+                    variant="primary"
                   >
                     {saving ? "保存中…" : "保存"}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
                     onClick={() => {
                       setDraft(skill.content);
                       setEditing(false);
                     }}
-                    className="orca-btn-secondary"
+                    variant="secondary"
                   >
                     取消
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}

@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -41,13 +42,13 @@ export function SkillPreview({
           {preview.name}
         </h2>
         {!preview.installed && !selected.has(preview.name) && (
-          <button
+          <Button
             type="button"
             onClick={(e) => onToggle(preview.name, e)}
-            className="orca-btn-primary text-[12px]"
+            variant="primary"
           >
             选择安装
-          </button>
+          </Button>
         )}
         {selected.has(preview.name) && (
           <span className="text-[11px] px-2 py-1 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-accent)]/20">

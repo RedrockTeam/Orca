@@ -1,3 +1,4 @@
+import { Badge } from "@cloudflare/kumo";
 import {
   type InvestigationSeverity,
   type InvestigationStatus,
@@ -29,22 +30,20 @@ export function SeverityBadge({
     warning: "警告",
     info: "信息",
   };
-  const cls: Record<InvestigationSeverity, string> = {
-    critical:
-      "bg-[var(--color-danger)]/10 text-[var(--color-danger)] border-[var(--color-danger)]/20",
-    warning:
-      "bg-[var(--color-warn)]/10 text-[var(--color-warn)] border-[var(--color-warn)]/20",
-    info: "bg-[var(--color-surface-2)] text-[var(--color-text-dim)] border-[var(--color-border)]",
-  };
   return (
-    <span
-      className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${cls[severity]}`}
+    <Badge
+      variant={
+        severity === "critical"
+          ? "error"
+          : severity === "warning"
+            ? "warning"
+            : "info"
+      }
     >
       {label[severity]}
-    </span>
+    </Badge>
   );
 }
-
 export function StatusBadge({ status }: { status: InvestigationStatus }) {
   const label: Record<InvestigationStatus, string> = {
     open: "待处理",
@@ -59,34 +58,19 @@ export function StatusBadge({ status }: { status: InvestigationStatus }) {
     executing: "执行中",
     verifying: "验证中",
   };
-  const cls: Record<InvestigationStatus, string> = {
-    open: "bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)]/20",
-    investigating:
-      "bg-[var(--color-warn)]/10 text-[var(--color-warn)] border-[var(--color-warn)]/20",
-    resolved:
-      "bg-[var(--color-ok)]/10 text-[var(--color-ok)] border-[var(--color-ok)]/20",
-    stale:
-      "bg-[var(--color-surface-2)] text-[var(--color-text-dim)] border-[var(--color-border)]",
-    exploring:
-      "bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)]/20",
-    explored:
-      "bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)]/20",
-    generating:
-      "bg-[var(--color-warn)]/10 text-[var(--color-warn)] border-[var(--color-warn)]/20",
-    evaluating:
-      "bg-[var(--color-warn)]/10 text-[var(--color-warn)] border-[var(--color-warn)]/20",
-    awaiting_approval:
-      "bg-[var(--color-danger)]/10 text-[var(--color-danger)] border-[var(--color-danger)]/20",
-    executing:
-      "bg-[var(--color-warn)]/10 text-[var(--color-warn)] border-[var(--color-warn)]/20",
-    verifying:
-      "bg-[var(--color-warn)]/10 text-[var(--color-warn)] border-[var(--color-warn)]/20",
-  };
   return (
-    <span
-      className={`text-[11px] font-medium px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${cls[status] || cls.open}`}
+    <Badge
+      variant={
+        status === "resolved"
+          ? "success"
+          : status === "stale"
+            ? "secondary"
+            : status === "awaiting_approval"
+              ? "warning"
+              : "info"
+      }
     >
       {label[status] || status}
-    </span>
+    </Badge>
   );
 }

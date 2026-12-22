@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import {
@@ -87,13 +88,13 @@ export function PatrolPanel() {
         <p className="text-[13px] text-[var(--color-text-dim)]">
           选择左侧巡检任务查看详情
         </p>
-        <button
+        <Button
           type="button"
           onClick={() => navigate("/patrol?new=1")}
-          className="orca-btn-primary text-[13px]"
+          variant="primary"
         >
           + 新建巡检
-        </button>
+        </Button>
       </div>
     );
   }
@@ -120,27 +121,19 @@ export function PatrolPanel() {
             {patrol.name}
           </h1>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleRun}
-              className="orca-btn-primary text-[12px]"
-            >
+            <Button type="button" onClick={handleRun} variant="primary">
               立即执行
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={() => setEditing(true)}
-              className="orca-btn-secondary text-[12px]"
+              variant="secondary"
             >
               编辑
-            </button>
-            <button
-              type="button"
-              onClick={handleDelete}
-              className="orca-btn-danger text-[12px]"
-            >
+            </Button>
+            <Button type="button" onClick={handleDelete} variant="destructive">
               删除
-            </button>
+            </Button>
           </div>
         </div>
 

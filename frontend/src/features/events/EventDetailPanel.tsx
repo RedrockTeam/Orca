@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router";
@@ -237,7 +238,7 @@ export function EventDetailPanel({ id }: Props) {
           {/* 继续对话按钮 — 仅处理完成后显示 */}
           {processed && event.conversation_id && (
             <div className="flex justify-center pt-4 pb-8">
-              <button
+              <Button
                 type="button"
                 onClick={async () => {
                   try {
@@ -247,10 +248,10 @@ export function EventDetailPanel({ id }: Props) {
                     /* */
                   }
                 }}
-                className="orca-btn-secondary"
+                variant="secondary"
               >
                 继续对话 →
-              </button>
+              </Button>
             </div>
           )}
         </div>

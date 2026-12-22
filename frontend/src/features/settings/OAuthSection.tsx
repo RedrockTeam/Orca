@@ -1,3 +1,4 @@
+import { LayerCard, Button, Input } from "@cloudflare/kumo";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   getOAuthConfig,
@@ -5,7 +6,6 @@ import {
   type OAuthConfig,
 } from "../../api/auth";
 import { Field, StatusDot } from "./components/SettingsFields";
-import { INPUT_CLS } from "./styles";
 
 // ---- Shared ----
 
@@ -84,20 +84,21 @@ export function OAuthSection() {
       <h2 className="text-[16px] font-semibold text-[var(--color-text)] mb-3">
         SSO 登录
       </h2>
-      <div className="rounded-md border border-[var(--color-border)] p-4">
+      <LayerCard className="px-5 py-4">
         <div className="flex items-center gap-3 mb-3">
           <StatusDot ok={!!cfg?.enabled} />
           <span className="text-[13px] text-[var(--color-text)]">
             {cfg?.enabled ? `已启用 · ${cfg.provider_name}` : "未配置"}
           </span>
           {!editing && (
-            <button
+            <Button
               type="button"
               onClick={startEdit}
-              className="ml-auto orca-btn-link text-[12px]"
+              variant="ghost"
+              className="ml-auto"
             >
               {cfg?.enabled ? "修改" : "配置"}
-            </button>
+            </Button>
           )}
         </div>
 
@@ -121,82 +122,78 @@ export function OAuthSection() {
             </label>
             <div className="grid grid-cols-2 gap-3">
               <Field label="提供商名称">
-                <input
+                <Input
                   value={providerName}
                   onChange={(e) => setProviderName(e.target.value)}
                   placeholder="Authentik"
-                  className={INPUT_CLS}
+                  className="w-full"
                 />
               </Field>
               <Field label="Groups Claim">
-                <input
+                <Input
                   value={groupsClaim}
                   onChange={(e) => setGroupsClaim(e.target.value)}
                   placeholder="groups"
-                  className={INPUT_CLS}
+                  className="w-full"
                 />
               </Field>
             </div>
             <Field label="Issuer URL（OIDC 自动发现）">
-              <input
+              <Input
                 value={issuerUrl}
                 onChange={(e) => setIssuerUrl(e.target.value)}
                 placeholder="https://auth.example.com/application/o/orca/"
-                className={INPUT_CLS}
+                className="w-full"
               />
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Client ID">
-                <input
+                <Input
                   value={clientId}
                   onChange={(e) => setClientId(e.target.value)}
-                  className={INPUT_CLS}
+                  className="w-full"
                 />
               </Field>
               <Field label="Client Secret">
-                <input
+                <Input
                   value={clientSecret}
                   onChange={(e) => setClientSecret(e.target.value)}
                   type="password"
                   placeholder="留空保持不变"
-                  className={INPUT_CLS}
+                  className="w-full"
                 />
               </Field>
             </div>
             <Field label="Scopes">
-              <input
+              <Input
                 value={scopes}
                 onChange={(e) => setScopes(e.target.value)}
-                className={INPUT_CLS}
+                className="w-full"
               />
             </Field>
             <Field label="允许的组（逗号分隔，留空不限制）">
-              <input
+              <Input
                 value={allowedGroups}
                 onChange={(e) => setAllowedGroups(e.target.value)}
                 placeholder="运维部, SRE"
-                className={INPUT_CLS}
+                className="w-full"
               />
             </Field>
             <div className="flex gap-2">
-              <button
-                type="submit"
-                disabled={busy}
-                className="h-8 px-4 rounded bg-[var(--color-accent)] text-white disabled:opacity-50 text-[13px]"
-              >
+              <Button type="submit" disabled={busy} variant="primary">
                 {busy ? "保存中…" : "保存"}
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => setEditing(false)}
-                className="h-8 px-3 rounded border border-[var(--color-border-strong)] text-[var(--color-text-muted)] text-[13px]"
+                variant="secondary"
               >
                 取消
-              </button>
+              </Button>
             </div>
           </form>
         )}
-      </div>
+      </LayerCard>
     </section>
   );
 }

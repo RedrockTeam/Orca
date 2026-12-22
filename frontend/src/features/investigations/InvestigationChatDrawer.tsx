@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import {
   useEffect,
   useMemo,
@@ -327,15 +328,10 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
                 placeholder-[var(--color-text-dim)] focus:outline-none py-1 leading-relaxed
                 max-h-[160px]"
             />
-            <button
+            <Button
               type="submit"
               disabled={loading || !input.trim()}
-              className="shrink-0 h-7 min-w-[54px] px-2 grid place-items-center rounded
-                bg-[var(--color-accent)] text-[var(--color-bg)]
-                hover:bg-[var(--color-accent-hover)]
-                disabled:bg-[var(--color-surface-3)] disabled:text-[var(--color-text-dim)]
-                disabled:cursor-not-allowed transition-colors
-                text-[10.5px]"
+              variant="primary"
               aria-label={loading ? "发送中" : "发送"}
             >
               {loading ? (
@@ -362,7 +358,7 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
               ) : (
                 "发送"
               )}
-            </button>
+            </Button>
           </div>
         </div>
       </form>

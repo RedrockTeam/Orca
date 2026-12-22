@@ -1,3 +1,4 @@
+import { LayerCard, Button, Input } from "@cloudflare/kumo";
 import { useState, type FormEvent } from "react";
 import { testLLMConnection, updateLLMSettings } from "../../api/settings";
 import { type StatusResponse } from "../../api/status";
@@ -67,7 +68,7 @@ export function LLMSection({
       <h2 className="text-[16px] font-semibold text-[var(--color-text)] mb-3">
         LLM 配置
       </h2>
-      <div className="rounded-md border border-[var(--color-border)] p-4">
+      <LayerCard className="px-5 py-4">
         <div className="flex items-center gap-3 mb-3">
           <StatusDot ok={!!llm?.configured} />
           <span className="text-[13px] text-[var(--color-text)]">
@@ -76,7 +77,7 @@ export function LLMSection({
           {!editing && (
             <div className="ml-auto flex items-center gap-2">
               {llm?.configured && (
-                <button
+                <Button
                   type="button"
                   disabled={testing}
                   onClick={async () => {
@@ -93,18 +94,14 @@ export function LLMSection({
                       setTesting(false);
                     }
                   }}
-                  className="orca-btn-link text-[12px] text-[var(--color-text-muted)] disabled:opacity-50"
+                  variant="ghost"
                 >
                   {testing ? "测试中…" : "测试连接"}
-                </button>
+                </Button>
               )}
-              <button
-                type="button"
-                onClick={startEdit}
-                className="orca-btn-link text-[12px]"
-              >
+              <Button type="button" onClick={startEdit} variant="ghost">
                 {llm?.configured ? "修改" : "配置"}
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -144,63 +141,63 @@ export function LLMSection({
                 </select>
               </Field>
               <Field label="Model *">
-                <input
+                <Input
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
                   placeholder="gpt-4o"
-                  className={INPUT_CLS}
+                  className="w-full"
                   required
                 />
               </Field>
             </div>
             <Field label="Endpoint（留空用默认）">
-              <input
+              <Input
                 value={endpoint}
                 onChange={(e) => setEndpoint(e.target.value)}
-                className={INPUT_CLS}
+                className="w-full"
               />
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="API Key *">
-                <input
+                <Input
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
                   type="password"
                   placeholder="sk-..."
-                  className={INPUT_CLS}
+                  className="w-full"
                   required
                 />
               </Field>
               <Field label="最大迭代轮数">
-                <input
+                <Input
                   value={maxIter}
                   onChange={(e) => setMaxIter(Number(e.target.value))}
                   type="number"
                   min={1}
                   max={200}
-                  className={INPUT_CLS}
+                  className="w-full"
                 />
               </Field>
             </div>
             <div className="flex gap-2">
-              <button
+              <Button
                 type="submit"
                 disabled={busy || !provider || !model || !apiKey}
-                className="h-8 px-4 rounded bg-[var(--color-accent)] text-[var(--color-bg)] disabled:opacity-50 text-[12px] font-medium"
+                variant="primary"
               >
                 {busy ? "保存中…" : "保存"}
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => setEditing(false)}
-                className="h-8 px-3 rounded border border-[var(--color-border-strong)] text-[var(--color-text-muted)] text-[12px]"
+                variant="secondary"
               >
                 取消
-              </button>
+              </Button>
             </div>
           </form>
         )}
-      </div>
+      </LayerCard>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { Input, Button } from "@cloudflare/kumo";
 import { useState, type FormEvent } from "react";
 import { createMCPConnection, type MCPTransport } from "../../../api/mcp";
 import { INPUT_CLS } from "../styles";
@@ -63,11 +64,11 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
         <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
           名称 <span className="text-[var(--color-danger)]">*</span>
         </span>
-        <input
+        <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="cloudflare"
-          className={INPUT_CLS}
+          className="w-full"
           required
         />
       </label>
@@ -76,11 +77,11 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
           <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
             URL <span className="text-[var(--color-danger)]">*</span>
           </span>
-          <input
+          <Input
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://mcp.example.com/sse"
-            className={INPUT_CLS}
+            className="w-full"
             required
           />
         </label>
@@ -91,11 +92,11 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
             <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
               命令 <span className="text-[var(--color-danger)]">*</span>
             </span>
-            <input
+            <Input
               value={command}
               onChange={(e) => setCommand(e.target.value)}
               placeholder="npx"
-              className={INPUT_CLS}
+              className="w-full"
               required
             />
           </label>
@@ -103,11 +104,11 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
             <span className="text-[11px] font-medium text-[var(--color-text-dim)] mb-1 block">
               参数
             </span>
-            <input
+            <Input
               value={args}
               onChange={(e) => setArgs(e.target.value)}
               placeholder="-y @mcp/server"
-              className={INPUT_CLS}
+              className="w-full"
             />
           </label>
         </div>
@@ -166,22 +167,16 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
         </div>
       )}
       <div className="flex gap-2">
-        <button
+        <Button
           type="submit"
           disabled={busy || !name || (isStdio ? !command : !url)}
-          className="h-8 px-4 rounded bg-[var(--color-accent)] text-[var(--color-bg)]
-            disabled:opacity-50 text-[12px] font-medium"
+          variant="primary"
         >
           {busy ? "添加中…" : "添加"}
-        </button>
-        <button
-          type="button"
-          onClick={onCreated}
-          className="h-8 px-3 rounded border border-[var(--color-border-strong)]
-            text-[var(--color-text-muted)] text-[12px]"
-        >
+        </Button>
+        <Button type="button" onClick={onCreated} variant="secondary">
           取消
-        </button>
+        </Button>
       </div>
     </form>
   );

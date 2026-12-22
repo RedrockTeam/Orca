@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useState } from "react";
 import { createPatrol, type PatrolConfig } from "../../../api/patrol";
 import { PatrolForm } from "./PatrolForm";
@@ -45,21 +46,17 @@ export function CreatePatrolForm({
           onSeverityChange={setSeverity}
         />
         <div className="flex gap-2 mt-4">
-          <button
+          <Button
             type="button"
             onClick={handleSubmit}
             disabled={busy || !name || !schedule || !prompt}
-            className="orca-btn-primary"
+            variant="primary"
           >
             {busy ? "创建中…" : "创建"}
-          </button>
-          <button
-            type="button"
-            onClick={onCancel}
-            className="orca-btn-secondary"
-          >
+          </Button>
+          <Button type="button" onClick={onCancel} variant="secondary">
             取消
-          </button>
+          </Button>
         </div>
       </div>
     </div>

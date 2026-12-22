@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import {
   useEffect,
   useMemo,
@@ -442,15 +443,10 @@ export function ChatPanel({
                     placeholder-[var(--color-text-dim)] focus:outline-none py-1.5
                     leading-relaxed max-h-[220px]"
                 />
-                <button
+                <Button
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="shrink-0 h-8 min-w-[64px] px-3 grid place-items-center rounded
-                    bg-[var(--color-accent)] text-[var(--color-bg)]
-                    hover:bg-[var(--color-accent-hover)]
-                    disabled:bg-[var(--color-surface-3)] disabled:text-[var(--color-text-dim)]
-                    disabled:cursor-not-allowed transition-colors
-                    text-[13px]"
+                  variant="primary"
                   aria-label={loading ? "发送中" : "发送"}
                 >
                   {loading ? (
@@ -477,7 +473,7 @@ export function ChatPanel({
                   ) : (
                     "发送"
                   )}
-                </button>
+                </Button>
               </div>
             </div>
           </div>
