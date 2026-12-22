@@ -1,4 +1,5 @@
-import { LayerCard, Button, Badge } from "@cloudflare/kumo";
+import { Button, LayerCard, Badge } from "@cloudflare/kumo";
+
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { useEffect, useState } from "react";
 import {
@@ -125,11 +126,12 @@ function PluginRow({
         onCancel={() => setRegenerate(false)}
         onConfirm={handleRegenerate}
       />
-      <button
+      <Button
+        variant="ghost"
         type="button"
         aria-expanded={expanded}
         onClick={handleExpand}
-        className="w-full text-left px-4 py-3 hover:bg-[var(--color-surface)] rounded-md"
+        className="h-auto p-0 whitespace-normal text-left justify-start w-full text-left px-4 py-3 hover:bg-[var(--color-surface)] rounded-md"
       >
         <div className="flex items-center gap-3">
           <span
@@ -147,7 +149,7 @@ function PluginRow({
             {plugin.enabled ? "已启用" : "已停用"}
           </Badge>
         </div>
-      </button>
+      </Button>
 
       {expanded && (
         <div className="border-t border-[var(--color-border)] px-4 py-3 bg-[var(--color-surface)]/50 space-y-3 text-base">

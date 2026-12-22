@@ -1,4 +1,5 @@
 import { Button } from "@cloudflare/kumo";
+
 import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router";
@@ -149,11 +150,12 @@ export function EventDetailPanel({ id }: Props) {
               </div>
               <div className="flex flex-col gap-1.5">
                 {investigations.map((inv) => (
-                  <button
+                  <Button
+                    variant="ghost"
                     key={inv.id}
                     type="button"
                     onClick={() => navigate(`/i/${inv.id}`)}
-                    className="group flex items-center gap-2 px-3 py-2 rounded-md border border-[var(--color-border)]
+                    className="h-auto p-0 whitespace-normal text-left justify-start group flex items-center gap-2 px-3 py-2 rounded-md border border-[var(--color-border)]
                       hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface)] text-left "
                   >
                     <SeverityDot severity={inv.severity} />
@@ -161,7 +163,7 @@ export function EventDetailPanel({ id }: Props) {
                       {inv.title || "未命名调查"}
                     </span>
                     <StatusBadge status={inv.status} />
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -262,10 +264,11 @@ function TopBar({ id }: { id: string }) {
   const navigate = useNavigate();
   return (
     <header className="flex items-center px-4 md:px-6 h-12 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
-      <button
+      <Button
+        variant="ghost"
         type="button"
         onClick={() => navigate("/events")}
-        className="md:hidden mr-2 text-[var(--color-accent)]"
+        className="h-auto p-0 whitespace-normal text-left justify-start md:hidden mr-2 text-[var(--color-accent)]"
       >
         <svg
           viewBox="0 0 24 24"
@@ -277,7 +280,7 @@ function TopBar({ id }: { id: string }) {
         >
           <path d="M15 18l-6-6 6-6" />
         </svg>
-      </button>
+      </Button>
       <span className="text-base font-medium text-[var(--color-text)]">
         事件详情
       </span>

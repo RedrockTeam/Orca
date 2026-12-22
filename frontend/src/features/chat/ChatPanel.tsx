@@ -1,4 +1,5 @@
-import { Button } from "@cloudflare/kumo";
+import { Button, Textarea } from "@cloudflare/kumo";
+
 import {
   useEffect,
   useMemo,
@@ -189,11 +190,12 @@ export function ChatPanel({
   return (
     <div className="flex flex-col flex-1 min-h-0 h-full relative">
       {quoteSel && (
-        <button
+        <Button
+          variant="ghost"
           type="button"
           onMouseDown={(e) => e.preventDefault()}
           onClick={quoteIntoInput}
-          className="fixed z-50 flex items-center gap-1.5 px-2.5 py-1.5 rounded-md
+          className="h-auto p-0 whitespace-normal text-left justify-start fixed z-50 flex items-center gap-1.5 px-2.5 py-1.5 rounded-md
             bg-[var(--color-text)] text-[var(--color-bg)]
             shadow-lg text-base font-mono
             hover:opacity-90 transition-opacity orca-fade-in"
@@ -205,15 +207,16 @@ export function ChatPanel({
         >
           追问
           <span className="text-base opacity-70">↵</span>
-        </button>
+        </Button>
       )}
       {/* Header */}
       <header className="flex items-center justify-between px-4 md:px-6 h-12 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
         <div className="flex items-center">
-          <button
+          <Button
+            variant="ghost"
             type="button"
             onClick={() => navigate("/c")}
-            className="md:hidden mr-2 text-[var(--color-accent)]"
+            className="h-auto p-0 whitespace-normal text-left justify-start md:hidden mr-2 text-[var(--color-accent)]"
           >
             <svg
               viewBox="0 0 24 24"
@@ -225,7 +228,7 @@ export function ChatPanel({
             >
               <path d="M15 18l-6-6 6-6" />
             </svg>
-          </button>
+          </Button>
           <span className="text-base font-medium text-[var(--color-text)]">
             {conversationId ? "对话" : "新对话"}
           </span>
@@ -354,10 +357,11 @@ export function ChatPanel({
                   <div className="flex-1 min-w-0 text-base text-[var(--color-text-muted)] leading-snug whitespace-pre-wrap break-words max-h-16 overflow-hidden line-clamp-2">
                     {quoteDraft}
                   </div>
-                  <button
+                  <Button
+                    variant="ghost"
                     type="button"
                     onClick={() => setQuoteDraft(null)}
-                    className="shrink-0 w-5 h-5 grid place-items-center rounded
+                    className="h-auto p-0 whitespace-normal text-left justify-start shrink-0 w-5 h-5 grid place-items-center rounded
                       text-[var(--color-text-dim)] hover:text-[var(--color-text)]
                       hover:bg-[var(--color-surface-2)] "
                     aria-label="清除引用"
@@ -372,14 +376,15 @@ export function ChatPanel({
                     >
                       <path d="M6 6l12 12M18 6L6 18" />
                     </svg>
-                  </button>
+                  </Button>
                 </div>
               )}
               <div className="flex items-end gap-2 px-3 py-2">
-                <button
+                <Button
+                  variant="ghost"
                   type="button"
                   onClick={toggleAttachPicker}
-                  className="shrink-0 w-8 h-8 grid place-items-center rounded
+                  className="h-auto p-0 whitespace-normal text-left justify-start shrink-0 w-8 h-8 grid place-items-center rounded
                     text-[var(--color-text-dim)] hover:text-[var(--color-text)]
                     hover:bg-[var(--color-surface-2)] "
                   aria-label="引用调查"
@@ -396,11 +401,11 @@ export function ChatPanel({
                   >
                     <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                   </svg>
-                </button>
+                </Button>
                 <span className="font-mono text-[var(--color-text-dim)] select-none self-center">
                   &gt;
                 </span>
-                <textarea
+                <Textarea
                   ref={textareaRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -408,9 +413,8 @@ export function ChatPanel({
                   onKeyDown={handleKey}
                   placeholder="问问集群的情况…（Enter 发送 · Shift+Enter 换行 · @ 引用调查）"
                   rows={1}
-                  className="flex-1 resize-none bg-transparent text-[0.9375rem] text-[var(--color-text)]
-                    placeholder-[var(--color-text-dim)] focus:outline-none py-1.5
-                    leading-relaxed max-h-[220px]"
+                  aria-label="消息"
+                  className="flex-1 min-w-0 resize-none max-h-[220px]"
                 />
                 <Button
                   type="submit"

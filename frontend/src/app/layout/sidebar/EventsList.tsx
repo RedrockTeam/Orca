@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { listEvents, type OrcaEvent } from "../../../api/events";
@@ -25,11 +26,12 @@ export function EventsList({ refreshToken, activeEventId }: SidebarListProps) {
           const active = ev.id === activeEventId;
           const processed = !!ev.processed_at;
           return (
-            <button
+            <Button
+              variant="ghost"
               key={ev.id}
               type="button"
               onClick={() => navigate(`/events/${ev.id}`)}
-              className={`w-full text-left relative flex items-center gap-2 pl-3 pr-2 min-w-0 py-[7px] rounded-md
+              className={`h-auto p-0 whitespace-normal text-left justify-start w-full text-left relative flex items-center gap-2 pl-3 pr-2 min-w-0 py-[7px] rounded-md
                 text-base
                 ${
                   active
@@ -46,7 +48,7 @@ export function EventsList({ refreshToken, activeEventId }: SidebarListProps) {
               {!processed && (
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-warn)] shrink-0" />
               )}
-            </button>
+            </Button>
           );
         })}
       </div>

@@ -1,4 +1,5 @@
-import { Button } from "@cloudflare/kumo";
+import { Textarea, Button } from "@cloudflare/kumo";
+
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -139,14 +140,12 @@ export function InstalledSkillDetail({
               </div>
             ) : (
               <div className="space-y-3">
-                <textarea
+                <Textarea
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   rows={20}
-                  className="w-full px-3 py-2 rounded border border-[var(--color-border-strong)]
-                    bg-[var(--color-bg)] text-base text-[var(--color-text)]
-                    focus:outline-none focus:border-[var(--color-text)]
-                    font-mono leading-relaxed resize-y"
+                  aria-label="技能内容"
+                  className="w-full"
                 />
                 <div className="flex gap-2">
                   <Button
@@ -181,12 +180,13 @@ export function InstalledSkillDetail({
                 key={name}
                 className="rounded-lg border border-[var(--color-border)]"
               >
-                <button
+                <Button
+                  variant="ghost"
                   type="button"
                   onClick={() =>
                     setExpandedFile(expandedFile === name ? null : name)
                   }
-                  className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] "
+                  className="h-auto p-0 whitespace-normal text-left justify-start w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] "
                 >
                   <span className="text-base font-medium text-[var(--color-text)]">
                     {name}
@@ -194,7 +194,7 @@ export function InstalledSkillDetail({
                   <span className="text-base text-[var(--color-text-dim)]">
                     {expandedFile === name ? "▾" : "▸"}
                   </span>
-                </button>
+                </Button>
                 {expandedFile === name && (
                   <div className="border-t border-[var(--color-border)] px-4 py-3 orca-prose text-base">
                     <ReactMarkdown
@@ -218,12 +218,13 @@ export function InstalledSkillDetail({
                 key={name}
                 className="rounded-lg border border-[var(--color-border)]"
               >
-                <button
+                <Button
+                  variant="ghost"
                   type="button"
                   onClick={() =>
                     setExpandedFile(expandedFile === name ? null : name)
                   }
-                  className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] "
+                  className="h-auto p-0 whitespace-normal text-left justify-start w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] "
                 >
                   <span className="text-base font-medium font-mono text-[var(--color-text)]">
                     {name}
@@ -231,7 +232,7 @@ export function InstalledSkillDetail({
                   <span className="text-base text-[var(--color-text-dim)]">
                     {expandedFile === name ? "▾" : "▸"}
                   </span>
-                </button>
+                </Button>
                 {expandedFile === name && (
                   <div className="border-t border-[var(--color-border)]">
                     <pre className="px-4 py-3 overflow-x-auto text-base leading-relaxed bg-[var(--color-surface-2)]">

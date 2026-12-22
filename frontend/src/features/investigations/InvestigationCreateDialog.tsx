@@ -1,4 +1,5 @@
-import { LayerDialog, Input, Textarea } from "@cloudflare/kumo";
+import { Select, LayerDialog, Input, Textarea } from "@cloudflare/kumo";
+
 import { useState } from "react";
 import {
   createInvestigation,
@@ -77,17 +78,14 @@ export function InvestigationCreateDialog({ open, onClose, onCreated }: Props) {
             />
             <label className="grid gap-1">
               严重程度
-              <select
-                className="rounded-lg border border-kumo-line bg-kumo-base px-2 h-9"
+              <Select
+                aria-label="严重程度"
+                items={{ info: "信息", warning: "警告", critical: "严重" }}
                 value={severity}
-                onChange={(e) =>
-                  setSeverity(e.target.value as InvestigationSeverity)
+                onValueChange={(value) =>
+                  setSeverity((value ?? severity) as InvestigationSeverity)
                 }
-              >
-                <option value="info">信息</option>
-                <option value="warning">警告</option>
-                <option value="critical">严重</option>
-              </select>
+              />
             </label>
             <Input
               label="相关服务（逗号或空格分隔）"

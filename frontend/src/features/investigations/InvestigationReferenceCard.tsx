@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useNavigate } from "react-router";
 import { type ReferencedInvestigation } from "../../api/chat";
 import { SeverityDot, StatusBadge } from "./investigationUI";
@@ -10,10 +11,11 @@ export function InvestigationReferenceCard({
 }) {
   const navigate = useNavigate();
   return (
-    <button
+    <Button
+      variant="ghost"
       type="button"
       onClick={() => navigate(`/i/${inv.id}`)}
-      className="w-full text-left rounded-md border border-[var(--color-border-strong)]
+      className="h-auto p-0 whitespace-normal text-left justify-start w-full text-left rounded-md border border-[var(--color-border-strong)]
         bg-[var(--color-surface)] px-3 py-2 flex items-center gap-2
         hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]
         "
@@ -26,7 +28,7 @@ export function InvestigationReferenceCard({
       <span className="font-mono text-base text-[var(--color-text-dim)] shrink-0">
         {inv.id.slice(0, 6)}
       </span>
-    </button>
+    </Button>
   );
 }
 
@@ -51,16 +53,17 @@ export function InvestigationReferenceDraftChip({
       <span className="font-mono text-base text-[var(--color-text-dim)] shrink-0">
         {inv.id.slice(0, 6)}
       </span>
-      <button
+      <Button
+        variant="ghost"
         type="button"
         onClick={onRemove}
-        className="ml-1 w-4 h-4 inline-flex items-center justify-center rounded
+        className="h-auto p-0 whitespace-normal text-left justify-start ml-1 w-4 h-4 inline-flex items-center justify-center rounded
           text-[var(--color-text-dim)] hover:text-[var(--color-text)]
           hover:bg-[var(--color-surface-2)]"
         aria-label="移除引用"
       >
         ×
-      </button>
+      </Button>
     </span>
   );
 }

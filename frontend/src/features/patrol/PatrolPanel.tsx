@@ -1,5 +1,6 @@
-import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { Button } from "@cloudflare/kumo";
+import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
+
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import {
@@ -156,17 +157,18 @@ export function PatrolPanel() {
         <div className="flex flex-wrap gap-x-6 gap-y-2 mb-6 text-base">
           <div className="flex items-center gap-2">
             <span className="text-[var(--color-text-dim)]">状态</span>
-            <button
+            <Button
+              variant="ghost"
               type="button"
               onClick={handleToggleEnabled}
-              className={`px-2 py-0.5 rounded-full text-base font-medium border ${
+              className={`h-auto p-0 whitespace-normal text-left justify-start px-2 py-0.5 rounded-full text-base font-medium border ${
                 patrol.enabled
                   ? "bg-[var(--color-ok)]/10 text-[var(--color-ok)] border-[var(--color-ok)]/20"
                   : "bg-[var(--color-surface-2)] text-[var(--color-text-dim)] border-[var(--color-border)]"
               }`}
             >
               {patrol.enabled ? "启用" : "禁用"}
-            </button>
+            </Button>
           </div>
           <div>
             <span className="text-[var(--color-text-dim)]">Cron</span>{" "}

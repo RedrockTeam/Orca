@@ -1,4 +1,5 @@
-import { Input, Textarea, LayerCard } from "@cloudflare/kumo";
+import { Select, Input, Textarea, LayerCard } from "@cloudflare/kumo";
+
 // ---- 共用表单字段 ----
 
 export function PatrolForm({
@@ -20,9 +21,6 @@ export function PatrolForm({
   onPromptChange: (v: string) => void;
   onSeverityChange: (v: string) => void;
 }) {
-  const INPUT_CLS =
-    "w-full px-3 py-2 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] text-base text-[var(--color-text)] focus:border-[var(--color-accent)] focus:outline-none";
-
   return (
     <LayerCard className="px-5 py-4 space-y-4">
       <label className="block">
@@ -55,15 +53,12 @@ export function PatrolForm({
           <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
             严重度
           </span>
-          <select
+          <Select
+            aria-label="严重程度"
+            items={{ info: "信息", warning: "警告", critical: "严重" }}
             value={severity}
-            onChange={(e) => onSeverityChange(e.target.value)}
-            className={INPUT_CLS}
-          >
-            <option value="info">信息</option>
-            <option value="warning">警告</option>
-            <option value="critical">严重</option>
-          </select>
+            onValueChange={(value) => onSeverityChange(value ?? severity)}
+          />
         </label>
       </div>
       <label className="block">

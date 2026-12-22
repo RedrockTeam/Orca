@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useCallback, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -102,11 +103,12 @@ export function AssistantTurn({
       {/* 操作栏 */}
       {lastTextMsg && (
         <div className="flex items-center gap-1 mt-2 text-[var(--color-text-dim)]">
-          <button
+          <Button
+            variant="ghost"
             type="button"
             onClick={handleCopy}
             title="复制"
-            className="p-1.5 rounded hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)] "
+            className="h-auto p-0 whitespace-normal text-left justify-start p-1.5 rounded hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)] "
           >
             {copied ? (
               <svg
@@ -133,13 +135,14 @@ export function AssistantTurn({
                 <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
               </svg>
             )}
-          </button>
+          </Button>
           {isLastTurn && onRegenerate && (
-            <button
+            <Button
+              variant="ghost"
               type="button"
               onClick={onRegenerate}
               title="重新生成"
-              className="p-1.5 rounded hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)] "
+              className="h-auto p-0 whitespace-normal text-left justify-start p-1.5 rounded hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)] "
             >
               <svg
                 viewBox="0 0 24 24"
@@ -153,7 +156,7 @@ export function AssistantTurn({
                 <polyline points="23 4 23 10 17 10" />
                 <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
               </svg>
-            </button>
+            </Button>
           )}
           {totalTokens != null && totalTokens > 0 && (
             <span className="ml-auto text-base font-mono flex items-center gap-1.5">

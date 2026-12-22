@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import {
@@ -32,11 +33,12 @@ export function InvestigationsList({
       <PanelHeader title="调查" />
       <div className="flex items-center gap-1 px-3 py-1.5 border-b border-[var(--color-border)]">
         {(["active", "resolved", "all"] as const).map((v) => (
-          <button
+          <Button
+            variant="ghost"
             key={v}
             type="button"
             onClick={() => navigate(`/i?view=${v}`)}
-            className={`text-base font-medium px-2.5 py-1 rounded-lg
+            className={`h-auto p-0 whitespace-normal text-left justify-start text-base font-medium px-2.5 py-1 rounded-lg
               ${
                 investigationView === v
                   ? "text-[var(--color-text)] bg-[var(--color-surface-2)]"
@@ -44,7 +46,7 @@ export function InvestigationsList({
               }`}
           >
             {v === "active" ? "进行中" : v === "resolved" ? "已解决" : "全部"}
-          </button>
+          </Button>
         ))}
       </div>
       <div className="flex-1 overflow-y-auto px-2 py-1">
@@ -52,11 +54,12 @@ export function InvestigationsList({
         {invs.map((inv) => {
           const active = inv.id === activeInvestigationId;
           return (
-            <button
+            <Button
+              variant="ghost"
               key={inv.id}
               type="button"
               onClick={() => navigate(`/i/${inv.id}`)}
-              className={`w-full text-left relative flex items-center gap-2 pl-3 pr-2 min-w-0 py-[7px] rounded-md
+              className={`h-auto p-0 whitespace-normal text-left justify-start w-full text-left relative flex items-center gap-2 pl-3 pr-2 min-w-0 py-[7px] rounded-md
                 text-base
                 ${
                   active
@@ -68,7 +71,7 @@ export function InvestigationsList({
               <SeverityDot severity={inv.severity} />
               <span className="flex-1 truncate">{inv.title}</span>
               <StatusBadge status={inv.status} />
-            </button>
+            </Button>
           );
         })}
       </div>

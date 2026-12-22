@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { type ToolCall } from "../../api/chat";
@@ -70,10 +71,11 @@ export function InvestigationRefCard({ toolCall, output }: Props) {
 
   const archived = !!inv.archived_at;
   return (
-    <button
+    <Button
+      variant="ghost"
       type="button"
       onClick={() => navigate(`/i/${inv.id}`)}
-      className={`my-2 w-full text-left rounded-md border border-[var(--color-border-strong)]
+      className={`h-auto p-0 whitespace-normal text-left justify-start my-2 w-full text-left rounded-md border border-[var(--color-border-strong)]
         bg-[var(--color-surface)] px-4 py-3 flex items-stretch gap-3
         hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]
         orca-fade-in
@@ -103,6 +105,6 @@ export function InvestigationRefCard({ toolCall, output }: Props) {
           <span className="ml-auto text-[var(--color-accent)]">查看 →</span>
         </div>
       </div>
-    </button>
+    </Button>
   );
 }

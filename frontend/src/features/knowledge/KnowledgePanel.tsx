@@ -1,4 +1,5 @@
 import { Button } from "@cloudflare/kumo";
+
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import { startScan, streamScanProgress } from "../../api/knowledge";
@@ -134,13 +135,14 @@ export function KnowledgePanel() {
         </span>
         <div className="flex items-center gap-2">
           {scanLog.length > 0 && (
-            <button
+            <Button
+              variant="ghost"
               type="button"
               onClick={() => setShowLog(!showLog)}
-              className="px-2 py-1 text-base text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
+              className="h-auto p-0 whitespace-normal text-left justify-start px-2 py-1 text-base text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
             >
               {showLog ? "隐藏日志" : "查看日志"}
-            </button>
+            </Button>
           )}
           <Button
             type="button"

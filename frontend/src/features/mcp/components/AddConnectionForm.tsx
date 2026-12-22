@@ -1,7 +1,7 @@
-import { Input, Button } from "@cloudflare/kumo";
+import { Button, Select, Textarea, Input } from "@cloudflare/kumo";
+
 import { useState, type FormEvent } from "react";
 import { createMCPConnection, type MCPTransport } from "../../../api/mcp";
-import { INPUT_CLS } from "../styles";
 
 export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
   const [name, setName] = useState("");
@@ -113,41 +113,40 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
           </label>
         </div>
       )}
-      <button
+      <Button
+        variant="ghost"
         type="button"
         onClick={() => setShowAdv(!showAdv)}
-        className="text-base text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+        className="h-auto p-0 whitespace-normal text-left justify-start text-base text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
       >
         {showAdv ? "▾" : "▸"} 高级设置
-      </button>
+      </Button>
       {showAdv && (
         <div className="space-y-3 pl-3 border-l-2 border-[var(--color-border)]">
           <label className="block">
             <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
               传输方式
             </span>
-            <select
+            <Select
+              aria-label="传输方式"
+              items={{ sse: "SSE（远程）", stdio: "stdio（本地）" }}
               value={transport}
-              onChange={(e) => setTransport(e.target.value as MCPTransport)}
-              className={INPUT_CLS}
-            >
-              <option value="sse">SSE（远程）</option>
-              <option value="stdio">stdio（本地）</option>
-            </select>
+              onValueChange={(value) =>
+                setTransport((value ?? transport) as MCPTransport)
+              }
+            />
           </label>
           {!isStdio && (
             <label className="block">
               <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
                 认证
               </span>
-              <select
+              <Select
+                aria-label="认证方式"
+                items={{ oauth: "OAuth 2.1", none: "自定义请求头" }}
                 value={authType}
-                onChange={(e) => setAuthType(e.target.value)}
-                className={INPUT_CLS}
-              >
-                <option value="oauth">OAuth 2.1</option>
-                <option value="none">自定义请求头</option>
-              </select>
+                onValueChange={(value) => setAuthType(value ?? authType)}
+              />
             </label>
           )}
           {authType !== "oauth" && (
@@ -155,12 +154,12 @@ export function AddConnectionForm({ onCreated }: { onCreated: () => void }) {
               <span className="text-base font-medium text-[var(--color-text-dim)] mb-1 block">
                 自定义请求头（每行一个，格式 Key: Value）
               </span>
-              <textarea
+              <Textarea
                 value={headers}
                 onChange={(e) => setHeaders(e.target.value)}
                 rows={3}
                 placeholder={"X-Api-Key: your-key\nX-Custom: value"}
-                className={INPUT_CLS + " resize-y"}
+                className="w-full"
               />
             </label>
           )}

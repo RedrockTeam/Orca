@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useNavigate } from "react-router";
 
 interface Props {
@@ -14,10 +15,11 @@ export function InvestigationHeader({
   return (
     <header className="flex items-center justify-between px-4 md:px-6 h-12 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
       <div className="flex items-center">
-        <button
+        <Button
+          variant="ghost"
           type="button"
           onClick={() => navigate("/i")}
-          className="md:hidden mr-2 text-[var(--color-accent)]"
+          className="h-auto p-0 whitespace-normal text-left justify-start md:hidden mr-2 text-[var(--color-accent)]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -29,7 +31,7 @@ export function InvestigationHeader({
           >
             <path d="M15 18l-6-6 6-6" />
           </svg>
-        </button>
+        </Button>
         <span className="text-base font-medium text-[var(--color-text)]">
           调查详情
         </span>
@@ -38,10 +40,11 @@ export function InvestigationHeader({
         <span className="text-[var(--color-text-dim)] tabular-nums">
           {entryCount} 条记录
         </span>
-        <button
+        <Button
+          variant="ghost"
           type="button"
           onClick={onToggleDrawer}
-          className={`flex items-center gap-1.5 px-2 h-7 rounded border
+          className={`h-auto p-0 whitespace-normal text-left justify-start flex items-center gap-1.5 px-2 h-7 rounded border
               text-base font-medium
               ${
                 drawerOpen
@@ -52,7 +55,7 @@ export function InvestigationHeader({
         >
           <span>✦</span>
           <span>{drawerOpen ? "关闭" : "提问"}</span>
-        </button>
+        </Button>
       </div>
     </header>
   );

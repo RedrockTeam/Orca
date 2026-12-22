@@ -1,4 +1,5 @@
-import { Button } from "@cloudflare/kumo";
+import { Button, Input, Select, Textarea } from "@cloudflare/kumo";
+
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router";
@@ -75,12 +76,13 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
         <div className="text-base font-mono text-[var(--color-danger)]">
           {err}
         </div>
-        <button
+        <Button
+          variant="ghost"
           onClick={() => navigate("/i")}
-          className="mt-4 text-base text-[var(--color-text-dim)] underline"
+          className="h-auto p-0 whitespace-normal text-left justify-start mt-4 text-base text-[var(--color-text-dim)] underline"
         >
           回到列表
-        </button>
+        </Button>
       </div>
     );
   }
@@ -292,7 +294,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
               <SeverityDot severity={inv.severity} />
               <div className="flex-1 min-w-0">
                 {editingTitle && !archived ? (
-                  <input
+                  <Input
                     autoFocus
                     value={titleDraft}
                     onChange={(e) => setTitleDraft(e.target.value)}
@@ -301,9 +303,8 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                       if (e.key === "Enter") saveTitle();
                       if (e.key === "Escape") setEditingTitle(false);
                     }}
-                    className="w-full font-semibold text-[18px] md:text-[24px] leading-tight text-[var(--color-text)]
-                    bg-transparent border-b-2 border-[var(--color-accent)]
-                    focus:outline-none pb-1"
+                    aria-label="调查标题"
+                    className="w-full"
                   />
                 ) : (
                   <div className="group flex items-start gap-2">
@@ -314,13 +315,14 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                       {inv.title}
                     </h1>
                     {!archived && (
-                      <button
+                      <Button
+                        variant="ghost"
                         type="button"
                         onClick={() => {
                           setTitleDraft(inv.title);
                           setEditingTitle(true);
                         }}
-                        className="shrink-0 mt-1 w-6 h-6 grid place-items-center rounded
+                        className="h-auto p-0 whitespace-normal text-left justify-start shrink-0 mt-1 w-6 h-6 grid place-items-center rounded
                         text-[var(--color-text-dim)] opacity-0 group-hover:opacity-100
                         hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-2)]
                         "
@@ -336,7 +338,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                         >
                           <path d="M17 3a2.83 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5z" />
                         </svg>
-                      </button>
+                      </Button>
                     )}
                   </div>
                 )}
@@ -349,10 +351,16 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                 <StatusBadge status={inv.status} />
               ) : (
                 <div className="relative">
-                  <select
+                  <Select
+                    aria-label="调查状态"
+                    items={{
+                      open: "待处理",
+                      investigating: "排查中",
+                      resolved: "已解决",
+                    }}
                     value={inv.status}
-                    onChange={async (e) => {
-                      const next = e.target.value as InvestigationStatus;
+                    onValueChange={async (value) => {
+                      const next = (value ?? inv.status) as InvestigationStatus;
                       if (next === inv.status) return;
                       if (next === "resolved") {
                         setRootCause(inv.root_cause || "");
@@ -374,19 +382,7 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                       }
                     }}
                     disabled={busy}
-                    className="appearance-none text-base font-medium pl-3 pr-8 py-1.5 rounded-lg border cursor-pointer
-                    bg-[var(--color-surface)] text-[var(--color-text)] border-[var(--color-border-strong)]
-                    hover:bg-[var(--color-surface-2)] hover:border-[var(--color-accent)]
-                    focus:outline-none focus:border-[var(--color-accent)]
-                    disabled:opacity-50 "
-                  >
-                    <option value="open">待处理</option>
-                    <option value="investigating">排查中</option>
-                    <option value="resolved">已解决</option>
-                  </select>
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-base text-[var(--color-text-dim)]">
-                    ▾
-                  </span>
+                  />
                 </div>
               )}
               <SeverityBadge severity={inv.severity} />
@@ -457,14 +453,13 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
               </div>
               {editingDesc && !archived ? (
                 <div>
-                  <textarea
+                  <Textarea
                     autoFocus
                     value={descDraft}
                     onChange={(e) => setDescDraft(e.target.value)}
                     rows={5}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--color-border-strong)]
-                    bg-[var(--color-bg)] text-base text-[var(--color-text)] leading-relaxed
-                    focus:border-[var(--color-accent)] focus:outline-none "
+                    aria-label="问题描述"
+                    className="w-full"
                   />
                   <div className="mt-2 flex gap-2 justify-end">
                     <Button
@@ -508,33 +503,34 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                   已通过方案评审，请确认是否执行修复操作。确认后系统将自动执行并验证结果。
                 </p>
                 <div className="flex gap-3">
-                  <button
+                  <Button
+                    variant="ghost"
                     onClick={doApprove}
                     disabled={busy}
-                    className="px-4 h-8 rounded-lg bg-[var(--color-ok)] text-white text-base font-medium
+                    className="h-auto p-0 whitespace-normal text-left justify-start px-4 h-8 rounded-lg bg-[var(--color-ok)] text-white text-base font-medium
                     hover:opacity-90 disabled:opacity-50 transition-opacity"
                   >
                     确认执行
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant="ghost"
                     onClick={() => setShowReject(true)}
                     disabled={busy}
-                    className="px-4 h-8 rounded-lg border border-[var(--color-danger)]/40 text-[var(--color-danger)] text-base font-medium
+                    className="h-auto p-0 whitespace-normal text-left justify-start px-4 h-8 rounded-lg border border-[var(--color-danger)]/40 text-[var(--color-danger)] text-base font-medium
                     hover:bg-[var(--color-danger)]/5 disabled:opacity-50 "
                   >
                     拒绝方案
-                  </button>
+                  </Button>
                 </div>
                 {showReject && (
                   <div className="mt-4 space-y-2">
-                    <textarea
+                    <Textarea
                       value={rejectFeedback}
                       onChange={(e) => setRejectFeedback(e.target.value)}
                       placeholder="请说明拒绝原因和改进方向（可选）"
                       rows={3}
-                      className="w-full px-3 py-2 rounded border border-[var(--color-border-strong)]
-                      bg-[var(--color-bg)] text-base text-[var(--color-text)] leading-relaxed
-                      focus:border-[var(--color-text)] focus:outline-none "
+                      aria-label="拒绝原因"
+                      className="w-full"
                     />
                     <div className="flex gap-2 justify-end">
                       <Button
@@ -546,13 +542,14 @@ export function InvestigationDetailPanel({ id, onChanged }: Props) {
                       >
                         取消
                       </Button>
-                      <button
+                      <Button
+                        variant="ghost"
                         onClick={doReject}
                         disabled={busy}
-                        className="px-3 h-7 rounded bg-[var(--color-danger)] text-white text-base font-medium disabled:opacity-50"
+                        className="h-auto p-0 whitespace-normal text-left justify-start px-3 h-7 rounded bg-[var(--color-danger)] text-white text-base font-medium disabled:opacity-50"
                       >
                         确认拒绝
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )}

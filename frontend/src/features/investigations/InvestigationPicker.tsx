@@ -1,3 +1,4 @@
+import { Input, Button } from "@cloudflare/kumo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   listInvestigations,
@@ -130,12 +131,13 @@ function PickerContent({
     >
       {!anchor && (
         <div className="border-b border-[var(--color-border)] px-2 py-1.5">
-          <input
+          <Input
             ref={inputRef}
             value={searchQuery}
             onChange={(e) => onSearchQueryChange(e.target.value)}
             placeholder="搜索调查…"
-            className="w-full bg-transparent text-base outline-none text-[var(--color-text)] placeholder:text-[var(--color-text-dim)]"
+            aria-label="搜索调查"
+            className="w-full"
           />
         </div>
       )}
@@ -156,12 +158,13 @@ function PickerContent({
           </div>
         )}
         {filtered.map((inv, idx) => (
-          <button
+          <Button
+            variant="ghost"
             key={inv.id}
             type="button"
             onMouseEnter={() => setHighlight(idx)}
             onClick={() => onPick(inv)}
-            className={`w-full text-left px-3 py-2 flex items-center gap-2 border-b border-[var(--color-border)]/50 last:border-b-0
+            className={`h-auto p-0 whitespace-normal text-left justify-start w-full text-left px-3 py-2 flex items-center gap-2 border-b border-[var(--color-border)]/50 last:border-b-0
               ${idx === highlight ? "bg-[var(--color-accent-soft)]" : "hover:bg-[var(--color-surface-2)]"}`}
           >
             <SeverityDot severity={inv.severity} />
@@ -172,7 +175,7 @@ function PickerContent({
             <span className="font-mono text-base text-[var(--color-text-dim)] shrink-0">
               {inv.id.slice(0, 6)}
             </span>
-          </button>
+          </Button>
         ))}
       </div>
     </div>

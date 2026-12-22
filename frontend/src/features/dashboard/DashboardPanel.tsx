@@ -1,4 +1,5 @@
-import { Table, Badge, Button, LayerCard } from "@cloudflare/kumo";
+import { Button, Table, Badge, LayerCard } from "@cloudflare/kumo";
+
 import {
   CpuIcon,
   MemoryIcon,
@@ -202,11 +203,12 @@ export function DashboardPanel() {
             ) : (
               <div className="-mx-4">
                 {events.map((ev, i) => (
-                  <button
+                  <Button
+                    variant="ghost"
                     key={ev.id}
                     type="button"
                     onClick={() => navigate(`/events/${ev.id}`)}
-                    className={`w-full text-left flex items-center gap-3 px-4 py-2.5
+                    className={`h-auto p-0 whitespace-normal text-left justify-start w-full text-left flex items-center gap-3 px-4 py-2.5
                       hover:bg-[var(--color-surface-2)] text-base
                       ${i > 0 ? "border-t border-[var(--color-border)]" : ""}`}
                   >
@@ -222,7 +224,7 @@ export function DashboardPanel() {
                     <span className="text-base text-[var(--color-text-dim)] shrink-0">
                       {formatRelativeTime(ev.created_at)}
                     </span>
-                  </button>
+                  </Button>
                 ))}
               </div>
             )}
@@ -246,11 +248,12 @@ export function DashboardPanel() {
             ) : (
               <div className="-mx-4">
                 {investigations.map((inv, i) => (
-                  <button
+                  <Button
+                    variant="ghost"
                     key={inv.id}
                     type="button"
                     onClick={() => navigate(`/i/${inv.id}`)}
-                    className={`w-full text-left flex items-center gap-3 px-4 py-2.5
+                    className={`h-auto p-0 whitespace-normal text-left justify-start w-full text-left flex items-center gap-3 px-4 py-2.5
                       hover:bg-[var(--color-surface-2)] text-base
                       ${i > 0 ? "border-t border-[var(--color-border)]" : ""}`}
                   >
@@ -259,7 +262,7 @@ export function DashboardPanel() {
                       {inv.title}
                     </span>
                     <StatusBadge status={inv.status} />
-                  </button>
+                  </Button>
                 ))}
               </div>
             )}
@@ -389,13 +392,11 @@ export function DashboardPanel() {
         {overview && kubeOk && (overview.namespaces?.length ?? 0) > 0 && (
           <Card title="命名空间资源">
             <Ranking
-              rows={overview.namespaces
-                .slice(0, 10)
-                .map((ns) => ({
-                  name: ns.name,
-                  value: ns.cpu_requests,
-                  display: ns.cpu_requests.toFixed(2) + " 核",
-                }))}
+              rows={overview.namespaces.slice(0, 10).map((ns) => ({
+                name: ns.name,
+                value: ns.cpu_requests,
+                display: ns.cpu_requests.toFixed(2) + " 核",
+              }))}
             />
             <Table>
               <Table.Header>

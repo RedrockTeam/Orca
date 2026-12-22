@@ -1,4 +1,5 @@
-import { LayerCard, Button } from "@cloudflare/kumo";
+import { Textarea, LayerCard, Button } from "@cloudflare/kumo";
+
 import { useState } from "react";
 import {
   connectKubeInCluster,
@@ -7,7 +8,6 @@ import {
 } from "../../api/settings";
 import { type StatusResponse } from "../../api/status";
 import { Btn, Field, StatusDot } from "./components/SettingsFields";
-import { INPUT_CLS } from "./styles";
 
 // ---- K8s ----
 
@@ -85,11 +85,11 @@ export function KubeSection({
             className="mt-3 border-t border-[var(--color-border)] pt-3 space-y-3"
           >
             <Field label="Kubeconfig（YAML）">
-              <textarea
+              <Textarea
                 value={kubeconfigText}
                 onChange={(e) => setKubeconfigText(e.target.value)}
                 rows={8}
-                className={INPUT_CLS + " resize-y"}
+                className="w-full"
                 required
               />
             </Field>

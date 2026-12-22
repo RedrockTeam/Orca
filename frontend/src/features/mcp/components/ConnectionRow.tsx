@@ -1,4 +1,5 @@
-import { LayerCard } from "@cloudflare/kumo";
+import { Button, Checkbox, Input, LayerCard } from "@cloudflare/kumo";
+
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { useState } from "react";
 import { authFetch } from "../../../api/client";
@@ -69,10 +70,11 @@ export function ConnectionRow({
           void act(() => deleteMCPConnection(conn.id));
         }}
       />
-      <button
+      <Button
+        variant="ghost"
         type="button"
         onClick={() => setExpanded(!expanded)}
-        className="w-full text-left px-4 py-3 hover:bg-[var(--color-surface)] rounded-md"
+        className="h-auto p-0 whitespace-normal text-left justify-start w-full text-left px-4 py-3 hover:bg-[var(--color-surface)] rounded-md"
       >
         <div className="flex items-center gap-2 mb-1">
           <span
@@ -89,7 +91,7 @@ export function ConnectionRow({
         <div className="text-base font-mono text-[var(--color-text-dim)]">
           {statusText}
         </div>
-      </button>
+      </Button>
       {expanded && (
         <div className="border-t border-[var(--color-border)] px-4 py-3 bg-[var(--color-surface)]/50 text-base space-y-3">
           {conn.tools.length > 0 && (
@@ -145,14 +147,11 @@ export function ConnectionRow({
                 >
                   授权
                 </Btn>
-                <label className="flex items-center gap-1.5 text-base text-[var(--color-text-dim)]">
-                  <input
-                    type="checkbox"
-                    checked={useLocalhost}
-                    onChange={(e) => setUseLocalhost(e.target.checked)}
-                  />
-                  使用 localhost 回调
-                </label>
+                <Checkbox
+                  label="使用 localhost 回调"
+                  checked={useLocalhost}
+                  onCheckedChange={setUseLocalhost}
+                />
               </>
             )}
             {conn.enabled && conn.status !== "needs_auth" && (
@@ -189,14 +188,12 @@ export function ConnectionRow({
                   {pasteErr}
                 </p>
               )}
-              <input
+              <Input
                 value={callbackUrl}
                 onChange={(e) => setCallbackUrl(e.target.value)}
                 placeholder="http://localhost/api/mcp/oauth/callback?code=...&state=..."
-                className="w-full px-2.5 py-1.5 rounded border border-[var(--color-border-strong)]
-                  bg-[var(--color-bg)] text-base text-[var(--color-text)]
-                  focus:outline-none focus:border-[var(--color-accent)]
-                  placeholder-[var(--color-text-dim)] font-mono"
+                aria-label="回调地址"
+                className="w-full"
               />
               <Btn
                 onClick={async () => {

@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useState } from "react";
 import { approveAction, rejectAction } from "../../api/approvals";
 import { type ToolCall } from "../../api/chat";
@@ -182,10 +183,11 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
       {running && (
         <div className="absolute inset-x-0 top-0 h-[1px] orca-shimmer pointer-events-none" />
       )}
-      <button
+      <Button
+        variant="ghost"
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-[var(--color-surface-2)] text-left "
+        className="h-auto p-0 whitespace-normal text-left justify-start w-full flex items-center gap-2 px-3 py-1.5 hover:bg-[var(--color-surface-2)] text-left "
       >
         <svg
           viewBox="0 0 24 24"
@@ -208,24 +210,26 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
             className="flex items-center gap-1.5 mr-2"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
+            <Button
+              variant="ghost"
               type="button"
               onClick={handleApprove}
               disabled={busy}
-              className="px-2 py-0.5 rounded text-base font-medium bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20
+              className="h-auto p-0 whitespace-normal text-left justify-start px-2 py-0.5 rounded text-base font-medium bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20
                 hover:bg-[var(--color-ok)]/20 disabled:opacity-50 "
             >
               ✓ 确认
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="ghost"
               type="button"
               onClick={handleReject}
               disabled={busy}
-              className="px-2 py-0.5 rounded text-base font-medium bg-[var(--color-surface-2)] text-[var(--color-text-dim)] border border-[var(--color-border)]
+              className="h-auto p-0 whitespace-normal text-left justify-start px-2 py-0.5 rounded text-base font-medium bg-[var(--color-surface-2)] text-[var(--color-text-dim)] border border-[var(--color-border)]
                 hover:text-[var(--color-danger)] hover:border-[var(--color-danger)]/30 disabled:opacity-50 "
             >
               ✗ 拒绝
-            </button>
+            </Button>
           </span>
         )}
 
@@ -233,7 +237,7 @@ export function ToolCallCard({ toolCall, output, pendingApproval }: Props) {
           {stateIcon}
           {stateLabel}
         </span>
-      </button>
+      </Button>
 
       {/* 审批描述 */}
       {isApprovalPending && approval?.description && (

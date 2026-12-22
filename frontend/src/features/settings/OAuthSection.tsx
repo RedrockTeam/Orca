@@ -1,4 +1,5 @@
-import { LayerCard, Button, Input } from "@cloudflare/kumo";
+import { Switch, LayerCard, Button, Input } from "@cloudflare/kumo";
+
 import { useEffect, useState, type FormEvent } from "react";
 import {
   getOAuthConfig,
@@ -110,14 +111,11 @@ export function OAuthSection() {
             {err && (
               <div className="text-base text-[var(--color-danger)]">{err}</div>
             )}
-            <label className="flex items-center gap-2 text-base text-[var(--color-text)]">
-              <input
-                type="checkbox"
-                checked={enabled}
-                onChange={(e) => setEnabled(e.target.checked)}
-              />
-              启用 SSO 登录
-            </label>
+            <Switch
+              label="启用 SSO 登录"
+              checked={enabled}
+              onCheckedChange={setEnabled}
+            />
             <div className="grid grid-cols-2 gap-3">
               <Field label="提供商名称">
                 <Input

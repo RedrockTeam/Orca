@@ -1,4 +1,5 @@
-import { Button } from "@cloudflare/kumo";
+import { Input, Button } from "@cloudflare/kumo";
+
 import { useState } from "react";
 import {
   installSkillsFromRepo,
@@ -132,14 +133,13 @@ export function InstallSkillsPage({
           </p>
 
           <div className="flex gap-2 mb-5">
-            <input
+            <Input
               value={repoInput}
               onChange={(e) => setRepoInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleScan()}
               placeholder="GitHub 仓库，如 anthropics/skills"
-              className="flex-1 px-3 py-2 rounded-lg border border-[var(--color-border-strong)]
-                bg-[var(--color-bg)] text-base text-[var(--color-text)]
-                focus:border-[var(--color-accent)] focus:outline-none"
+              aria-label="GitHub 仓库"
+              className="flex-1 min-w-0"
             />
             <Button
               type="button"
@@ -171,17 +171,18 @@ export function InstallSkillsPage({
                 </span>
                 <div className="flex items-center gap-2">
                   {notInstalledCount > 0 && (
-                    <button
+                    <Button
+                      variant="ghost"
                       type="button"
                       onClick={selectAll}
-                      className="text-base text-[var(--color-accent)] hover:underline"
+                      className="h-auto p-0 whitespace-normal text-left justify-start text-base text-[var(--color-accent)] hover:underline"
                     >
                       {filtered
                         .filter((s) => !s.installed)
                         .every((s) => selected.has(s.name))
                         ? "取消全选"
                         : "全选"}
-                    </button>
+                    </Button>
                   )}
                   {selected.size > 0 && (
                     <Button
@@ -196,13 +197,12 @@ export function InstallSkillsPage({
                 </div>
               </div>
 
-              <input
+              <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="搜索…"
-                className="w-full px-3 py-1.5 rounded border border-[var(--color-border)]
-                  bg-[var(--color-bg)] text-base text-[var(--color-text)]
-                  focus:border-[var(--color-accent)] focus:outline-none mb-2"
+                aria-label="搜索技能"
+                className="w-full"
               />
 
               <div className="space-y-0.5">

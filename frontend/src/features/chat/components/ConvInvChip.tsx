@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { type Investigation } from "../../../api/investigations";
 import { SeverityDot, StatusBadge } from "../../investigations/investigationUI";
 
@@ -17,26 +18,28 @@ export function ConvInvChip({
       text-base max-w-[320px]"
     >
       <SeverityDot severity={inv.severity} />
-      <button
+      <Button
+        variant="ghost"
         type="button"
         onClick={onOpen}
-        className="truncate text-[var(--color-text)] hover:text-[var(--color-accent)] "
+        className="h-auto p-0 whitespace-normal text-left justify-start truncate text-[var(--color-text)] hover:text-[var(--color-accent)] "
         title={inv.title}
       >
         {inv.title || "未命名调查"}
-      </button>
+      </Button>
       <StatusBadge status={inv.status} />
-      <button
+      <Button
+        variant="ghost"
         type="button"
         onClick={onRemove}
-        className="ml-1 w-4 h-4 inline-flex items-center justify-center rounded
+        className="h-auto p-0 whitespace-normal text-left justify-start ml-1 w-4 h-4 inline-flex items-center justify-center rounded
           text-[var(--color-text-dim)] hover:text-[var(--color-danger)]
           hover:bg-[var(--color-surface-2)] opacity-0 group-hover:opacity-100 transition-opacity"
         aria-label="解除关联"
         title="解除关联"
       >
         ×
-      </button>
+      </Button>
     </span>
   );
 }

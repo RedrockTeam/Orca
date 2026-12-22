@@ -1,4 +1,5 @@
 import { Button } from "@cloudflare/kumo";
+
 import { TrashIcon } from "@phosphor-icons/react";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { useEffect, useState } from "react";
@@ -24,12 +25,16 @@ function SkillItem({
     <div
       className={`flex items-center rounded-lg px-2 hover:bg-kumo-tint ${active ? "bg-kumo-info-tint" : ""}`}
     >
-      <button className="text-left min-w-0 flex-1 px-1 py-2" onClick={onSelect}>
+      <Button
+        variant="ghost"
+        className="h-auto p-0 whitespace-normal text-left justify-start text-left min-w-0 flex-1 px-1 py-2"
+        onClick={onSelect}
+      >
         <span className="block font-medium truncate">{skill.name}</span>
         <span className="block text-kumo-subtle truncate">
           {skill.description}
         </span>
-      </button>
+      </Button>
       {skill.type === "installed" && (
         <Button
           shape="square"
@@ -141,10 +146,11 @@ export function SkillList({
         )}
       </div>
       {/* Marketplace 入口 */}
-      <button
+      <Button
+        variant="ghost"
         type="button"
         onClick={() => onSelectKnowledgeSlug("__marketplace__")}
-        className={`mx-2 mb-2 flex items-center gap-2 px-3 py-2.5 rounded-lg border
+        className={`h-auto p-0 whitespace-normal text-left justify-start mx-2 mb-2 flex items-center gap-2 px-3 py-2.5 rounded-lg border
           ${
             activeKnowledgeSlug === "__marketplace__"
               ? "border-[var(--color-accent)] bg-[var(--color-accent-soft)] text-[var(--color-accent)]"
@@ -156,7 +162,7 @@ export function SkillList({
           <div className="text-base font-semibold">安装技能</div>
           <div className="text-base opacity-70">从 GitHub 仓库安装</div>
         </div>
-      </button>
+      </Button>
     </>
   );
 }

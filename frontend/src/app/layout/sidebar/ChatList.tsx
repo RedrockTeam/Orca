@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { useEffect, useState } from "react";
 import {
@@ -83,13 +84,14 @@ export function ChatList({
                 )}
               </span>
               {hoveredId === c.id ? (
-                <button
+                <Button
+                  variant="ghost"
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     setPendingDelete(c);
                   }}
-                  className="shrink-0 w-5 h-5 grid place-items-center rounded
+                  className="h-auto p-0 whitespace-normal text-left justify-start shrink-0 w-5 h-5 grid place-items-center rounded
                     text-[var(--color-text-dim)] hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-3)] "
                 >
                   <svg
@@ -104,7 +106,7 @@ export function ChatList({
                       strokeLinecap="round"
                     />
                   </svg>
-                </button>
+                </Button>
               ) : (
                 <span className="shrink-0 text-base text-[var(--color-text-dim)] font-mono tabular-nums">
                   {formatShort(c.updated_at)}

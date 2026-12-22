@@ -1,4 +1,5 @@
-import { Button } from "@cloudflare/kumo";
+import { Select, Textarea, Button } from "@cloudflare/kumo";
+
 import {
   type InvestigationEntry,
   type InvestigationEntryType,
@@ -56,31 +57,25 @@ export function InvestigationTimeline({
       {showAddEntry && !archived && (
         <div className="mt-4 rounded border border-[var(--color-border-strong)] bg-[var(--color-surface)] p-3">
           <div className="flex items-center gap-2 mb-2">
-            <select
+            <Select
+              aria-label="记录类型"
+              items={{ note: "备注", discovery: "发现", action: "操作" }}
               value={entryType}
-              onChange={(e) =>
-                setEntryType(e.target.value as InvestigationEntryType)
+              onValueChange={(value) =>
+                setEntryType((value ?? entryType) as InvestigationEntryType)
               }
-              className="px-2 h-7 rounded border border-[var(--color-border-strong)]
-                      bg-[var(--color-bg)] text-base font-mono text-[var(--color-text)]
-                      focus:border-[var(--color-text)] focus:outline-none"
-            >
-              <option value="note">备注</option>
-              <option value="discovery">发现</option>
-              <option value="action">操作</option>
-            </select>
+            />
             <span className="text-base text-[var(--color-text-dim)]">
               手动添加
             </span>
           </div>
-          <textarea
+          <Textarea
             value={entryContent}
             onChange={(e) => setEntryContent(e.target.value)}
             placeholder="内容（markdown）"
             rows={4}
-            className="w-full px-3 py-2 rounded border border-[var(--color-border)]
-                    bg-[var(--color-bg)] text-base text-[var(--color-text)] leading-relaxed
-                    focus:border-[var(--color-text)] focus:outline-none "
+            aria-label="记录内容"
+            className="w-full"
           />
           <div className="mt-2 flex gap-2 justify-end">
             <Button

@@ -1,3 +1,4 @@
+import { Button } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { listPatrols, type PatrolConfig } from "../../../api/patrol";
@@ -27,11 +28,12 @@ export function PatrolList({ refreshToken }: SidebarListProps) {
       <div className="flex-1 overflow-y-auto px-2 py-1">
         {patrols.length === 0 && <EmptyHint>暂无巡检任务</EmptyHint>}
         {patrols.map((p) => (
-          <button
+          <Button
+            variant="ghost"
             key={p.id}
             type="button"
             onClick={() => navigate(`/patrol/${p.id}`)}
-            className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded text-left mb-0.5
+            className={`h-auto p-0 whitespace-normal text-left justify-start w-full flex items-center gap-2.5 px-3 py-2.5 rounded text-left mb-0.5
               ${
                 activeId === p.id
                   ? "bg-[var(--color-surface-2)] text-[var(--color-text)]"
@@ -58,7 +60,7 @@ export function PatrolList({ refreshToken }: SidebarListProps) {
                 禁用
               </span>
             )}
-          </button>
+          </Button>
         ))}
       </div>
     </>

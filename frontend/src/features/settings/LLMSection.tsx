@@ -1,9 +1,9 @@
-import { LayerCard, Button, Input } from "@cloudflare/kumo";
+import { Select, LayerCard, Button, Input } from "@cloudflare/kumo";
+
 import { useState, type FormEvent } from "react";
 import { testLLMConnection, updateLLMSettings } from "../../api/settings";
 import { type StatusResponse } from "../../api/status";
 import { Field, StatusDot } from "./components/SettingsFields";
-import { INPUT_CLS } from "./styles";
 
 // ---- LLM ----
 
@@ -131,14 +131,12 @@ export function LLMSection({
             )}
             <div className="grid grid-cols-2 gap-3">
               <Field label="Provider *">
-                <select
+                <Select
+                  aria-label="服务提供商"
+                  items={{ openai: "OpenAI (兼容)", anthropic: "Anthropic" }}
                   value={provider}
-                  onChange={(e) => setProvider(e.target.value)}
-                  className={INPUT_CLS}
-                >
-                  <option value="openai">OpenAI (兼容)</option>
-                  <option value="anthropic">Anthropic</option>
-                </select>
+                  onValueChange={(value) => setProvider(value ?? provider)}
+                />
               </Field>
               <Field label="Model *">
                 <Input

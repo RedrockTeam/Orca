@@ -1,4 +1,5 @@
-import { LayerCard } from "@cloudflare/kumo";
+import { Button, LayerCard } from "@cloudflare/kumo";
+
 import {
   ArrowUpRightIcon,
   HeartbeatIcon,
@@ -48,8 +49,9 @@ export function EmptyState({ onPick }: { onPick: (prompt: string) => void }) {
           const Icon = icons[i];
           return (
             <LayerCard key={s.title} className="overflow-hidden">
-              <button
-                className="w-full h-full px-4 py-4 text-left hover:bg-kumo-tint"
+              <Button
+                variant="ghost"
+                className="h-auto p-0 whitespace-normal text-left justify-start w-full h-full px-4 py-4 text-left hover:bg-kumo-tint"
                 onClick={() => onPick(s.prompt)}
               >
                 <span className="flex items-center gap-2 text-kumo-link">
@@ -59,7 +61,7 @@ export function EmptyState({ onPick }: { onPick: (prompt: string) => void }) {
                 </span>
                 <span className="block mt-3 font-medium">{s.title}</span>
                 <span className="block mt-1 text-kumo-subtle">{s.sub}</span>
-              </button>
+              </Button>
             </LayerCard>
           );
         })}

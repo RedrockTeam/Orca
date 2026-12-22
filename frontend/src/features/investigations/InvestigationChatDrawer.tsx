@@ -1,4 +1,5 @@
-import { Button } from "@cloudflare/kumo";
+import { Button, Textarea } from "@cloudflare/kumo";
+
 import {
   useEffect,
   useMemo,
@@ -186,10 +187,11 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
             </>
           )}
         </div>
-        <button
+        <Button
+          variant="ghost"
           type="button"
           onClick={onClose}
-          className="w-6 h-6 grid place-items-center rounded
+          className="h-auto p-0 whitespace-normal text-left justify-start w-6 h-6 grid place-items-center rounded
             text-[var(--color-text-dim)] hover:text-[var(--color-text)]
             hover:bg-[var(--color-surface-2)] "
           aria-label="关闭"
@@ -204,7 +206,7 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
           >
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
-        </button>
+        </Button>
       </div>
 
       {/* 顶部 chip bar：本对话已关联的 investigations（发送后才有） */}
@@ -220,25 +222,27 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
                 border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-base max-w-[240px]"
             >
               <SeverityDot severity={inv.severity} />
-              <button
+              <Button
+                variant="ghost"
                 type="button"
                 onClick={() => navigate(`/i/${inv.id}`)}
-                className="truncate text-[var(--color-text)] hover:text-[var(--color-accent)]"
+                className="h-auto p-0 whitespace-normal text-left justify-start truncate text-[var(--color-text)] hover:text-[var(--color-accent)]"
                 title={inv.title}
               >
                 {inv.title || "未命名调查"}
-              </button>
+              </Button>
               <StatusBadge status={inv.status} />
-              <button
+              <Button
+                variant="ghost"
                 type="button"
                 onClick={() => void handleUnlinkConvInv(inv.id)}
-                className="ml-1 w-4 h-4 inline-flex items-center justify-center rounded
+                className="h-auto p-0 whitespace-normal text-left justify-start ml-1 w-4 h-4 inline-flex items-center justify-center rounded
                   text-[var(--color-text-dim)] hover:text-[var(--color-danger)]
                   hover:bg-[var(--color-surface-2)] opacity-0 group-hover:opacity-100 transition-opacity"
                 aria-label="解除关联"
               >
                 ×
-              </button>
+              </Button>
             </span>
           ))}
         </div>
@@ -307,16 +311,15 @@ export function InvestigationChatDrawer({ investigation, onClose }: Props) {
             <span className="font-mono text-[var(--color-text-dim)] select-none pt-[6px] text-base">
               &gt;
             </span>
-            <textarea
+            <Textarea
               ref={textareaRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKey}
               placeholder="基于这条调查继续问…"
               rows={1}
-              className="flex-1 resize-none bg-transparent text-base text-[var(--color-text)]
-                placeholder-[var(--color-text-dim)] focus:outline-none py-1 leading-relaxed
-                max-h-[160px]"
+              aria-label="消息"
+              className="flex-1 min-w-0 resize-none max-h-[220px]"
             />
             <Button
               type="submit"
