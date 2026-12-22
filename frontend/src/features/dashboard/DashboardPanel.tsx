@@ -1,3 +1,5 @@
+import { EventStatus } from "../events/EventStatus";
+import { analysisFailed } from "../events/analysis";
 import { Button, Table, Badge, LayerCard } from "@cloudflare/kumo";
 
 import {
@@ -239,10 +241,8 @@ export function DashboardPanel() {
                     <span className="flex-1 truncate text-[var(--color-text)]">
                       {ev.title}
                     </span>
-                    {!ev.processed_at && (
-                      <span className="text-base font-medium text-[var(--color-warn)]">
-                        待处理
-                      </span>
+                    {(!ev.processed_at || analysisFailed(ev)) && (
+                      <EventStatus event={ev} />
                     )}
                     <span className="text-base text-[var(--color-text-dim)] shrink-0">
                       {formatRelativeTime(ev.created_at)}

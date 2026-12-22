@@ -1,6 +1,8 @@
+import { EventStatus } from "./EventStatus";
+import { eventSummary } from "./analysis";
 import { Link, useSearchParams } from "react-router";
 import { ActivityTable } from "../../components/ui/ActivityTable";
-import { Badge, Button, Tabs } from "@cloudflare/kumo";
+import { Button, Tabs } from "@cloudflare/kumo";
 import { useEffect, useState } from "react";
 import { listEvents, type OrcaEvent } from "../../api/events";
 
@@ -84,12 +86,8 @@ export function EventsListPanel({ refreshToken }: Props) {
               severity: <SeverityBadge severity={item.severity} />,
               href: "/events/" + item.id,
               time: item.created_at,
-              description: item.agent_summary,
-              status: (
-                <Badge variant={item.processed_at ? "success" : "warning"}>
-                  {item.processed_at ? "已处理" : "待处理"}
-                </Badge>
-              ),
+              description: eventSummary(item),
+              status: <EventStatus event={item} />,
             })) ?? null
           }
           timeLabel="创建时间"

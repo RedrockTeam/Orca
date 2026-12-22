@@ -1,8 +1,10 @@
+import { EventStatus } from "./EventStatus";
+import { eventSummary, needsModel } from "./analysis";
 import { Button, Loader } from "@cloudflare/kumo";
 import { markdownComponents } from "../../components/markdown/markdownComponents";
 import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import remarkGfm from "remark-gfm";
 import { type ChatMessage } from "../../api/chat";
 import {
@@ -108,15 +110,7 @@ export function EventDetailPanel({ id }: Props) {
               <span>来源：{event.source}</span>
               <span>·</span>
               <span>{formatRelativeTime(event.created_at)}</span>
-              {!processed ? (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-base font-medium bg-[var(--color-warn)]/10 text-[var(--color-warn)] border border-[var(--color-warn)]/20">
-                  处理中
-                </span>
-              ) : (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-base font-medium bg-[var(--color-ok)]/10 text-[var(--color-ok)] border border-[var(--color-ok)]/20">
-                  已处理
-                </span>
-              )}
+              <EventStatus event={event} />
             </div>
             <div className="flex items-start gap-2 mb-3">
               <span className="mt-2">
@@ -138,8 +132,16 @@ export function EventDetailPanel({ id }: Props) {
                     components={markdownComponents}
                     remarkPlugins={[remarkGfm]}
                   >
-                    {event.agent_summary}
+                    {eventSummary(event)}
                   </ReactMarkdown>
+                  {needsModel(event) && (
+                    <Link
+                      className="text-kumo-link hover:underline"
+                      to="/settings?tab=llm"
+                    >
+                      配置语言模型
+                    </Link>
+                  )}
                 </div>
               </div>
             )}

@@ -132,7 +132,23 @@ test("初始化、登录和管理触发器", async ({ page }, testInfo) => {
     await expect(
       page.getByRole("link", { name: /OrcaReceiptTest/ }),
     ).toBeVisible();
+    await expect(async () => {
+      await page.reload();
+      await expect(
+        page
+          .getByRole("link", { name: /OrcaReceiptTest/ })
+          .getByText("排查失败", { exact: true }),
+      ).toBeVisible({
+        timeout: 1000,
+      });
+    }).toPass({ timeout: 8000 });
     await shot("event-mobile");
+    await page.getByRole("link", { name: /OrcaReceiptTest/ }).click();
+    await expect(
+      page.getByRole("link", { name: "配置语言模型" }),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(/events.*source=grafana/);
     await page.goBack();
     await page.reload();
     await expect(grafana).toContainText("已启用");
