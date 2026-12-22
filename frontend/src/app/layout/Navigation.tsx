@@ -1,4 +1,4 @@
-import { Button, Sidebar, useSidebar, Badge } from "@cloudflare/kumo";
+import { Button, Sidebar, useSidebar, CommandPalette } from "@cloudflare/kumo";
 import {
   HouseIcon,
   ChatsIcon,
@@ -16,7 +16,7 @@ import {
   SidebarIcon,
   ListIcon,
   CaretRightIcon,
-  UserCircleIcon,
+  MagnifyingGlassIcon,
 } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -92,7 +92,8 @@ export function Navigation(props: NavigationProps) {
       contained
       defaultOpen={window.innerWidth >= 1100}
       collapsible="icon"
-      defaultWidth={216}
+      defaultWidth={232}
+      minWidth={208}
       mobileBreakpoint={768}
       className="h-full min-h-0! flex-col"
     >
@@ -119,87 +120,162 @@ function Workspace({ active, username, children }: NavigationProps) {
     setTheme(next);
   };
   const ThemeIcon = theme === "light" ? MoonIcon : SunIcon;
+  const [searching, setSearching] = useState(false);
+  useEffect(() => {
+    const shortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearching((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
+  const wide = open || isMobile;
   return (
-    <div className="flex w-full h-full flex-col">
-      <header className="flex h-14 shrink-0 items-center gap-3 px-3 md:px-5 border-b border-kumo-line bg-kumo-base">
-        <Button
-          shape="square"
-          variant="ghost"
-          aria-label="打开导航"
-          className="md:hidden"
-          onClick={toggleSidebar}
-        >
-          <ListIcon size={20} />
-        </Button>
-        <Link
-          className="inline-flex items-center gap-2 text-xl font-semibold"
-          to="/"
-        >
-          <img src="/favicon.svg" width="32" height="32" alt="" />
-          Orca
-        </Link>
-        <CaretRightIcon className="text-kumo-subtle" size={14} />
-        <span>{items[active][0]}</span>
-        <div className="ml-auto flex items-center gap-1">
-          <Button
-            variant="ghost"
-            shape="square"
-            aria-label="切换主题"
-            title="切换主题"
-            onClick={toggle}
+    <div className="flex w-full h-full min-w-0">
+      <Sidebar>
+        <Sidebar.Header>
+          <Link
+            className="flex items-center gap-2.5 px-1 text-xl font-semibold text-white"
+            to="/"
+            aria-label="Orca"
+            onClick={() => {
+              if (isMobile) toggleSidebar();
+            }}
           >
-            <ThemeIcon size={18} />
-          </Button>
-          <span className="hidden sm:flex gap-2 items-center border-l border-kumo-line pl-4 ml-2">
-            <UserCircleIcon size={20} />
-            <span className="truncate max-w-44">{username}</span>
+            <img src="/favicon.svg" width="32" height="32" alt="" />
+            {wide && "Orca"}
+          </Link>
+        </Sidebar.Header>
+        <Menu active={active} />
+        <Sidebar.Footer className="h-16 gap-3">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-indigo-400/25 text-indigo-100 font-semibold">
+            {username?.slice(0, 1).toUpperCase()}
           </span>
+          {wide && (
+            <span className="truncate font-medium text-white">{username}</span>
+          )}
+        </Sidebar.Footer>
+      </Sidebar>
+      <div className="flex flex-col flex-1 min-w-0">
+        <header className="flex h-[58px] shrink-0 items-center gap-3 px-3 md:px-5 border-b border-kumo-line bg-kumo-base">
           <Button
             variant="ghost"
             shape="square"
-            title="退出登录"
-            aria-label="退出登录"
-            onClick={logout}
+            aria-label={isMobile ? "打开导航" : "折叠或展开导航"}
+            onClick={toggleSidebar}
           >
-            <SignOutIcon size={18} />
+            {isMobile ? <ListIcon size={20} /> : <SidebarIcon size={18} />}
           </Button>
-        </div>
-      </header>
-      <div className="flex flex-1 min-h-0">
-        <Sidebar>
-          <Menu active={active} />
-          <Sidebar.Footer className="justify-between gap-1">
-            {status && (open || isMobile) && (
+          <div className="hidden sm:flex items-center gap-3 text-kumo-subtle">
+            {groups.find((g) => g.links.includes(active))?.title}
+            <CaretRightIcon size={12} />
+          </div>
+          <span className="font-medium">{items[active][0]}</span>
+          <div className="ml-auto flex items-center gap-1">
+            <Button
+              variant="ghost"
+              aria-label="搜索页面"
+              onClick={() => setSearching(true)}
+              className="md:bg-kumo-tint md:w-48 md:mr-4 text-kumo-subtle"
+            >
+              <MagnifyingGlassIcon size={17} />
+              <span className="hidden md:block">搜索页面</span>
+              <kbd className="ml-auto hidden md:block text-sm">⌘ K</kbd>
+            </Button>
+            {status && (
               <Link
-                to="/settings"
-                onClick={() => {
-                  if (isMobile) toggleSidebar();
-                }}
-                className="flex items-center gap-2"
+                to="/settings?tab=kube"
+                className="hidden lg:flex gap-2 items-center mr-3 border-l pl-4 border-kumo-line text-kumo-subtle hover:text-kumo-link"
               >
-                <Badge
-                  variant={status.kubernetes.connected ? "success" : "warning"}
-                >
-                  Kubernetes
-                </Badge>
-                <Badge variant={status.llm.configured ? "success" : "warning"}>
-                  LLM
-                </Badge>
+                <span
+                  className={
+                    status.kubernetes.connected
+                      ? "size-2 rounded-full bg-emerald-500"
+                      : "size-2 rounded-full bg-amber-500"
+                  }
+                />
+                {status.kubernetes.connected ? "集群已连接" : "集群未连接"}
               </Link>
             )}
             <Button
               variant="ghost"
               shape="square"
-              title={open || isMobile ? "收起导航" : "展开导航"}
-              aria-label="折叠或展开导航"
-              onClick={toggleSidebar}
+              aria-label="切换主题"
+              title="切换主题"
+              onClick={toggle}
             >
-              <SidebarIcon size={18} />
+              <ThemeIcon size={18} />
             </Button>
-          </Sidebar.Footer>
-        </Sidebar>
-        {children}
+            <Button
+              variant="ghost"
+              shape="square"
+              title="退出登录"
+              aria-label="退出登录"
+              onClick={logout}
+            >
+              <SignOutIcon size={18} />
+            </Button>
+          </div>
+        </header>
+        <div className="flex min-h-0 flex-1">{children}</div>
       </div>
+      <PageSearch open={searching} setOpen={setSearching} />
     </div>
+  );
+}
+const pages = groups.flatMap((group) =>
+  group.links.map((id) => ({ id, label: items[id][0], icon: items[id][1] })),
+);
+function PageSearch({
+  open,
+  setOpen,
+}: {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}) {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+  const matches = pages.filter((p) =>
+    (p.label + p.id).toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  function close() {
+    setOpen(false);
+    setQuery("");
+  }
+  function go(id: Module) {
+    close();
+    void navigate(MODULE_PATHS[id]);
+  }
+  return (
+    <CommandPalette.Root
+      open={open}
+      onOpenChange={(v) => (v ? setOpen(true) : close())}
+      items={matches}
+      value={query}
+      onValueChange={setQuery}
+      itemToStringValue={(item) => item.label}
+      onSelect={(item) => go(item.id)}
+    >
+      <CommandPalette.Input placeholder="搜索页面…" />
+      <CommandPalette.List>
+        <CommandPalette.Results>
+          {(item: (typeof pages)[number]) => (
+            <CommandPalette.Item
+              key={item.id}
+              value={item}
+              onClick={() => go(item.id)}
+            >
+              <span className="flex items-center gap-3">
+                <item.icon size={18} />
+                {item.label}
+              </span>
+            </CommandPalette.Item>
+          )}
+        </CommandPalette.Results>
+        <CommandPalette.Empty>没有匹配的页面</CommandPalette.Empty>
+      </CommandPalette.List>
+    </CommandPalette.Root>
   );
 }

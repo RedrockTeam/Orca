@@ -73,13 +73,26 @@ test("初始化、登录和管理触发器", async ({ page }, testInfo) => {
         animations: "disabled",
       });
     await expect(page.getByText("最近事件")).toBeVisible();
+    await expect(page.getByText("0 个已启用")).toBeVisible();
     await shot("home");
+    await page.getByRole("link", { name: "连接集群", exact: true }).click();
+    await expect(page.locator("main")).toContainText("Kubernetes 连接");
+    await page.keyboard.press("Control+k");
+    await page.getByPlaceholder("搜索页面…").fill("事件");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/events$/);
+    await expect(page.getByRole("tab", { name: "全部" })).toBeVisible();
     await page.getByRole("link", { name: "触发器", exact: true }).click();
     const rows = page.locator("main article");
     await expect(rows).toHaveCount(4);
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 820 });
       await shot("triggers-" + width);
+      if (width === 1280) {
+        await button("切换主题").click();
+        await shot("night");
+        await button("切换主题").click();
+      }
       for (const row of await rows.all()) {
         await expect(row.getByRole("button", { name: "启用" })).toBeVisible();
         expect(

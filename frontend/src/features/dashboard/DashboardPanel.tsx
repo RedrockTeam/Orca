@@ -6,11 +6,15 @@ import {
   CubeIcon,
   HardDrivesIcon,
   PlusIcon,
-  GearIcon,
-  BookOpenIcon,
+  ArrowRightIcon,
+  LightningIcon,
+  BrainIcon,
+  PulseIcon,
+  DetectiveIcon,
 } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { listPlugins } from "../../api/plugins";
+import { Link, useNavigate } from "react-router";
 import { getClusterOverview, type ClusterOverview } from "../../api/cluster";
 import { listEvents, type OrcaEvent } from "../../api/events";
 import {
@@ -40,9 +44,13 @@ export function DashboardPanel() {
     null,
   );
 
+  const [sources, setSources] = useState<number>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const load = () => {
+      void listPlugins()
+        .then((data) => setSources(data.filter((p) => p.enabled).length))
+        .catch(() => setSources(undefined));
       getStatus()
         .then((data) => {
           setStatus(data);
@@ -72,16 +80,14 @@ export function DashboardPanel() {
     <div className="flex-1 overflow-auto bg-kumo-canvas tabular-nums">
       <div className="max-w-7xl mx-auto px-4 py-6 lg:px-8 lg:py-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-2xl font-semibold">集群概览</h1>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="secondary" onClick={() => navigate("/knowledge")}>
-              <BookOpenIcon />
-              知识库
-            </Button>
-            <Button variant="secondary" onClick={() => navigate("/settings")}>
-              <GearIcon />
-              配置
-            </Button>
+          <div>
+            <h1 className="text-2xl font-semibold">运维概览</h1>
+            <p className="mt-1 text-kumo-subtle">
+              每 30 秒自动刷新
+              {status && <> · {status.tools?.length ?? 0} 个工具就绪</>}
+            </p>
+          </div>
+          <div>
             <Button variant="primary" onClick={() => navigate("/c?new=1")}>
               <PlusIcon />
               新对话
@@ -93,38 +99,67 @@ export function DashboardPanel() {
             无法获取系统状态，正在等待自动重试。
           </p>
         )}
-        <LayerCard className="grid gap-4 px-5 py-4 sm:grid-cols-3">
-          <div className="grid gap-2">
-            <span>Kubernetes</span>
-            <div>
-              <Badge variant={kubeOk ? "success" : "secondary"}>
-                {kubeOk
-                  ? status?.kubernetes.mode +
-                    " · " +
-                    status?.kubernetes.server_version
-                  : status
-                    ? "未连接"
-                    : "—"}
-              </Badge>
-            </div>
-          </div>
-          <div className="min-w-0 grid gap-2">
-            <span>语言模型</span>
-            <span className="truncate text-kumo-subtle">
-              {llmOk
-                ? status?.llm.provider + " / " + status?.llm.model
-                : status
-                  ? "未配置"
-                  : "—"}
-            </span>
-          </div>
-          <div className="grid gap-2">
-            <span>可用工具</span>
-            <span className="text-kumo-subtle">
-              {status ? (status.tools?.length ?? 0) : "—"} 个就绪
-            </span>
-          </div>
-        </LayerCard>
+        <div className="grid gap-4 lg:grid-cols-3">
+          {[
+            {
+              title: "Kubernetes",
+              Icon: CubeIcon,
+              to: "/settings?tab=kube",
+              ready: kubeOk,
+              value: kubeOk ? status?.kubernetes.server_version : "未连接",
+              action: kubeOk ? "管理连接" : "连接集群",
+              color: "#326de6",
+            },
+            {
+              title: "语言模型",
+              Icon: BrainIcon,
+              to: "/settings?tab=llm",
+              ready: llmOk,
+              value: llmOk ? status?.llm.model : "未配置",
+              action: llmOk ? "管理模型" : "配置模型",
+              color: "#8056d9",
+            },
+            {
+              title: "告警源",
+              Icon: LightningIcon,
+              to: "/triggers",
+              ready: !!sources,
+              value: sources === undefined ? "—" : sources + " 个已启用",
+              action: sources ? "管理触发器" : "接入告警",
+              color: "#d9790a",
+            },
+          ].map(({ title, Icon, to, ready, value, action, color }) => (
+            <LayerCard key={title} className="p-5 min-w-0">
+              <div className="flex items-center gap-3">
+                <span
+                  className="grid size-10 place-items-center rounded-xl"
+                  style={{ color, backgroundColor: color + "18" }}
+                >
+                  <Icon weight="duotone" size={24} />
+                </span>
+                <h2 className="font-semibold text-lg">{title}</h2>
+              </div>
+              <div className="mt-5 flex items-center justify-between gap-2">
+                <span className="truncate text-kumo-subtle">
+                  {ready ? (
+                    <Badge variant="success">{value}</Badge>
+                  ) : status ? (
+                    value
+                  ) : (
+                    "—"
+                  )}
+                </span>
+                <Link
+                  className="shrink-0 inline-flex items-center gap-1 text-kumo-link hover:underline"
+                  to={to}
+                >
+                  {action}
+                  <ArrowRightIcon />
+                </Link>
+              </div>
+            </LayerCard>
+          ))}
+        </div>
         {cluster ? (
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
             <Resource
@@ -161,27 +196,11 @@ export function DashboardPanel() {
             />
           </div>
         ) : (
-          <LayerCard className="flex flex-col items-center px-5 py-10 text-center gap-3">
-            <HardDrivesIcon size={36} className="text-kumo-brand" />
-            <h2 className="text-lg font-semibold">
-              {!status || kubeOk
-                ? "暂未获取到资源数据"
-                : "连接 Kubernetes 集群"}
-            </h2>
-            {status && !kubeOk && (
-              <>
-                <p className="text-kumo-subtle">
-                  配置集群连接后，可查看资源使用率、节点状态和异常 Pod。
-                </p>
-                <Button
-                  variant="secondary"
-                  onClick={() => navigate("/settings")}
-                >
-                  前往设置
-                </Button>
-              </>
-            )}
-          </LayerCard>
+          kubeOk && (
+            <p role="status" className="text-kumo-subtle">
+              暂未获取到集群资源数据
+            </p>
+          )
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -197,8 +216,12 @@ export function DashboardPanel() {
             {events === null ? (
               <p className="text-kumo-subtle">暂无可用数据</p>
             ) : events.length === 0 ? (
-              <div className="text-base text-[var(--color-text-dim)] py-3">
-                暂无事件
+              <div className="flex flex-col items-center gap-3 py-10 text-kumo-subtle">
+                <PulseIcon size={32} weight="duotone" />
+                <p>暂无事件</p>
+                <Link to="/triggers" className="text-kumo-link hover:underline">
+                  管理告警源
+                </Link>
               </div>
             ) : (
               <div className="-mx-4">
@@ -242,8 +265,12 @@ export function DashboardPanel() {
             {investigations === null ? (
               <p className="text-kumo-subtle">暂无可用数据</p>
             ) : investigations.length === 0 ? (
-              <div className="text-base text-[var(--color-text-dim)] py-3">
-                暂无进行中的调查
+              <div className="flex flex-col items-center gap-3 py-10 text-kumo-subtle">
+                <DetectiveIcon size={32} weight="duotone" />
+                <p>暂无进行中的调查</p>
+                <Link to="/i" className="text-kumo-link hover:underline">
+                  查看调查记录
+                </Link>
               </div>
             ) : (
               <div className="-mx-4">
